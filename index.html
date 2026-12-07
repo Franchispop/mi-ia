@@ -2,78 +2,88 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mi IAX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>MI IAX</title>
 <style>
 :root{--bg:#090d16;--panel:#0f1523;--p2:#151c2e;--line:#222c44;--tx:#e4e8f1;--mut:#8591ab;--ac:#d8b26e;--ac2:#1d2a47;color-scheme:dark}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{height:100dvh;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;overflow:hidden}
+body{height:100dvh;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;overflow:hidden;touch-action:manipulation}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;color:var(--tx);background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+button{cursor:pointer;color:var(--tx);background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-height:42px;touch-action:manipulation}
 button:hover{border-color:var(--ac)}
+button:active{transform:scale(.99)}
 button.pri{background:var(--ac);color:#1a1405;border-color:var(--ac);font-weight:600}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-input,select,textarea{width:100%;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-input[type=range]{padding:0;border:0}
+input,select,textarea{width:100%;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+input[type=range]{padding:8px 0;border:0;min-height:36px}
 textarea{resize:vertical}
-label{display:block;margin:12px 0 4px;color:var(--mut);font-size:13px}
+label{display:block;margin:14px 0 5px;color:var(--mut);font-size:13px}
 a{color:var(--ac)}
-#side{width:276px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px;padding:12px;overflow:auto}
-#side label{margin:0 0 4px}
-.rw{display:flex;gap:4px;margin-top:6px}
-.rw button{flex:1;font-size:12px;padding:5px 4px}
-#list{flex:1;min-height:80px;overflow:auto;display:flex;flex-direction:column;gap:4px}
-.ci{display:flex;align-items:center;border-radius:8px;border:1px solid transparent}
+
+#side{position:fixed;top:0;bottom:0;left:0;width:min(310px,86vw);z-index:6;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;padding:14px;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));overflow:auto;transform:translateX(-100%);transition:transform .22s ease}
+#side.open{transform:none}
+#scrim.open{display:block;position:fixed;inset:0;background:rgba(3,5,10,.65);z-index:5}
+#scrim{display:none}
+#side label{margin:0 0 5px}
+.rw{display:flex;gap:6px;margin-top:6px}
+.rw button{flex:1;font-size:13px;padding:8px 6px;min-height:40px}
+#list{flex:1;min-height:90px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.ci{display:flex;align-items:center;border-radius:10px;border:1px solid transparent;background:rgba(21,28,46,.45)}
 .ci.on{background:var(--ac2);border-color:var(--line)}
-.ci .t{flex:1;min-width:0;text-align:left;background:none;border:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px}
-.ci .x{background:none;border:0;color:var(--mut)}
-#main{flex:1;min-width:0;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line)}
-#ttl{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-#st{color:var(--mut);font-size:13px}
-#menu{display:none}
-#log{flex:1;overflow:auto;padding:18px 12px}
-.w{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.r{display:flex;gap:10px;align-items:flex-end;max-width:94%}
+.ci .t{flex:1;min-width:0;text-align:left;background:none;border:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px;min-height:42px}
+.ci .x{background:none;border:0;color:var(--mut);min-width:38px;min-height:38px;padding:6px}
+
+#main{flex:1;min-width:0;width:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);background:var(--panel)}
+#menu{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;font-size:18px}
+#ttl{flex:1;min-width:0;font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:6px 2px}
+#st{color:var(--mut);font-size:12px;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+#log{flex:1;overflow:auto;padding:14px 10px 18px;-webkit-overflow-scrolling:touch}
+.w{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.r{display:flex;gap:8px;align-items:flex-end;max-width:96%}
 .r.bot{align-self:flex-start}
 .r.user{align-self:flex-end;flex-direction:row-reverse}
-.av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:var(--ac2);display:grid;place-items:center;font-weight:600;color:var(--ac)}
-.m{min-width:0;padding:10px 14px;border-radius:14px}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:var(--ac2);display:grid;place-items:center;font-weight:600;color:var(--ac);font-size:14px}
+.m{min-width:0;padding:10px 13px;border-radius:16px}
 .bot .m{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px}
 .user .m{background:var(--ac2);border-bottom-right-radius:4px}
-.n{display:block;font-size:12px;font-weight:600;color:var(--ac);margin-bottom:2px}
-.b{font:16px/1.65 Georgia,"Times New Roman",serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.n{display:block;font-size:12px;font-weight:600;color:var(--ac);margin-bottom:3px}
+.b{font:16px/1.62 Georgia,"Times New Roman",serif;white-space:pre-wrap;overflow-wrap:anywhere}
 .b em.a{color:#a9b7d9}
 .b.ty{color:var(--mut);font-style:italic}
-.tl{display:none;gap:4px;margin-top:4px}
-.tl button{background:none;border:0;color:var(--mut);padding:2px 6px;font-size:13px}
-.r:hover .tl,.r:focus-within .tl{display:flex}
-@media(hover:none){.tl{display:flex}}
-.err{background:#2a1418;border:1px solid #5b2a31;color:#f0b4b4;padding:10px 14px;border-radius:10px;font-size:14px}
-#comp{border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.tl{display:flex;gap:6px;margin-top:6px}
+.tl button{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--mut);padding:4px 9px;min-height:32px;font-size:13px;border-radius:8px}
+.err{background:#2a1418;border:1px solid #5b2a31;color:#f0b4b4;padding:10px 14px;border-radius:12px;font-size:14px}
+
+#comp{border-top:1px solid var(--line);background:var(--panel);padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
 .c{max-width:760px;margin:0 auto}
-.acts{display:flex;gap:6px;margin-bottom:8px;overflow-x:auto;padding-bottom:2px}
-.acts button,.acts select{flex:none;width:auto;font-size:13px;padding:4px 10px;white-space:nowrap}
+.acts{display:flex;gap:7px;margin-bottom:9px;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.acts::-webkit-scrollbar{display:none}
+.acts button,.acts select{flex:none;width:auto;font-size:13px;padding:7px 11px;min-height:38px;white-space:nowrap;border-radius:9px}
 .row{display:flex;gap:8px;align-items:flex-end}
-#inp{resize:none;max-height:160px}
-dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:14px;width:min(540px,94vw);max-height:90vh;padding:18px}
-dialog::backdrop{background:rgba(3,5,10,.7)}
+#inp{resize:none;max-height:140px;line-height:1.45}
+#bSend{min-height:44px;padding:10px 16px;flex:none}
+
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:16px;width:min(540px,95vw);max-height:88dvh;padding:16px;overflow:auto}
+dialog::backdrop{background:rgba(3,5,10,.75)}
 h2{margin:0 0 4px;font-size:18px}
 .hint{color:var(--mut);font-size:13px;margin:6px 0 0}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btns button{flex:1 1 auto}
 .pr{display:flex;gap:12px;align-items:center;margin-top:10px}
 .pr .av{width:64px;height:64px;font-size:24px}
-#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--ac);padding:8px 14px;border-radius:8px;display:none;z-index:9;max-width:90vw}
-#scrim{display:none}
-@media(max-width:760px){
- #menu{display:block}
- #side{position:fixed;top:0;bottom:0;left:0;z-index:5;transform:translateX(-100%);transition:transform .2s;padding-top:calc(12px + env(safe-area-inset-top,0px))}
- #side.open{transform:none}
- #scrim.open{display:block;position:fixed;inset:0;background:rgba(3,5,10,.6);z-index:4}
+#toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--ac);padding:9px 15px;border-radius:10px;display:none;z-index:10;max-width:92vw;font-size:14px;text-align:center}
+
+@media(min-width:960px){
+ #side{position:static;transform:none;width:280px;flex:none}
+ #scrim{display:none!important}
+ #menu{display:none}
+ #log{padding:18px 14px}
 }
-@media(prefers-reduced-motion:reduce){#side{transition:none}}
+@media(prefers-reduced-motion:reduce){#side,button{transition:none}}
 </style>
 </head>
 <body>
@@ -126,7 +136,7 @@ h2{margin:0 0 4px;font-size:18px}
   <p class="hint" id="syncMsg" role="status"></p>
   <div class="btns"><button id="bCloudSave">Guardar en nube</button><button id="bCloudLoad">Cargar perfil</button></div>
 
-  <div class="btns"><button class="pri" id="sSave">Guardar</button><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button><button onclick="this.closest('dialog').close()">Cerrar</button></div>
+  <div class="btns"><button class="pri" id="sSave">Guardar</button><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button><button id="sClose">Cerrar</button></div>
   <input type="file" id="sFile" accept="application/json,.json" hidden>
 </dialog>
 
@@ -140,7 +150,7 @@ h2{margin:0 0 4px;font-size:18px}
   <label for="cE">Ejemplos de diálogo</label><textarea id="cE" rows="3"></textarea>
   <label for="cR">Ritmo y límites de la relación (ej. slow burn estricto)</label><textarea id="cR" rows="3" placeholder="Ej: slow burn estricto. Confía poco a poco. Sin confesiones ni contacto físico hasta que la trama lo gane."></textarea>
   <label for="cW">Ficha fija / lorebook (datos que nunca deben olvidarse)</label><textarea id="cW" rows="3"></textarea>
-  <div class="btns"><button class="pri" id="cSave">Guardar</button><button onclick="this.closest('dialog').close()">Cancelar</button></div>
+  <div class="btns"><button class="pri" id="cSave">Guardar</button><button id="cClose">Cancelar</button></div>
 </dialog>
 
 <dialog id="dPe">
@@ -149,7 +159,7 @@ h2{margin:0 0 4px;font-size:18px}
   <input type="file" id="peF" accept="image/*" hidden>
   <label for="pN">Nombre</label><input id="pN">
   <label for="pD">Características / descripción</label><textarea id="pD" rows="5"></textarea>
-  <div class="btns"><button class="pri" id="pSave">Guardar</button><button onclick="this.closest('dialog').close()">Cancelar</button></div>
+  <div class="btns"><button class="pri" id="pSave">Guardar</button><button id="pClose">Cancelar</button></div>
 </dialog>
 
 <dialog id="dMem">
@@ -158,13 +168,13 @@ h2{margin:0 0 4px;font-size:18px}
   <label for="sum">Resumen de esta historia</label><textarea id="sum" rows="9"></textarea>
   <p class="hint" id="sumMsg" role="status"></p>
   <div class="btns"><button class="pri" id="bSum">Actualizar con IA</button><button id="mSave">Guardar memoria</button></div>
-  <div class="btns"><button id="xMd">Exportar .md</button><button id="xTxt">Exportar .txt</button><button onclick="this.closest('dialog').close()">Cerrar</button></div>
+  <div class="btns"><button id="xMd">Exportar .md</button><button id="xTxt">Exportar .txt</button><button id="mClose">Cerrar</button></div>
 </dialog>
 
 <dialog id="dEd">
   <h2>Editar mensaje</h2>
   <textarea id="edT" rows="10"></textarea>
-  <div class="btns"><button class="pri" id="edSave">Guardar</button><button onclick="this.closest('dialog').close()">Cancelar</button></div>
+  <div class="btns"><button class="pri" id="edSave">Guardar</button><button id="edClose">Cancelar</button></div>
 </dialog>
 
 <div id="toast" role="status"></div>
@@ -179,9 +189,9 @@ const PERFILES_PERMITIDOS = {
 /* =============================================================================================== */
 
 const $=s=>document.querySelector(s);
-const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const fmt=s=>esc(s).replace(/(?<![\p{L}\p{N}_])_([^_]+?)_(?![\p{L}\p{N}_])/gu,'<em class="a">$1</em>');
+const fmt=s=>esc(s).replace(/(^|[^A-Za-z0-9_])_([^_]+?)_(?=$|[^A-Za-z0-9_])/g,'$1<em class="a">$2</em>');
 const KEY='relatos_v2';
 const PROV={
  groq:{url:'https://api.groq.com/openai/v1/chat/completions',models:['openai/gpt-oss-120b','openai/gpt-oss-20b'],help:'Clave gratis en <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>. Puedes escribir o elegir un modelo activo.'},
@@ -190,7 +200,6 @@ const PROV={
 };
 const LEN={corta:{t:300,d:'1 o 2 párrafos breves.'},media:{t:600,d:'2 a 4 párrafos.'},larga:{t:900,d:'4 a 6 párrafos, estilo novela, con detalle sensorial y emocional.'}};
 
-/* ---------- Estado ---------- */
 const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{groq:PROV.groq.models[0],gemini:PROV.gemini.models[0],openrouter:PROV.openrouter.models[0]},temp:.85,len:'media',auto:20,win:60,syncKey:''},chars:[],pers:[],char:null,per:null,chats:[],cur:null,n:0});
 let S=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.chats))return Object.assign(dflt(),d)}catch(e){}return dflt()})();
 let busy=false,ctl=null,tt;
@@ -199,8 +208,9 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)}
 const st=m=>$('#st').textContent=m;
 const av=(img,n)=>img?'<img class="av" src="'+img+'" alt="">':'<span class="av">'+esc((n||'?')[0].toUpperCase())+'</span>';
+function openDlg(d){try{if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')}catch(e){d.setAttribute('open','')}}
+function closeDlg(d){try{if(typeof d.close==='function')d.close();else d.removeAttribute('open')}catch(e){d.removeAttribute('open')}}
 
-/* ---------- Imágenes ---------- */
 function pic(f,cb){
   const r=new FileReader();
   r.onload=()=>{const i=new Image();
@@ -210,7 +220,6 @@ function pic(f,cb){
   r.readAsDataURL(f);
 }
 
-/* ---------- Personajes, personas e historias ---------- */
 function boot(){
   if(!S.pers.length){const p={id:uid(),name:'Yo',desc:'',img:''};S.pers.push(p);S.per=p.id}
   if(!S.chars.length){const h={id:uid(),name:'Personaje',img:'',prompt:'',greeting:'',examples:'',pace:'',world:''};S.chars.push(h);S.char=h.id}
@@ -233,8 +242,8 @@ function delChat(id){
 }
 function render(){
   const h=ch(S.char),c=cur();
-  $('#selC').innerHTML=S.chars.map(x=>'<option value="'+x.id+'">'+esc(x.name\vert{}\vert{}'Sin nombre')+'</option>').join('');$('#selC').value=S.char;
-  $('#selP').innerHTML=S.pers.map(x=>'<option value="'+x.id+'">'+esc(x.name\vert{}\vert{}'Sin nombre')+'</option>').join('');$('#selP').value=c&&pe(c.pid)?c.pid:S.per;
+  $('#selC').innerHTML=S.chars.map(x=>'<option value="'+x.id+'">'+esc(x.name||'Sin nombre')+'</option>').join('');$('#selC').value=S.char;
+  $('#selP').innerHTML=S.pers.map(x=>'<option value="'+x.id+'">'+esc(x.name||'Sin nombre')+'</option>').join('');$('#selP').value=c&&pe(c.pid)?c.pid:S.per;
   $('#len').value=S.set.len;
   const list=$('#list');list.innerHTML='';
   S.chats.filter(x=>x.cid===S.char).forEach(x=>{
@@ -257,10 +266,9 @@ function render(){
 const scrollEnd=()=>{const l=$('#log');l.scrollTop=l.scrollHeight};
 function closeSide(){$('#side').classList.remove('open');$('#scrim').classList.remove('open')}
 
-/* ---------- Prompt del sistema ---------- */
 function sys(c){
   const h=ch(c.cid),p=pe(c.pid),u=p?p.name:'la usuaria';
-  const ph=t=>t.replace(/\{\{user\}\}/gi,u).replace(/\{\{char\}\}/gi,h.name);
+  const ph=t=>String(t||'').replace(/\{\{user\}\}/gi,u).replace(/\{\{char\}\}/gi,h.name);
   let s='Eres '+h.name+' en un roleplay literario e inmersivo, en español.\n'+ph(h.prompt||'')
    +'\n\n# REGLAS DE ROL (estrictas)\n- Nunca controles las acciones, diálogos, pensamientos ni emociones de '+u+'. Escribe solo a '+h.name+' y el entorno.\n- Mantén la voz y la psicología de '+h.name+'. Nada de respuestas genéricas de asistente, ni muletillas, ni aperturas repetidas.\n- Aporta detalle sensorial y emocional. Nunca rompas el personaje ni menciones que eres una IA.\n\n# FORMATO\n- Las acciones y la narración van entre guiones bajos, así: _se acerca a la ventana_. Los diálogos van en texto normal, sin comillas. Respeta esto en cada respuesta.\n- Longitud: '+LEN[S.set.len].d;
   if(h.pace)s+='\n\n# RITMO Y LÍMITES DE LA RELACIÓN (máxima prioridad)\n'+ph(h.pace)+'\nNo aceleres vínculos, confesiones ni cercanía sin un desarrollo gradual.';
@@ -276,7 +284,6 @@ function turns(c){
   return a;
 }
 
-/* ---------- IA (streaming) ---------- */
 function mkErr(s,msg){
   msg=msg||'';
   if(s===401||s===403||/api key/i.test(msg))return new Error('La API key no es válida o no tiene permiso. Revísala en Ajustes.');
@@ -284,3 +291,219 @@ function mkErr(s,msg){
   if(s===413)return new Error('La conversación es demasiado larga para este modelo. Baja la cantidad de mensajes recientes en Ajustes o actualiza la memoria.');
   if(s===404)return new Error('Ese modelo no está disponible. Elige otro en Ajustes.');
   if(s>=500)return new Error('El servicio está saturado. Intenta de nuevo en unos segundos.');
+  return new Error('Error '+s+(msg?': '+msg:''));
+}
+async function stream(url,headers,body,pick,onTok,signal){
+  const r=await fetch(url,{method:'POST',signal,headers:Object.assign({'Content-Type':'application/json'},headers),body:JSON.stringify(body)});
+  if(!r.ok){const d=await r.json().catch(()=>({}));const e=Array.isArray(d)?d[0]:d;throw mkErr(r.status,e&&e.error&&e.error.message)}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',out='';
+  for(;;){
+    const x=await rd.read();if(x.done)break;
+    buf+=dec.decode(x.value,{stream:true});
+    let i;
+    while((i=buf.indexOf('\n'))>=0){
+      const line=buf.slice(0,i).trim();buf=buf.slice(i+1);
+      if(line.indexOf('data:')!==0)continue;
+      const p=line.slice(5).trim();if(p==='[DONE]')continue;
+      try{const t=pick(JSON.parse(p));if(t){out+=t;if(onTok)onTok(out)}}catch(e){}
+    }
+  }
+  if(!out.trim())throw new Error('La IA devolvió una respuesta vacía (puede haber sido bloqueada). Prueba a regenerar o cambia de modelo.');
+  return out;
+}
+async function gen(system,t,len,onTok,signal){
+  const s=S.set,p=s.prov,m=s.model[p],tok=LEN[len].t;
+  try{
+    if(p==='gemini')return await stream(PROV.gemini.url+encodeURIComponent(m)+':streamGenerateContent?alt=sse',{'x-goog-api-key':s.keys.gemini},
+      {systemInstruction:{parts:[{text:system}]},contents:t.map(x=>({role:x.role==='user'?'user':'model',parts:[{text:x.text}]})),
+       generationConfig:Object.assign({temperature:s.temp,maxOutputTokens:tok},/2\.5/.test(m)?{thinkingConfig:{thinkingBudget:0}}:{})},
+      d=>((d.candidates||[{}])[0].content||{parts:[]}).parts.map(x=>x.text||'').join(''),onTok,signal);
+    return await stream(PROV[p].url,{Authorization:'Bearer '+s.keys[p]},
+      {model:m,messages:[{role:'system',content:system}].concat(t.map(x=>({role:x.role,content:x.text}))),temperature:s.temp,max_tokens:tok,stream:true},
+      d=>((d.choices||[{}])[0].delta||{}).content||'',onTok,signal);
+  }catch(e){if(e instanceof TypeError)throw new Error('No hay conexión con el proveedor (sin internet o bloqueado por el navegador).');throw e}
+}
+function key(){
+  if(S.set.keys[S.set.prov])return true;
+  document.querySelectorAll('dialog').forEach(d=>closeDlg(d));
+  openSet();toast('Falta la API key. Pégala en Ajustes.');return false;
+}
+function setBusy(b,stop){
+  busy=b;const s=$('#bSend');s.textContent=b&&stop?'Detener':'Enviar';s.disabled=b&&!stop;
+  ['bReg','bEd','bDel','bSum'].forEach(i=>$('#'+i).disabled=b);
+}
+async function respond(){
+  const c=cur(),h=ch(c.cid);setBusy(true,true);
+  const row=document.createElement('div');row.className='r bot';
+  row.innerHTML=av(h.img,h.name)+'<div class="m"><span class="n">'+esc(h.name)+'</span><div class="b ty">Escribiendo…</div></div>';
+  $('#msgs').append(row);scrollEnd();
+  const b=row.querySelector('.b');let out='',ok=true;ctl=new AbortController();
+  try{await gen(sys(c),turns(c),S.set.len,t=>{out=t;b.classList.remove('ty');b.innerHTML=fmt(t);scrollEnd()},ctl.signal)}
+  catch(e){
+    if(e.name==='AbortError')ok=!!out;
+    else{ok=false;row.remove();const er=document.createElement('div');er.className='err';er.textContent=e.message;$('#msgs').append(er);scrollEnd()}
+  }
+  ctl=null;
+  if(ok){
+    if(out.trim()){c.msgs.push({r:'bot',t:out.trim()});c.since=(c.since||0)+2;save()}
+    render();
+  }
+  setBusy(false);
+  if(ok&&S.set.auto>0&&(c.since||0)>=S.set.auto)summarize(true);
+}
+function send(){
+  if(busy)return;
+  const v=$('#inp').value.trim();if(!v||!key())return;
+  const c=cur();c.msgs.push({r:'user',t:v});
+  if(/^Historia \d+$/.test(c.title))c.title=v.slice(0,32);
+  $('#inp').value='';grow();save();render();respond();
+}
+function regen(){
+  if(busy||!key())return;
+  const c=cur(),l=c.msgs[c.msgs.length-1];
+  if(l&&l.r==='bot')c.msgs.pop();
+  save();render();respond();
+}
+function delMsg(i){const c=cur();c.msgs.splice(i,1);save();render()}
+let ei=-1;
+function editMsg(i){const c=cur();if(i<0||!c.msgs[i])return;ei=i;$('#edT').value=c.msgs[i].t;openDlg($('#dEd'))}
+const grow=()=>{const i=$('#inp');i.style.height='auto';i.style.height=Math.min(i.scrollHeight,140)+'px'};
+
+function wrapSel(){
+  const i=$('#inp'),a=i.selectionStart,b=i.selectionEnd,v=i.value;
+  if(a===b){i.value=v.slice(0,a)+'__'+v.slice(b);i.setSelectionRange(a+1,a+1)}
+  else{i.value=v.slice(0,a)+'_'+v.slice(a,b)+'_'+v.slice(b);i.setSelectionRange(b+2,b+2)}
+  i.focus();grow();
+}
+function sceneNote(){
+  const n=prompt('Nota de escena (ej: empieza a llover, es de noche)');
+  if(!n||!n.trim())return;
+  const i=$('#inp');i.value=(i.value?i.value+'\n':'')+'[Nota de escena: '+n.trim()+']';i.focus();grow();
+}
+
+function openMem(){const c=cur();$('#sum').value=c.summary||'';$('#sumMsg').textContent='';openDlg($('#dMem'))}
+async function summarize(auto){
+  const c=cur();if(busy)return;
+  if(c.msgs.length<2){$('#sumMsg').textContent='Aún no hay suficiente historia para resumir.';return}
+  if(!key())return;
+  setBusy(true,false);st('Actualizando memoria…');$('#sumMsg').textContent='Actualizando…';
+  const h=ch(c.cid),p=pe(c.pid);
+  const hist=c.msgs.map(m=>(m.r==='user'?(p?p.name:'Usuaria'):h.name)+': '+m.t).join('\n\n').slice(-60000);
+  const q='Resume esta historia de roleplay como memoria evolutiva. Incluye: hechos clave, relaciones y su estado actual, lugares y objetos importantes, conflictos o promesas abiertas, el punto exacto de la trama y el nivel de cercanía entre los personajes. Máximo 350 palabras, en español, sin inventar.\n\n'
+    +(c.summary?'Resumen previo:\n'+c.summary+'\n\n':'')+'Historia:\n'+hist;
+  try{
+    c.summary=(await gen('Eres un asistente que resume historias con precisión.',[{role:'user',text:q}],'larga',null,null)).trim();
+    c.since=0;save();$('#sum').value=c.summary;$('#sumMsg').textContent='Memoria actualizada.';if(auto)toast('Memoria actualizada.');
+  }catch(e){$('#sumMsg').textContent=e.message;if(auto)toast(e.message)}
+  st('');setBusy(false);
+}
+function dl(name,text,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));
+  a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function exportChat(ext){
+  const c=cur();if(!c)return;
+  const md=ext==='md',h=ch(c.cid),p=pe(c.pid);
+  let o=md?'# '+c.title+'\n\n':c.title+'\n'+'='.repeat(c.title.length)+'\n\n';
+  if(c.summary)o+=(md?'## Memoria de la trama\n\n':'MEMORIA DE LA TRAMA\n')+c.summary+'\n\n'+(md?'---':'-----')+'\n\n';
+  c.msgs.forEach(m=>{const n=m.r==='user'?(p?p.name:'Tú'):h.name;o+=(md?'**'+n+':** ':n+': ')+m.t+'\n\n'});
+  dl((c.title.replace(/[^A-Za-z0-9\- áéíóúñÁÉÍÓÚÑ]+/g,'').trim().replace(/ +/g,'-')||'historia')+'.'+ext,o,md?'text/markdown':'text/plain');
+}
+
+function getValidProfile(fromPrompt){
+  const setOpen=$('#dSet').hasAttribute('open');
+  let rawKey=(setOpen?$('#sSyncKey').value:(S.set.syncKey||'')).trim();
+  if(!rawKey && fromPrompt){
+    const p=prompt('Ingresa tu clave de perfil (solo se aceptan las 2 claves autorizadas):');
+    if(!p)return null;
+    rawKey=p.trim();
+  }
+  const slot=PERFILES_PERMITIDOS[rawKey];
+  if(!slot){
+    const msg='Clave no autorizada. Solo se aceptan las 2 claves predeterminadas.';
+    $('#syncMsg').textContent=msg;toast(msg);return null;
+  }
+  S.set.syncKey=rawKey;
+  if(setOpen)$('#sSyncKey').value=rawKey;
+  save();
+  const base=FB_URL.trim().replace(/\/+$/,'');
+  return {slot,endpoint:base+'/perfiles/'+slot+'.json'};
+}
+async function cloudSave(fromQuick){
+  const pf=getValidProfile(fromQuick);if(!pf)return;
+  if($('#dSet').hasAttribute('open'))stash();
+  $('#syncMsg').textContent='Guardando perfil en la nube…';toast('Guardando en la nube…');
+  try{
+    const payload={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,updatedAt:Date.now()};
+    const r=await fetch(pf.endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    $('#syncMsg').textContent='Perfil guardado en la nube.';toast('Guardado en la nube.');
+  }catch(e){$('#syncMsg').textContent='Error al guardar ('+e.message+').';toast('No se pudo guardar en la nube.');}
+}
+async function cloudLoad(fromQuick){
+  const pf=getValidProfile(fromQuick);if(!pf)return;
+  if($('#dSet').hasAttribute('open'))stash();
+  $('#syncMsg').textContent='Cargando perfil desde la nube…';toast('Cargando perfil…');
+  try{
+    const r=await fetch(pf.endpoint);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(!d||!Array.isArray(d.chats)||!Array.isArray(d.chars)||!Array.isArray(d.pers)){
+      $('#syncMsg').textContent='Aún no hay datos guardados para esta clave.';toast('Sin datos guardados para esta clave.');return;
+    }
+    S.chars=d.chars;S.pers=d.pers;S.chats=d.chats;S.char=d.char;S.per=d.per;S.cur=d.cur;S.n=d.n||0;
+    if($('#dSet').hasAttribute('open'))closeDlg($('#dSet'));
+    boot();toast('Perfil cargado.');
+  }catch(e){$('#syncMsg').textContent='Error al cargar ('+e.message+').';toast('No se pudo cargar el perfil.');}
+}
+
+let sp;
+function fillSet(){
+  const s=S.set;$('#sK').value=s.keys[sp]||'';$('#sM').value=s.model[sp];
+  $('#ml').innerHTML=PROV[sp].models.map(m=>'<option value="'+m+'">').join('');$('#sH').innerHTML=PROV[sp].help;
+}
+function stash(){S.set.keys[sp]=$('#sK').value.trim();S.set.model[sp]=$('#sM').value.trim()||PROV[sp].models[0]}
+function openSet(){
+  sp=S.set.prov;$('#sP').value=sp;$('#sT').value=S.set.temp;$('#sTv').textContent=S.set.temp;
+  $('#sA').value=S.set.auto;$('#sW').value=S.set.win;$('#sSyncKey').value=S.set.syncKey||'';$('#syncMsg').textContent='';
+  fillSet();openDlg($('#dSet'));
+}
+function exportBackup(){
+  const o={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,set:Object.assign({},S.set,{keys:undefined})};
+  dl('respaldo-relatos.json',JSON.stringify(o),'application/json');
+}
+function importBackup(f){
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);if(!Array.isArray(d.chats)||!Array.isArray(d.chars)||!Array.isArray(d.pers))throw 0;
+      if(!confirm('Esto reemplazará tus personajes, personas e historias actuales. ¿Continuar?'))return;
+      const keys=S.set.keys;S.chars=d.chars;S.pers=d.pers;S.chats=d.chats;S.char=d.char;S.per=d.per;S.cur=d.cur;S.n=d.n||0;
+      S.set=Object.assign(S.set,d.set||{},{keys});
+      closeDlg($('#dSet'));boot();toast('Respaldo importado.');
+    }catch(e){alert('Ese archivo no parece un respaldo válido.')}
+  };
+  r.readAsText(f);
+}
+
+let ec,ep;
+function openCh(id){
+  ec=id?Object.assign({},ch(id)):{id:uid(),name:'',img:'',prompt:'',greeting:'',examples:'',pace:'',world:'',isNew:1};
+  $('#cN').value=ec.name;$('#cP').value=ec.prompt;$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
+  $('#chAv').innerHTML=av(ec.img,ec.name);closeSide();openDlg($('#dCh'));
+}
+function openPe(id){
+  ep=id?Object.assign({},pe(id)):{id:uid(),name:'',desc:'',img:'',isNew:1};
+  $('#pN').value=ep.name;$('#pD').value=ep.desc;$('#peAv').innerHTML=av(ep.img,ep.name);closeSide();openDlg($('#dPe'));
+}
+
+$('#bNew').onclick=newChat;
+$('#bSend').onclick=()=>{if(busy&&ctl)ctl.abort();else send()};
+$('#bReg').onclick=regen;
+$('#bEd').onclick=()=>editMsg(cur().msgs.length-1);
+$('#bDel').onclick=()=>{if(!busy&&cur().msgs.length)delMsg(cur().msgs.length-1)};
+$('#bSet').onclick=openSet;$('#bMem').onclick=openMem;$('#bSum').onclick=()=>summarize(false);
+$('#bQuickSave').onclick=()=>cloudSave(true);
+$('#bQuickLoad').onclick=()=>cloudLoad(true);
+$('#qU').onclick=wrapSel;$('#qN').onclick=sceneNote;
+$('#len').onchange=e=>{S.set.len=e
