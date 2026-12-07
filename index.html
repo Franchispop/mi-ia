@@ -11,38 +11,100 @@
 :root[data-tema=amarillo]{--ac:#f2d15c;--ac2:#2e2a14;--ac3:#f7e18e;--acx:#2a2306}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{height:100dvh;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;overflow:hidden;touch-action:manipulation}
+body{height:100dvh;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;touch-action:manipulation}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;color:var(--tx);background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-height:42px;touch-action:manipulation}
+button{cursor:pointer;color:var(--tx);background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:9px 14px;min-height:42px;touch-action:manipulation}
 button:hover{border-color:var(--ac)}
-button:active{transform:scale(.99)}
+button:active{transform:scale(.98)}
 button.pri{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+button.dg{color:#f0a0a0}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-input,select,textarea{width:100%;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+input,select,textarea{width:100%;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
 input[type=range]{padding:8px 0;border:0;min-height:36px}
 textarea{resize:vertical}
 label{display:block;margin:14px 0 5px;color:var(--mut);font-size:13px}
 a{color:var(--ac)}
+.ell{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-#side{position:fixed;top:0;bottom:0;left:0;width:min(310px,86vw);z-index:6;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;padding:14px;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));overflow:auto;transform:translateX(-100%);transition:transform .22s ease}
-#side.open{transform:none}
-#scrim.open{display:block;position:fixed;inset:0;background:rgba(3,5,10,.65);z-index:5}
-#scrim{display:none}
-#side label{margin:0 0 5px}
-.rw{display:flex;gap:6px;margin-top:6px}
-.rw button{flex:1;font-size:13px;padding:8px 6px;min-height:40px}
-#list{flex:1;min-height:90px;overflow:auto;display:flex;flex-direction:column;gap:6px}
-.ci{display:flex;align-items:center;border-radius:10px;border:1px solid transparent;background:rgba(21,28,46,.45)}
-.ci.on{background:var(--ac2);border-color:var(--line)}
-.ci .t{flex:1;min-width:0;text-align:left;background:none;border:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px;min-height:42px}
-.ci .x{background:none;border:0;color:var(--mut);min-width:38px;min-height:38px;padding:6px}
+/* ---------- pantallas ---------- */
+.view{display:none;position:fixed;inset:0;flex-direction:column;background:var(--bg)}
+.view.on{display:flex}
+.vh{display:flex;align-items:center;gap:10px;width:100%;max-width:920px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 10px}
+.vh h1{margin:0;flex:1;font-size:26px;font-weight:800;letter-spacing:-.4px}
+.vb{flex:1;overflow:auto;padding:4px 16px calc(116px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.wrap{max-width:920px;margin:0 auto}
+.sm{min-height:38px;padding:7px 14px;font-size:14px}
+.sec{margin:28px 0 2px;font-size:19px}
+.empty{text-align:center;color:var(--mut);padding:56px 20px}
+.empty .big{font-size:46px}
+.chip{display:inline-block;background:var(--ac2);color:var(--ac3);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
 
-#main{flex:1;min-width:0;width:100%;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);background:var(--panel)}
-#menu{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;font-size:18px}
-#ttl{flex:1;min-width:0;font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:6px 2px}
-#st{color:var(--mut);font-size:12px;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---------- barra flotante ---------- */
+#nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 28px));display:flex;gap:4px;padding:6px;background:rgba(15,21,35,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:20}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:6px 2px;border:0;background:none;color:var(--mut);border-radius:20px;font-size:11px;font-weight:600}
+#nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav button.on{background:var(--ac2);color:var(--ac)}
+
+/* ---------- chats ---------- */
+.ci{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:18px;margin-bottom:10px;cursor:pointer}
+.ci:hover{border-color:var(--ac)}
+.ci .av{width:54px;height:54px;font-size:20px}
+.ci .info{flex:1;min-width:0}
+.ci .tt{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci .su{font-size:13px;color:var(--mut);margin-top:2px}
+.ci .pv{font-size:13px;color:var(--mut);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ci .x{background:none;border:0;color:var(--mut);min-width:40px;min-height:40px;padding:6px;flex:none}
+.pi{cursor:default}
+.pi:hover{border-color:var(--line)}
+.pi .pv{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pbt{display:flex;gap:6px;flex:none}
+.pbt button{min-height:36px;padding:6px 11px;font-size:13px}
+.addp{width:100%;border-style:dashed;color:var(--mut)}
+
+/* ---------- personajes ---------- */
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.cc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cc .cv{display:grid;place-items:center;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--ac2);font-size:46px;font-weight:700;color:var(--ac)}
+.cc .bd{padding:11px;display:flex;flex-direction:column;gap:7px;flex:1}
+.cc .nm{font-weight:700;font-size:15px}
+.cc .ds{font-size:13px;color:var(--mut);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.cc .bt{display:flex;gap:6px}
+.cc .bt button{flex:1;min-height:36px;padding:6px 8px;font-size:13px}
+.cc.new{border-style:dashed;align-items:center;justify-content:center;min-height:230px;color:var(--mut);cursor:pointer;gap:4px;font-size:14px}
+.cc.new b{font-size:36px;color:var(--ac);font-weight:400;line-height:1}
+
+/* ---------- compartidos ---------- */
+.cat-search{margin-top:10px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+.cat-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.cat-cover{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--ac2);display:grid;place-items:center;font-size:46px;font-weight:700;color:var(--ac)}
+.cat-body{padding:11px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat-title{font-weight:700;font-size:15px;color:var(--tx)}
+.cat-by{font-size:12px;color:var(--ac)}
+.cat-desc{font-size:13px;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.cat-actions{display:flex;gap:6px;margin-top:6px}
+.cat-actions button{flex:1;min-height:36px;padding:6px 8px;font-size:13px}
+.cat-detail{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px;line-height:1.5;white-space:pre-wrap}
+
+/* ---------- configuración ---------- */
+.setc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:2px 16px 16px;margin-bottom:14px}
+.setc h3{margin:16px 0 0;font-size:16px}
+.wide{width:100%}
+.tm{display:flex;gap:12px}
+.tm button{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:2px solid transparent}
+.tm button.on{border-color:var(--tx);box-shadow:inset 0 0 0 2px var(--panel)}
+
+/* ---------- chat ---------- */
+#vChat header{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);background:var(--panel)}
+.ib{display:grid;place-items:center;min-width:42px;min-height:42px;padding:0;border-radius:12px;font-size:20px;flex:none}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#hav{flex:none;display:flex}
+#hav .av{width:42px;height:42px}
+.ht{flex:1;min-width:0}
+#ttl{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#st{color:var(--mut);font-size:12px;max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 #log{flex:1;overflow:auto;padding:14px 10px 18px;-webkit-overflow-scrolling:touch}
 .w{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
@@ -50,108 +112,165 @@ header{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:ca
 .r.bot{align-self:flex-start}
 .r.user{align-self:flex-end;flex-direction:row-reverse}
 .av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:var(--ac2);display:grid;place-items:center;font-weight:600;color:var(--ac);font-size:14px}
-.m{min-width:0;padding:10px 13px;border-radius:16px}
+.m{min-width:0;padding:10px 13px;border-radius:18px}
 .bot .m{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px}
 .user .m{background:var(--ac2);border-bottom-right-radius:4px}
 .n{display:block;font-size:12px;font-weight:600;color:var(--ac);margin-bottom:3px}
 .b{font:16px/1.62 Georgia,"Times New Roman",serif;white-space:pre-wrap;overflow-wrap:anywhere}
 .b em.a{color:var(--ac3)}
 .b.ty{color:var(--mut);font-style:italic}
-.tl{display:flex;gap:6px;margin-top:6px}
-.tl button{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--mut);padding:4px 9px;min-height:32px;font-size:13px;border-radius:8px}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tl button{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--mut);padding:4px 10px;min-height:32px;font-size:13px;border-radius:9px}
 .err{background:#2a1418;border:1px solid #5b2a31;color:#f0b4b4;padding:10px 14px;border-radius:12px;font-size:14px}
 
 #comp{border-top:1px solid var(--line);background:var(--panel);padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
 .c{max-width:760px;margin:0 auto}
 .acts{display:flex;gap:7px;margin-bottom:9px;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .acts::-webkit-scrollbar{display:none}
-.acts button,.acts select{flex:none;width:auto;font-size:13px;padding:7px 11px;min-height:38px;white-space:nowrap;border-radius:9px}
+.acts button,.acts select{flex:none;width:auto;font-size:13px;padding:7px 11px;min-height:38px;white-space:nowrap;border-radius:10px}
 .row{display:flex;gap:6px;align-items:flex-end}
 #inp{flex:1;min-width:0;resize:none;max-height:140px;line-height:1.45}
+#bSug{min-height:44px;min-width:44px}
 #bSend{min-height:44px;padding:10px 15px;flex:none;transition:padding .14s ease,min-height .14s ease,font-size .14s ease}
-.row.typing #bSend{min-height:36px;padding:7px 10px;font-size:13px;border-radius:9px}
+.row.typing #bSend{min-height:36px;padding:7px 10px;font-size:13px;border-radius:10px}
 
+/* ---------- diálogos y hojas ---------- */
 .ov{display:none;position:fixed;inset:0;z-index:40;background:rgba(3,5,10,.78);align-items:center;justify-content:center;padding:14px}
 .ov.show{display:flex}
-.box{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:16px;width:min(540px,95vw);max-height:88dvh;padding:16px;overflow:auto}
+.box{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:18px;width:min(540px,95vw);max-height:88dvh;padding:16px;overflow:auto}
 h2{margin:0 0 4px;font-size:18px}
 .hint{color:var(--mut);font-size:13px;margin:6px 0 0}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .btns button{flex:1 1 auto}
 .pr{display:flex;gap:12px;align-items:center;margin-top:10px}
 .pr .av{width:64px;height:64px;font-size:24px}
-.cat-search{margin-top:10px}
-.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}
-.cat-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--p2);overflow:hidden}
-.cat-cover{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--ac2);display:grid;place-items:center;font-size:32px;font-weight:700;color:var(--ac)}
-.cat-body{padding:11px;display:flex;flex-direction:column;gap:6px;flex:1}
-.cat-title{font-weight:700;font-size:15px;color:var(--tx)}
-.cat-by{font-size:12px;color:var(--ac)}
-.cat-desc{font-size:13px;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:1}
-.cat-actions{display:flex;gap:6px;margin-top:6px}
-.cat-actions button{flex:1;min-height:36px;padding:6px 8px;font-size:13px}
-.cat-detail{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14px;line-height:1.5;white-space:pre-wrap}
-#toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--ac);padding:9px 15px;border-radius:10px;display:none;z-index:60;max-width:92vw;font-size:14px;text-align:center}
-
-.dd{position:relative}
-.ddb,.ddo{display:flex;align-items:center;gap:10px;width:100%;text-align:left}
-.ddn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ddb .av,.ddo .av{width:30px;height:30px;font-size:12px}
-.ddc{color:var(--mut);transition:transform .15s}
-.dd.open .ddc{transform:rotate(180deg)}
-.ddl{display:none;flex-direction:column;gap:4px;margin-top:6px;max-height:240px;overflow:auto;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
-.dd.open .ddl{display:flex}
-.ddo{background:none;border-color:transparent;padding:6px 8px;min-height:44px}
-.ddo.on{background:var(--ac2);border-color:var(--line)}
-.tm{display:flex;gap:10px}
-.tm button{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid transparent}
-.tm button.on{border-color:var(--tx);box-shadow:inset 0 0 0 2px var(--panel)}
+.ov.sheet{align-items:flex-end;padding:0}
+.ov.sheet .box{width:min(560px,100vw);border-radius:22px 22px 0 0;max-height:80dvh;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.shl{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.shi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:52px;border-radius:14px}
+.shi.on{background:var(--ac2);border-color:var(--ac)}
+.shi.dg{color:#f0a0a0}
+.shi .av{width:40px;height:40px;font-size:16px}
+.shi small{display:block;color:var(--mut);font-size:12px}
+#toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--ac);padding:9px 15px;border-radius:12px;display:none;z-index:60;max-width:92vw;font-size:14px;text-align:center}
 #cropCv{display:block;width:100%;max-width:300px;aspect-ratio:1/1;margin:12px auto 0;border-radius:12px;touch-action:none;cursor:grab;background:#000}
 #cropCv:active{cursor:grabbing}
-
-@media(min-width:960px){
- #side{position:static;transform:none;width:280px;flex:none}
- #scrim{display:none!important}
- #menu{display:none}
- #log{padding:18px 14px}
-}
-@media(prefers-reduced-motion:reduce){#side,button{transition:none}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body>
-<div id="scrim"></div>
-<aside id="side">
-  <div><label>Personaje activo</label><div class="dd" id="ddC"><button type="button" class="ddb"></button><div class="ddl"></div></div>
-    <div class="rw"><button id="chEd">Editar</button><button id="chNew">+ Nuevo</button><button id="chDel">Eliminar</button></div>
-    <div class="rw"><button id="bCat">🌐 Catálogo común</button></div>
-  </div>
-  <div><label>Mi Persona</label><div class="dd" id="ddP"><button type="button" class="ddb"></button><div class="ddl"></div></div>
-    <div class="rw"><button id="peEd">Editar</button><button id="peNew">+ Nueva</button><button id="peDel">Eliminar</button></div></div>
-  <button class="pri" id="bNew">+ Nueva historia</button>
-  <div id="list"></div>
-  <div class="rw" style="margin-top:0">
-    <button id="bQuickSave" title="Guardar perfil en la nube">☁️ Guardar</button>
-    <button id="bQuickLoad" title="Cargar perfil desde la nube">☁️ Cargar</button>
-  </div>
-  <button id="bSet">Ajustes avanzados</button>
-</aside>
 
-<div id="main">
-  <header><button id="menu" aria-label="Menú">☰</button><div id="ttl" title="Toca para renombrar"></div><span id="st" role="status"></span></header>
+<!-- ============ CHATS ============ -->
+<section class="view on" data-v="chats" id="vChats">
+  <div class="vh"><h1>Chats</h1><button class="pri sm" id="bNew">＋ Nueva historia</button></div>
+  <div class="vb"><div class="wrap" id="chatList"></div></div>
+</section>
+
+<!-- ============ MIS PERSONAJES ============ -->
+<section class="view" data-v="chars" id="vChars">
+  <div class="vh"><h1>Mis personajes</h1><button class="pri sm" data-a="newc">＋ Nuevo</button></div>
+  <div class="vb"><div class="wrap">
+    <div class="cc-grid" id="charGrid"></div>
+    <h2 class="sec">Mis personas</h2>
+    <p class="hint" style="margin:0 0 12px">Así te ve la IA en las historias. Toca “Usar” para elegir con cuál empiezas las historias nuevas.</p>
+    <div id="persList"></div>
+  </div></div>
+</section>
+
+<!-- ============ COMPARTIDOS ============ -->
+<section class="view" data-v="shared" id="vShared">
+  <div class="vh"><h1>Compartidos</h1><button class="sm" id="catRef" aria-label="Actualizar">↻ Actualizar</button></div>
+  <div class="vb"><div class="wrap">
+    <p class="hint" style="margin:0">Personajes publicados. Revisa su ficha e impórtalos a tu perfil. Para compartir uno tuyo: Personajes → Editar → Compartir en el catálogo.</p>
+    <input class="cat-search" id="catQ" type="search" autocomplete="off" placeholder="Buscar personaje por nombre o rasgo…">
+    <div id="catList" class="cat-grid"></div>
+    <div id="catPreview" style="display:none;margin-top:12px">
+      <div class="pr" id="catPvHead"></div>
+      <div class="cat-detail" id="catPvBody"></div>
+      <div class="btns">
+        <button class="pri" id="catPvImp">Importar a mis personajes</button>
+        <button id="catPvBack">Volver a la galería</button>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ CONFIGURACIÓN ============ -->
+<section class="view" data-v="set" id="dSet">
+  <div class="vh"><h1>Configuración</h1></div>
+  <div class="vb"><div class="wrap">
+    <div class="setc">
+      <h3>Apariencia</h3>
+      <label>Color de la app</label>
+      <div class="tm" id="tm">
+        <button type="button" data-t="rosa" style="background:#f49ac1" aria-label="Rosa" title="Rosa"></button>
+        <button type="button" data-t="morado" style="background:#b79cf5" aria-label="Morado" title="Morado"></button>
+        <button type="button" data-t="celeste" style="background:#7cc8f5" aria-label="Celeste" title="Celeste"></button>
+        <button type="button" data-t="amarillo" style="background:#f2d15c" aria-label="Amarillo" title="Amarillo"></button>
+      </div>
+    </div>
+    <div class="setc">
+      <h3>Inteligencia artificial</h3>
+      <p class="hint">Tu clave se guarda en este navegador y solo se envía al proveedor que elijas.</p>
+      <label for="sP">Proveedor</label>
+      <select id="sP"><option value="groq">Groq (rápido)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (modelos :free)</option></select>
+      <label for="sK">API key</label><input id="sK" type="password" autocomplete="off" placeholder="Pega tu clave aquí">
+      <p class="hint" id="sH"></p>
+      <label for="sM">Modelo</label><select id="sM"></select>
+      <label for="sT">Temperatura: <span id="sTv"></span></label><input id="sT" type="range" min="0.3" max="1.2" step="0.05">
+      <label for="sA">Actualizar memoria automáticamente cada N mensajes (0 = nunca)</label><input id="sA" type="number" min="0" max="200">
+      <label for="sW">Mensajes recientes que se envían a la IA</label><input id="sW" type="number" min="6" max="200">
+    </div>
+    <div class="setc">
+      <h3>Perfil y nube</h3>
+      <label for="sSyncKey">Clave de perfil (solo se aceptan las 2 claves autorizadas)</label>
+      <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ingresa tu clave de perfil">
+      <p class="hint" id="syncMsg" role="status"></p>
+      <div class="btns"><button id="bCloudSave">☁️ Guardar en nube</button><button id="bCloudLoad">☁️ Cargar perfil</button></div>
+      <div class="btns"><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button></div>
+      <input type="file" id="sFile" accept="application/json,.json" hidden>
+    </div>
+    <button class="pri wide" id="sSave">Guardar ajustes</button>
+  </div></div>
+</section>
+
+<!-- ============ CHAT ============ -->
+<section class="view" data-v="chat" id="vChat">
+  <header>
+    <button class="ib" id="bBack" aria-label="Volver a mis chats"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <span id="hav"></span>
+    <div class="ht"><div id="ttl" title="Toca para renombrar"></div><div id="sub"></div></div>
+    <span id="st" role="status"></span>
+    <button class="ib" id="bMore" aria-label="Más opciones">⋯</button>
+  </header>
   <div id="log"><div class="w" id="msgs"></div></div>
   <div id="comp"><div class="c">
     <div class="acts">
       <button id="qU" title="Envolver el texto en guiones bajos">_acción_</button>
       <button id="qA" title="Envolver el texto en asteriscos">*acción*</button>
+      <button id="qQ" title="Envolver el texto en comillas">&quot;texto&quot;</button>
       <button id="qN">Nota de escena</button>
-      <button id="bReg">↻ Regenerar</button>
-      <button id="bEd">✎ Editar último</button>
-      <button id="bDel">⌫ Borrar último</button>
       <button id="bMem">Memoria</button>
       <select id="len" aria-label="Longitud de respuesta"><option value="corta">Corta</option><option value="media">Media</option><option value="larga">Larga</option></select>
     </div>
-    <div class="row" id="compRow"><textarea id="inp" rows="1" placeholder="Escribe tu parte… (_acción_ o *acción* para narrar)"></textarea><button class="pri" id="bSend">Enviar</button></div>
+    <div class="row" id="compRow">
+      <button id="bSug" title="Sugerir mi respuesta con IA" aria-label="Sugerir mi respuesta con IA">✨</button>
+      <textarea id="inp" rows="1" placeholder="Escribe tu parte… (_acción_ o *acción* para narrar)"></textarea>
+      <button class="pri" id="bSend">Enviar</button>
+    </div>
   </div></div>
+</section>
+
+<!-- ============ BARRA FLOTANTE ============ -->
+<nav id="nav" aria-label="Navegación">
+  <button data-v="chats" class="on"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg><span>Chats</span></button>
+  <button data-v="chars"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Personajes</span></button>
+  <button data-v="shared"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Compartidos</span></button>
+  <button data-v="set"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>Ajustes</span></button>
+</nav>
+
+<div class="ov sheet" id="dSheet" role="dialog" aria-modal="true">
+  <div class="box"><h2 id="shT"></h2><div class="shl" id="shL"></div><div class="btns"><button id="shX">Cerrar</button></div></div>
 </div>
 
 <div class="ov" id="dQuick" role="dialog" aria-modal="true">
@@ -185,57 +304,6 @@ h2{margin:0 0 4px;font-size:18px}
   </div>
 </div>
 
-<div class="ov" id="dCat" role="dialog" aria-modal="true">
-  <div class="box">
-    <h2>Personajes compartidos</h2>
-    <p class="hint">Explora los personajes publicados, revisa su apariencia y descripción, e impórtalos a tu perfil.</p>
-    <div class="btns">
-      <button class="pri" id="catPub">Publicar actual</button>
-      <button id="catRef">↻ Actualizar</button>
-      <button id="catClose">Cerrar</button>
-    </div>
-    <input class="cat-search" id="catQ" type="search" autocomplete="off" placeholder="Buscar personaje por nombre o rasgo…">
-    <div id="catList" class="cat-grid"></div>
-    <div id="catPreview" style="display:none;margin-top:12px">
-      <div class="pr" id="catPvHead"></div>
-      <div class="cat-detail" id="catPvBody"></div>
-      <div class="btns">
-        <button class="pri" id="catPvImp">Importar a mis personajes</button>
-        <button id="catPvBack">Volver a la galería</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="ov" id="dSet" role="dialog" aria-modal="true">
-  <div class="box">
-    <h2>Ajustes avanzados</h2>
-    <p class="hint">Tu clave se guarda en este navegador y solo se envía al proveedor que elijas.</p>
-    <label>Color de la app</label><div class="tm" id="tm">
-    <button type="button" data-t="rosa" style="background:#f49ac1" aria-label="Rosa" title="Rosa"></button>
-    <button type="button" data-t="morado" style="background:#b79cf5" aria-label="Morado" title="Morado"></button>
-    <button type="button" data-t="celeste" style="background:#7cc8f5" aria-label="Celeste" title="Celeste"></button>
-    <button type="button" data-t="amarillo" style="background:#f2d15c" aria-label="Amarillo" title="Amarillo"></button>
-  </div>
-    <label for="sP">Proveedor</label>
-    <select id="sP"><option value="groq">Groq (rápido)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (modelos :free)</option></select>
-    <label for="sK">API key</label><input id="sK" type="password" autocomplete="off" placeholder="Pega tu clave aquí">
-    <p class="hint" id="sH"></p>
-    <label for="sM">Modelo</label><select id="sM"></select>
-    <label for="sT">Temperatura: <span id="sTv"></span></label><input id="sT" type="range" min="0.3" max="1.2" step="0.05">
-    <label for="sA">Actualizar memoria automáticamente cada N mensajes (0 = nunca)</label><input id="sA" type="number" min="0" max="200">
-    <label for="sW">Mensajes recientes que se envían a la IA</label><input id="sW" type="number" min="6" max="200">
-
-    <label for="sSyncKey">Clave de perfil (solo se aceptan las 2 claves autorizadas)</label>
-    <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ingresa tu clave de perfil">
-    <p class="hint" id="syncMsg" role="status"></p>
-    <div class="btns"><button id="bCloudSave">Guardar en nube</button><button id="bCloudLoad">Cargar perfil</button></div>
-
-    <div class="btns"><button class="pri" id="sSave">Guardar</button><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button><button id="sClose">Cerrar</button></div>
-    <input type="file" id="sFile" accept="application/json,.json" hidden>
-  </div>
-</div>
-
 <div class="ov" id="dCh" role="dialog" aria-modal="true">
   <div class="box">
     <h2>Personaje</h2>
@@ -249,6 +317,7 @@ h2{margin:0 0 4px;font-size:18px}
     <label for="cR">Ritmo y límites de la relación (ej. slow burn estricto)</label><textarea id="cR" rows="3" placeholder="Ej: slow burn estricto. Confía poco a poco. Sin confesiones ni contacto físico hasta que la trama lo gane."></textarea>
     <label for="cW">Ficha fija / lorebook (datos que nunca deben olvidarse)</label><textarea id="cW" rows="3"></textarea>
     <div class="btns"><button class="pri" id="cSave">Guardar</button><button id="cClose">Cancelar</button></div>
+    <div class="btns"><button id="cShare">🌐 Compartir en el catálogo</button><button class="dg" id="cDel">Eliminar personaje</button></div>
   </div>
 </div>
 
@@ -262,6 +331,7 @@ h2{margin:0 0 4px;font-size:18px}
     <label for="pD">Personalidad, carácter y forma de hablar</label><textarea id="pD" rows="4" placeholder="Ej: Determinada, competitiva, sarcástica cuando la provocan, orgullosa pero disciplinada."></textarea>
     <label for="pB">Trasfondo, ocupación y relación con el personaje</label><textarea id="pB" rows="4" placeholder="Ej: Patinadora artística que entrena para las regionales y nacionales con la meta de llegar a los Juegos Olímpicos. Comparte recinto de hielo con el equipo de hockey."></textarea>
     <div class="btns"><button class="pri" id="pSave">Guardar</button><button id="pClose">Cancelar</button></div>
+    <div class="btns"><button class="dg" id="pDel">Eliminar persona</button></div>
   </div>
 </div>
 
@@ -304,7 +374,7 @@ const PERFILES_PERMITIDOS = {
 };
 
 const $=s=>document.querySelector(s);
-const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const fmt=s=>esc(s)
  .replace(/(^|[^A-Za-z0-9_])_([^_]+?)_(?=$|[^A-Za-z0-9_])/g,'$1<em class="a">$2</em>')
@@ -341,8 +411,8 @@ async function cloudSaveSilent(){
 }
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)}
 const st=m=>$('#st').textContent=m;
-const av=(img,n)=>img?'<img class="av" src="'+img+'" alt="">':'<span class="av">'+esc((n||'?')[0].toUpperCase())+'</span>';
-function isOpen(id){const el=$(id);return !!(el&&el.classList.contains('show'))}
+const av=(img,n)=>img?'<img class="av" src="'+esc(img)+'" alt="">':'<span class="av">'+esc((n||'?')[0].toUpperCase())+'</span>';
+function isOpen(id){const el=$(id);return !!(el&&(el.classList.contains('show')||el.classList.contains('on')))}
 function openDlg(d){if(d)d.classList.add('show')}
 function closeDlg(d){if(d)d.classList.remove('show')}
 function closeAllDlgs(){document.querySelectorAll('.ov').forEach(d=>closeDlg(d))}
@@ -352,20 +422,6 @@ function applyTheme(){
   const t=THEMES[S.set.theme]?S.set.theme:'rosa';
   document.documentElement.dataset.tema=t;
   document.querySelectorAll('#tm button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-}
-
-function dd(id,items,val,pick){
-  const root=$('#'+id),b=root.querySelector('.ddb'),l=root.querySelector('.ddl');
-  const sel=items.find(x=>x.id===val)||items[0];
-  b.innerHTML=(sel?av(sel.img,sel.name):'')+'<span class="ddn">'+esc(sel?(sel.name||'Sin nombre'):'')+'</span><span class="ddc">▾</span>';
-  l.innerHTML='';
-  items.forEach(x=>{
-    const o=document.createElement('button');o.type='button';o.className='ddo'+(sel&&x.id===sel.id?' on':'');
-    o.innerHTML=av(x.img,x.name)+'<span class="ddn">'+esc(x.name||'Sin nombre')+'</span>';
-    o.onclick=()=>{root.classList.remove('open');pick(x.id)};
-    l.append(o);
-  });
-  b.onclick=()=>root.classList.toggle('open');
 }
 
 /* Recorte de foto: arrastrar, zoom con slider, rueda o pellizco */
@@ -398,11 +454,10 @@ function boot(){
   applyTheme();
   if(!PROV.groq.models.includes(S.set.model.groq))S.set.model.groq=PROV.groq.models[0];
   if(!S.pers.length){const p={id:uid(),name:'Yo',phys:'',desc:'',bg:'',img:''};S.pers.push(p);S.per=p.id}
-  if(!S.chars.length){const h={id:uid(),name:'Personaje',img:'',phys:'',prompt:'',greeting:'',examples:'',pace:'',world:''};S.chars.push(h);S.char=h.id}
-  if(!ch(S.char))S.char=S.chars[0].id;
+  if(S.char&&!ch(S.char))S.char=null;
+  if(!S.char&&S.chars.length)S.char=S.chars[0].id;
   if(!pe(S.per))S.per=S.pers[0].id;
-  let c=cur();
-  if(!c||c.cid!==S.char){c=S.chats.find(x=>x.cid===S.char);if(c)S.cur=c.id;else return newChat(false)}
+  if(S.cur&&!cur())S.cur=null;
   save();render();
 }
 function applyGreeting(text,h,p){
@@ -413,49 +468,137 @@ function createChatWithGreeting(customGreeting){
   const baseName=(h&&h.name&&h.name.trim())||'Historia';
   const sameCharCount=S.chats.filter(x=>x.cid===S.char).length;
   const defaultTitle=sameCharCount?baseName+' '+(sameCharCount+1):baseName;
-  const c={id:uid(),cid:S.char,pid:S.per,title:defaultTitle,msgs:[],summary:'',since:0};
+  const c={id:uid(),cid:S.char,pid:S.per,title:defaultTitle,msgs:[],summary:'',since:0,ts:Date.now()};
   const trimmed=(customGreeting||'').trim();
   const rawGreeting=trimmed||h.greeting||'';
   if(trimmed && !h.greeting)h.greeting=trimmed;
   if(rawGreeting)c.msgs.push({r:'bot',t:applyGreeting(rawGreeting,h,p)});
-  S.chats.unshift(c);S.cur=c.id;save();scheduleCloudSave();render();closeSide();
+  S.chats.unshift(c);S.cur=c.id;save();scheduleCloudSave();go('chat');
 }
 function newChat(askFirst){
   if(askFirst===false){createChatWithGreeting('');return;}
-  closeSide();
   $('#initMsg').value='';
   openDlg($('#dInit'));
 }
 function delChat(id){
   const c=S.chats.find(x=>x.id===id);
   if(!c||!confirm('¿Eliminar "'+c.title+'"? No se puede deshacer.'))return;
-  S.chats=S.chats.filter(x=>x.id!==id);S.cur=null;boot();scheduleCloudSave();
+  S.chats=S.chats.filter(x=>x.id!==id);if(S.cur===id)S.cur=null;
+  save();scheduleCloudSave();render();
+}
+
+/* ---------- navegación y pantallas ---------- */
+let view='chats';
+const nmsg=n=>n+(n===1?' mensaje':' mensajes');
+const scrollEnd=()=>{const l=$('#log');l.scrollTop=l.scrollHeight};
+function go(v){
+  view=v;
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  $('#nav').style.display=v==='chat'?'none':'flex';
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='set')fillSetView();
+  if(v==='shared')loadCatalog();
+  render();
+  if(v==='chat')syncComposer();
 }
 function render(){
-  const h=ch(S.char),c=cur();
-  dd('ddC',S.chars,S.char,id=>{S.char=id;S.cur=null;boot();closeSide()});
-  dd('ddP',S.pers,c&&pe(c.pid)?c.pid:S.per,id=>{S.per=id;const cc=cur();if(cc)cc.pid=id;save();scheduleCloudSave();render()});
+  if(view==='chats')renderChats();
+  else if(view==='chars')renderChars();
+  else if(view==='chat')renderChat();
+}
+function renderChats(){
+  const box=$('#chatList');
+  const arr=S.chats.slice().sort((a,b)=>(b.ts||0)-(a.ts||0));
+  if(!arr.length){
+    box.innerHTML='<div class="empty"><div class="big">💬</div><p>Todavía no tienes historias.<br>Elige un personaje para empezar a conversar.</p><button class="pri" data-go="chars">Ir a mis personajes</button></div>';
+    return;
+  }
+  box.innerHTML=arr.map(c=>{
+    const h=ch(c.cid)||{name:'Personaje',img:''};
+    const last=c.msgs[c.msgs.length-1];
+    const pv=last?last.t.replace(/[_*]/g,'').replace(/\s+/g,' ').trim().slice(0,100):'Sin mensajes todavía';
+    return '<div class="ci" data-c="'+c.id+'">'+av(h.img,h.name)
+      +'<div class="info"><div class="tt">'+esc(c.title)+'</div><div class="su">'+esc(h.name)+' · <span class="chip">💬 '+nmsg(c.msgs.length)+'</span></div><div class="pv">'+esc(pv)+'</div></div>'
+      +'<button class="x" data-x="'+c.id+'" aria-label="Eliminar historia">✕</button></div>';
+  }).join('');
+}
+function renderChars(){
+  $('#charGrid').innerHTML=S.chars.map(h=>{
+    const n=S.chats.filter(x=>x.cid===h.id).reduce((a,x)=>a+x.msgs.length,0);
+    const d=(h.prompt||h.phys||h.world||'').trim();
+    return '<div class="cc">'+(h.img?'<img class="cv" src="'+esc(h.img)+'" alt="">':'<div class="cv">'+esc((h.name||'?')[0].toUpperCase())+'</div>')
+      +'<div class="bd"><div class="nm">'+esc(h.name||'Sin nombre')+'</div><div class="ds">'+(d?esc(d):'Sin descripción todavía.')+'</div>'
+      +'<div><span class="chip">💬 '+nmsg(n)+'</span></div>'
+      +'<div class="bt"><button class="pri" data-a="chat" data-id="'+h.id+'">Chatear</button><button data-a="edit" data-id="'+h.id+'">Editar</button></div></div></div>';
+  }).join('')+'<div class="cc new" data-a="newc"><b>＋</b>Nuevo personaje</div>';
+  $('#persList').innerHTML=S.pers.map(p=>{
+    const on=p.id===S.per;
+    return '<div class="ci pi">'+av(p.img,p.name)
+      +'<div class="info"><div class="tt">'+esc(p.name||'Sin nombre')+(on?' <span class="chip">En uso</span>':'')+'</div><div class="pv">'+esc((p.desc||p.phys||p.bg||'Sin descripción todavía.').trim())+'</div></div>'
+      +'<div class="pbt">'+(on?'':'<button data-a="puse" data-id="'+p.id+'">Usar</button>')+'<button data-a="pedit" data-id="'+p.id+'">Editar</button></div></div>';
+  }).join('')+'<button class="addp" data-a="pnew">＋ Nueva persona</button>';
+}
+function renderChat(){
+  const c=cur(),h=c&&ch(c.cid);
+  if(!c||!h){go('chats');return}
+  $('#ttl').textContent=c.title;
+  $('#sub').textContent=h.name+' · '+nmsg(c.msgs.length);
+  $('#hav').innerHTML=av(h.img,h.name);
   $('#len').value=S.set.len;
-  const list=$('#list');list.innerHTML='';
-  S.chats.filter(x=>x.cid===S.char).forEach(x=>{
-    const d=document.createElement('div');d.className='ci'+(x.id===S.cur?' on':'');
-    const t=document.createElement('button');t.className='t';t.textContent=x.title;t.onclick=()=>{S.cur=x.id;if(pe(x.pid))S.per=x.pid;save();render();closeSide()};
-    const k=document.createElement('button');k.className='x';k.textContent='✕';k.title='Eliminar';k.setAttribute('aria-label','Eliminar historia');k.onclick=()=>delChat(x.id);
-    d.append(t,k);list.append(d);
-  });
-  $('#ttl').textContent=c?c.title:'MI IA';
   const box=$('#msgs');box.innerHTML='';
-  if(!c)return;
   c.msgs.forEach((m,i)=>{
     const u=m.r==='user',who=u?(pe(c.pid)||{name:'Tú',img:''}):h;
+    const rg=(!u&&i===c.msgs.length-1)?'<button data-g="1" aria-label="Regenerar respuesta">↻ Regenerar</button>':'';
     const d=document.createElement('div');d.className='r '+m.r;
-    d.innerHTML=av(who.img,who.name)+'<div class="m"><span class="n">'+esc(who.name)+'</span><div class="b">'+fmt(m.t)+'</div><div class="tl"><button data-e="'+i+'" aria-label="Editar mensaje">✎</button><button data-d="'+i+'" aria-label="Borrar mensaje">✕</button></div></div>';
+    d.innerHTML=av(who.img,who.name)+'<div class="m"><span class="n">'+esc(who.name)+'</span><div class="b">'+fmt(m.t)+'</div><div class="tl">'+rg+'<button data-e="'+i+'" aria-label="Editar mensaje">✎</button><button data-d="'+i+'" aria-label="Borrar mensaje">✕</button></div></div>';
     box.append(d);
   });
   scrollEnd();
 }
-const scrollEnd=()=>{const l=$('#log');l.scrollTop=l.scrollHeight};
-function closeSide(){$('#side').classList.remove('open');$('#scrim').classList.remove('open')}
+function sheet(title,items){
+  $('#shT').textContent=title;
+  const l=$('#shL');l.innerHTML='';
+  items.forEach(it=>{
+    const b=document.createElement('button');b.type='button';b.className='shi'+(it.on?' on':'')+(it.danger?' dg':'');
+    b.innerHTML=(it.av||'')+'<span class="ell">'+esc(it.label)+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</span>';
+    b.onclick=()=>{closeDlg($('#dSheet'));it.fn()};
+    l.append(b);
+  });
+  openDlg($('#dSheet'));
+}
+function openStory(id){
+  const c=S.chats.find(x=>x.id===id);if(!c)return;
+  S.cur=c.id;S.char=c.cid;if(pe(c.pid))S.per=c.pid;save();go('chat');
+}
+function openCharChat(id){
+  S.char=id;
+  const last=S.chats.filter(x=>x.cid===id).sort((a,b)=>(b.ts||0)-(a.ts||0))[0];
+  if(last)openStory(last.id);else newChat(true);
+}
+function renameChat(){
+  const c=cur(),n=c&&prompt('Nuevo nombre de la historia',c.title);
+  if(n&&n.trim()){c.title=n.trim().slice(0,60);save();scheduleCloudSave();render()}
+}
+function pickPersona(){
+  const c=cur();if(!c)return;
+  sheet('¿Quién eres en esta historia?',S.pers.map(p=>({av:av(p.img,p.name),label:p.name||'Sin nombre',sub:(p.desc||p.phys||'').slice(0,60),on:p.id===c.pid,
+    fn:()=>{c.pid=p.id;S.per=p.id;save();scheduleCloudSave();render()}})));
+}
+function delChar(id){
+  const h=ch(id);
+  if(!h||!confirm('¿Eliminar a "'+h.name+'" y todas sus historias? No se puede deshacer.'))return false;
+  S.chars=S.chars.filter(x=>x.id!==id);S.chats=S.chats.filter(x=>x.cid!==id);
+  if(!cur())S.cur=null;
+  save();scheduleCloudSave();boot();return true;
+}
+function delPers(id){
+  const p=pe(id);if(!p)return false;
+  if(S.pers.length<2){toast('Necesitas al menos una Persona.');return false}
+  if(!confirm('¿Eliminar la Persona "'+p.name+'"?'))return false;
+  S.pers=S.pers.filter(x=>x.id!==id);S.per=S.pers[0].id;
+  S.chats.forEach(c=>{if(c.pid===id)c.pid=S.per});
+  save();scheduleCloudSave();render();return true;
+}
 
 function sys(c){
   const h=ch(c.cid),p=pe(c.pid),u=p?p.name:'la usuaria';
@@ -463,7 +606,7 @@ function sys(c){
   let s='Eres '+h.name+' en un roleplay literario e inmersivo, en español.\n';
   if(h.phys)s+='\n# Apariencia física de '+h.name+'\n'+ph(h.phys)+'\n';
   s+=ph(h.prompt||'')
-   +'\n\n# REGLAS DE ROL (estrictas)\n- Nunca controles las acciones, diálogos, pensamientos ni emociones de '+u+'. Escribe solo a '+h.name+' y el entorno.\n- Mantén la voz y la psicología de '+h.name+'. Nada de respuestas genéricas de asistente, ni muletillas, ni aperturas repetidas.\n- Las descripciones deben ser breves y funcionales (solo gestos, lenguaje corporal o acciones que importen en la escena). Elimina el relleno ambiental o sensorial irrelevante (no describas el clima, la decoración ni la luz salvo que afecten directamente la acción). Prioriza mostrar lo que '+h.name+' piensa, evalúa o siente por dentro y el subtexto detrás de lo que dice. Nunca rompas el personaje ni menciones que eres una IA.\n\n# FORMATO\n- Las acciones y la narración van entre guiones bajos, así: _se acerca a la ventana_. Los diálogos van en texto normal, sin comillas. Respeta esto en cada respuesta. Si '+u+' marca sus acciones con *asteriscos* en vez de guiones bajos, significa lo mismo: acción o narración.\n- Longitud: '+LEN[S.set.len].d;
+   +'\n\n# REGLAS DE ROL (estrictas)\n- Nunca controles las acciones, diálogos, pensamientos ni emociones de '+u+'. Escribe solo a '+h.name+' y el entorno.\n- Mantén la voz y la psicología de '+h.name+'. Nada de respuestas genéricas de asistente, ni muletillas, ni aperturas repetidas.\n- Las descripciones deben ser breves y funcionales (solo gestos, lenguaje corporal o acciones que importen en la escena). Elimina el relleno ambiental o sensorial irrelevante (no describas el clima, la decoración ni la luz salvo que afecten directamente la acción). Prioriza mostrar lo que '+h.name+' piensa, evalúa o siente por dentro y el subtexto detrás de lo que dice. Nunca rompas el personaje ni menciones que eres una IA.\n\n# FORMATO\n- Las acciones y la narración van entre guiones bajos, así: _se acerca a la ventana_. Los diálogos van en texto normal, sin comillas. Respeta esto en cada respuesta. Si '+u+' marca sus acciones con *asteriscos* en vez de guiones bajos, significa lo mismo: acción o narración. Si '+u+' escribe sus diálogos entre "comillas", es solo su estilo de escritura.\n- Longitud: '+LEN[S.set.len].d;
   if(h.pace)s+='\n\n# RITMO Y LÍMITES DE LA RELACIÓN (máxima prioridad)\n'+ph(h.pace)+'\nNo aceleres vínculos, confesiones ni cercanía sin un desarrollo gradual.';
   if(p){
     let pInfo=[];
@@ -531,7 +674,7 @@ function key(){
 }
 function setBusy(b,stop){
   busy=b;const s=$('#bSend');s.textContent=b&&stop?'Detener':'Enviar';s.disabled=b&&!stop;
-  ['bReg','bEd','bDel','bSum'].forEach(i=>$('#'+i).disabled=b);
+  ['bSum','bSug'].forEach(i=>$('#'+i).disabled=b);
 }
 async function respond(){
   const c=cur(),h=ch(c.cid);setBusy(true,true);
@@ -546,7 +689,7 @@ async function respond(){
   }
   ctl=null;
   if(ok){
-    if(out.trim()){c.msgs.push({r:'bot',t:out.trim()});c.since=(c.since||0)+2;save();scheduleCloudSave()}
+    if(out.trim()){c.msgs.push({r:'bot',t:out.trim()});c.ts=Date.now();c.since=(c.since||0)+2;save();scheduleCloudSave()}
     render();
   }
   setBusy(false);
@@ -555,7 +698,7 @@ async function respond(){
 function send(){
   if(busy)return;
   const v=$('#inp').value.trim();if(!v||!key())return;
-  const c=cur();c.msgs.push({r:'user',t:v});
+  const c=cur();c.msgs.push({r:'user',t:v});c.ts=Date.now();
   if(/^Historia( \d+)?$/.test(c.title))c.title=v.slice(0,32);
   $('#inp').value='';syncComposer();save();scheduleCloudSave();render();respond();
 }
@@ -586,6 +729,33 @@ function sceneNote(){
   const n=prompt('Nota de escena (ej: empieza a llover, es de noche)');
   if(!n||!n.trim())return;
   const i=$('#inp');i.value=(i.value?i.value+'\n':'')+'[Nota de escena: '+n.trim()+']';i.focus();syncComposer();
+}
+
+let sugText='';
+async function suggest(){
+  if(busy)return;
+  const c=cur();if(!c||!key())return;
+  const h=ch(c.cid),p=pe(c.pid)||{name:'Tú'},inp=$('#inp');
+  const draft=inp.value.trim(),seed=(draft&&draft!==sugText)?draft:'';
+  setBusy(true,false);st('Pensando tu respuesta…');$('#bSug').textContent='…';
+  const info=[];
+  if(p.phys)info.push('Apariencia: '+p.phys);
+  if(p.desc)info.push('Personalidad: '+p.desc);
+  if(p.bg)info.push('Trasfondo: '+p.bg);
+  const hist=c.msgs.slice(-16).map(m=>(m.r==='user'?p.name:h.name)+': '+m.t).join('\n\n');
+  const q='Escribe el SIGUIENTE mensaje de '+p.name+' (la usuaria) para responderle a '+h.name+', de forma coherente con lo que se está hablando y con el punto exacto de la escena.\n\n'
+    +'# Quién es '+p.name+'\n'+(info.join('\n')||'(sin ficha)')+'\n\n'
+    +'# Con quién habla: '+h.name+'\n'+((h.phys||'')+'\n'+(h.prompt||'')).trim().slice(0,900)+'\n\n'
+    +(c.summary?'# Memoria de la trama\n'+c.summary+'\n\n':'')
+    +'# Últimos mensajes\n'+hist+'\n\n'
+    +(seed?'# Idea o borrador de '+p.name+' (desarróllalo respetando su intención)\n'+seed+'\n\n':'')
+    +'# Reglas\n- Escribe SOLO lo que dice o hace '+p.name+'. Nunca escribas acciones, diálogos ni pensamientos de '+h.name+'.\n- Las acciones y la narración van entre guiones bajos, así: _se cruza de brazos_. Los diálogos van en texto normal, sin comillas.\n- Mantén la personalidad de '+p.name+' y el ritmo de la relación; no adelantes la trama.\n- Longitud: '+LEN[S.set.len].d+'\n- Devuelve únicamente el mensaje: sin etiquetas, sin el nombre al inicio y sin explicaciones.';
+  try{
+    let t=(await gen('Eres un coescritor de roleplay que redacta el turno de la usuaria, en español.',[{role:'user',text:q}],S.set.len,null,null)).trim();
+    if(t.toLowerCase().startsWith((p.name+':').toLowerCase()))t=t.slice(p.name.length+1).trim();
+    inp.value=t;sugText=t;syncComposer();inp.focus();
+  }catch(e){toast(e.message)}
+  $('#bSug').textContent='✨';st('');setBusy(false);
 }
 
 function openMem(){const c=cur();$('#sum').value=c.summary||'';$('#sumMsg').textContent='';openDlg($('#dMem'))}
@@ -765,21 +935,21 @@ async function loadCatalog(){
     renderCatalog(items);
   }catch(e){box.innerHTML='<p class="hint" style="grid-column:1/-1">No se pudo cargar el catálogo ('+esc(e.message)+'.</p>';}
 }
-async function publishCurrentChar(){
-  const h=ch(S.char);
-  if(!h||!h.name)return toast('Selecciona un personaje con nombre primero.');
+async function publishChar(id){
+  const h=ch(id);
+  if(!h||!h.name)return toast('Ese personaje necesita un nombre.');
   const author=S.set.syncKey==='magda2026'?'Magda':'Fran';
   const entry={id:h.id,name:h.name,img:h.img||'',phys:h.phys||'',prompt:h.prompt||'',greeting:h.greeting||'',examples:h.examples||'',pace:h.pace||'',world:h.world||'',author,updatedAt:Date.now()};
   try{
     const r=await fetch(FB_URL.trim().replace(/\/+$/,'')+'/catalogo_personajes/'+encodeURIComponent(h.id)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
     if(!r.ok)throw new Error('HTTP '+r.status);
-    toast('"'+h.name+'" publicado en el catálogo.');
-    loadCatalog();
+    toast('"'+h.name+'" publicado en Compartidos.');
+    if(view==='shared')loadCatalog();
   }catch(e){toast('Error al publicar ('+e.message+').');}
 }
 function importFromCatalog(item){
   const copy={id:uid(),name:item.name||'Personaje',img:item.img||'',phys:item.phys||'',prompt:item.prompt||'',greeting:item.greeting||'',examples:item.examples||'',pace:item.pace||'',world:item.world||''};
-  S.chars.push(copy);S.char=copy.id;S.cur=null;save();scheduleCloudSave();closeDlg($('#dCat'));boot();toast('"'+copy.name+'" agregado a tus personajes.');
+  S.chars.push(copy);S.char=copy.id;S.cur=null;save();scheduleCloudSave();boot();go('chars');toast('"'+copy.name+'" agregado a tus personajes.');
 }
 
 function openQuick(){
@@ -814,10 +984,11 @@ function fillSet(){
   $('#sM').value=ms.includes(cu)?cu:ms[0];$('#sH').innerHTML=PROV[sp].help;
 }
 function stash(){S.set.keys[sp]=$('#sK').value.trim();S.set.model[sp]=$('#sM').value.trim()||PROV[sp].models[0]}
-function openSet(){
+function openSet(){go('set')}
+function fillSetView(){
   sp=S.set.prov;$('#sP').value=sp;$('#sT').value=S.set.temp;$('#sTv').textContent=S.set.temp;
   $('#sA').value=S.set.auto;$('#sW').value=S.set.win;$('#sSyncKey').value=S.set.syncKey||'';$('#syncMsg').textContent='';
-  fillSet();openDlg($('#dSet'));
+  fillSet();
 }
 function exportBackup(){
   const o={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,set:Object.assign({},S.set,{keys:undefined})};
@@ -841,20 +1012,16 @@ let ec,ep;
 function openCh(id){
   ec=id?Object.assign({},ch(id)):{id:uid(),name:'',img:'',phys:'',prompt:'',greeting:'',examples:'',pace:'',world:'',isNew:1};
   $('#cN').value=ec.name;$('#cF').value=ec.phys||'';$('#cP').value=ec.prompt;$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
-  $('#chAv').innerHTML=av(ec.img,ec.name);closeSide();openDlg($('#dCh'));
+  $('#chAv').innerHTML=av(ec.img,ec.name);$('#cShare').style.display=$('#cDel').style.display=ec.isNew?'none':'';openDlg($('#dCh'));
 }
 function openPe(id){
   ep=id?Object.assign({},pe(id)):{id:uid(),name:'',phys:'',desc:'',bg:'',img:'',isNew:1};
-  $('#pN').value=ep.name;$('#pF').value=ep.phys||'';$('#pD').value=ep.desc||'';$('#pB').value=ep.bg||'';$('#peAv').innerHTML=av(ep.img,ep.name);closeSide();openDlg($('#dPe'));
+  $('#pN').value=ep.name;$('#pF').value=ep.phys||'';$('#pD').value=ep.desc||'';$('#pB').value=ep.bg||'';$('#peAv').innerHTML=av(ep.img,ep.name);$('#pDel').style.display=ep.isNew?'none':'';openDlg($('#dPe'));
 }
 
-$('#bNew').onclick=()=>newChat(true);
 $('#initSave').onclick=()=>{createChatWithGreeting($('#initMsg').value);closeDlg($('#dInit'))};
 $('#initClose').onclick=()=>closeDlg($('#dInit'));
-$('#bCat').onclick=()=>{closeSide();openDlg($('#dCat'));loadCatalog()};
-$('#catPub').onclick=publishCurrentChar;
 $('#catRef').onclick=loadCatalog;
-$('#catClose').onclick=()=>closeDlg($('#dCat'));
 $('#catQ').addEventListener('input',()=>renderCatalog(catalogCache));
 $('#catPvBack').onclick=()=>{$('#catPreview').style.display='none';$('#catList').style.display='grid'};
 $('#catPvImp').onclick=()=>{if(previewItem)importFromCatalog(previewItem)};
@@ -875,23 +1042,15 @@ $('#qMore').onclick=()=>{
 };
 
 $('#bSend').onclick=()=>{if(busy&&ctl)ctl.abort();else send()};
-$('#bReg').onclick=regen;
-$('#bEd').onclick=()=>editMsg(cur().msgs.length-1);
-$('#bDel').onclick=()=>{if(!busy&&cur().msgs.length)delMsg(cur().msgs.length-1)};
-$('#bSet').onclick=openSet;$('#bMem').onclick=openMem;$('#bSum').onclick=()=>summarize(false);
-$('#bQuickSave').onclick=()=>cloudSave(true);
-$('#bQuickLoad').onclick=()=>cloudLoad(true);
-$('#qU').onclick=()=>wrapSel('_');$('#qA').onclick=()=>wrapSel('*');$('#qN').onclick=sceneNote;
+$('#bMem').onclick=openMem;$('#bSum').onclick=()=>summarize(false);
+$('#qU').onclick=()=>wrapSel('_');$('#qA').onclick=()=>wrapSel('*');$('#qQ').onclick=()=>wrapSel('"');$('#qN').onclick=sceneNote;
 $('#len').onchange=e=>{S.set.len=e.target.value;save()};
-$('#menu').onclick=()=>{$('#side').classList.add('open');$('#scrim').classList.add('open')};
-$('#scrim').onclick=closeSide;
-$('#ttl').onclick=()=>{const c=cur(),n=c&&prompt('Nuevo nombre de la historia',c.title);if(n&&n.trim()){c.title=n.trim().slice(0,60);save();scheduleCloudSave();render()}};
 $('#msgs').onclick=e=>{
   const b=e.target.closest('button');if(!b||busy)return;
-  if(b.dataset.e!==undefined)editMsg(+b.dataset.e);
+  if(b.dataset.g!==undefined)regen();
+  else if(b.dataset.e!==undefined)editMsg(+b.dataset.e);
   else if(b.dataset.d!==undefined&&confirm('¿Borrar este mensaje?'))delMsg(+b.dataset.d);
 };
-$('#sClose').onclick=()=>closeDlg($('#dSet'));
 $('#cClose').onclick=()=>closeDlg($('#dCh'));
 $('#pClose').onclick=()=>closeDlg($('#dPe'));
 $('#mClose').onclick=()=>closeDlg($('#dMem'));
@@ -901,27 +1060,21 @@ $('#inp').addEventListener('input',syncComposer);
 $('#inp').addEventListener('focus',syncComposer);
 $('#inp').addEventListener('blur',()=>setTimeout(syncComposer,80));
 $('#inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();send()}});
-$('#chEd').onclick=()=>openCh(S.char);$('#chNew').onclick=()=>openCh(null);
-$('#chDel').onclick=()=>{
-  const h=ch(S.char);if(!h||!confirm('¿Eliminar a "'+h.name+'" y todas sus historias? No se puede deshacer.'))return;
-  S.chars=S.chars.filter(x=>x.id!==h.id);S.chats=S.chats.filter(x=>x.cid!==h.id);S.char=null;S.cur=null;boot();scheduleCloudSave();
-};
-$('#peEd').onclick=()=>openPe(S.per);$('#peNew').onclick=()=>openPe(null);
-$('#peDel').onclick=()=>{
-  const p=pe(S.per);if(!p)return;
-  if(S.pers.length<2)return toast('Necesitas al menos una Persona.');
-  if(!confirm('¿Eliminar la Persona "'+p.name+'"?'))return;
-  S.pers=S.pers.filter(x=>x.id!==p.id);S.per=S.pers[0].id;S.chats.forEach(c=>{if(c.pid===p.id)c.pid=S.per});save();scheduleCloudSave();render();
-};
 $('#chPick').onclick=()=>$('#chF').click();
 $('#chF').onchange=e=>{if(e.target.files[0])pic(e.target.files[0],d=>{ec.img=d;$('#chAv').innerHTML=av(d,ec.name)});e.target.value=''};
 $('#chRm').onclick=()=>{ec.img='';$('#chAv').innerHTML=av('',$('#cN').value)};
-$('#cSave').onclick=()=>{
+function collectCh(){
   Object.assign(ec,{name:$('#cN').value.trim()||'Personaje',phys:$('#cF').value.trim(),prompt:$('#cP').value.trim(),greeting:$('#cG').value.trim(),examples:$('#cE').value.trim(),pace:$('#cR').value.trim(),world:$('#cW').value.trim()});
+}
+$('#cSave').onclick=()=>{
+  collectCh();
   const isNew=ec.isNew;delete ec.isNew;
   if(isNew){S.chars.push(ec);S.char=ec.id;S.cur=null}else Object.assign(ch(ec.id),ec);
   closeDlg($('#dCh'));boot();scheduleCloudSave();
 };
+$('#cShare').onclick=()=>{collectCh();Object.assign(ch(ec.id),ec);save();scheduleCloudSave();publishChar(ec.id);boot()};
+$('#cDel').onclick=()=>{if(delChar(ec.id))closeDlg($('#dCh'))};
+$('#pDel').onclick=()=>{if(delPers(ep.id))closeDlg($('#dPe'))};
 $('#pePick').onclick=()=>$('#peF').click();
 $('#peF').onchange=e=>{if(e.target.files[0])pic(e.target.files[0],d=>{ep.img=d;$('#peAv').innerHTML=av(d,ep.name)});e.target.value=''};
 $('#peRm').onclick=()=>{ep.img='';$('#peAv').innerHTML=av('',$('#pN').value)};
@@ -977,7 +1130,46 @@ $('#cropOk').onclick=()=>{
   const d=cv.toDataURL('image/jpeg',.85),cb=cr.cb;cr=null;cp.clear();closeDlg($('#dCrop'));cb(d);
 };
 
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+$('#bBack').onclick=()=>go('chats');
+$('#ttl').onclick=renameChat;
+$('#bMore').onclick=()=>{
+  const c=cur();if(!c)return;const h=ch(c.cid);if(!h)return;
+  sheet('Opciones de la historia',[
+    {label:'Renombrar historia',fn:renameChat},
+    {label:'Cambiar mi Persona',sub:(pe(c.pid)||{}).name,fn:pickPersona},
+    {label:'Nueva historia con '+h.name,fn:()=>newChat(true)},
+    {label:'Editar a '+h.name,fn:()=>openCh(h.id)},
+    {label:'Exportar como .md',fn:()=>exportChat('md')},
+    {label:'Exportar como .txt',fn:()=>exportChat('txt')},
+    {label:'Borrar esta historia',danger:1,fn:()=>{delChat(c.id);if(!cur())go('chats')}}
+  ]);
+};
+$('#bNew').onclick=()=>{
+  if(!S.chars.length){toast('Primero crea un personaje.');go('chars');return}
+  sheet('¿Con quién quieres una nueva historia?',S.chars.map(h=>({av:av(h.img,h.name),label:h.name||'Sin nombre',sub:(h.prompt||h.phys||'').slice(0,60),fn:()=>{S.char=h.id;newChat(true)}})));
+};
+$('#chatList').onclick=e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const x=e.target.closest('[data-x]');if(x){delChat(x.dataset.x);return}
+  const it=e.target.closest('[data-c]');if(it)openStory(it.dataset.c);
+};
+$('#vChars').onclick=e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,id=b.dataset.id;
+  if(a==='chat')openCharChat(id);
+  else if(a==='edit')openCh(id);
+  else if(a==='newc')openCh(null);
+  else if(a==='puse'){S.per=id;save();scheduleCloudSave();render();toast('Usarás a "'+pe(id).name+'" en las historias nuevas.')}
+  else if(a==='pedit')openPe(id);
+  else if(a==='pnew')openPe(null);
+};
+$('#bSug').onclick=suggest;
+$('#shX').onclick=()=>closeDlg($('#dSheet'));
+$('#dSheet').onclick=e=>{if(e.target===e.currentTarget)closeDlg(e.currentTarget)};
+
 boot();
+go('chats');
 syncComposer();
 if(!S.set.keys[S.set.prov]||!S.set.syncKey)openQuick();
 </script>
