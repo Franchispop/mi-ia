@@ -35,18 +35,18 @@ a{color:var(--ac)}
 .vb{flex:1;overflow:auto;padding:4px 16px calc(116px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
 .wrap{max-width:920px;margin:0 auto}
 .sm{min-height:38px;padding:7px 14px;font-size:14px}
-.sec{margin:28px 0 2px;font-size:19px}
+.sec{margin:24px 0 6px;font-size:19px}
 .empty{text-align:center;color:var(--mut);padding:56px 20px}
 .empty .big{font-size:46px}
 .chip{display:inline-block;background:var(--ac2);color:var(--ac3);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
 
 /* ---------- barra flotante ---------- */
-#nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 28px));display:flex;gap:4px;padding:6px;background:rgba(15,21,35,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:20}
-#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:6px 2px;border:0;background:none;color:var(--mut);border-radius:20px;font-size:11px;font-weight:600}
-#nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(490px,calc(100vw - 20px));display:flex;gap:2px;padding:6px;background:rgba(15,21,35,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:20}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:6px 2px;border:0;background:none;color:var(--mut);border-radius:20px;font-size:10.5px;font-weight:600}
+#nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #nav button.on{background:var(--ac2);color:var(--ac)}
 
-/* ---------- chats ---------- */
+/* ---------- chats y perfil ---------- */
 .ci{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:18px;margin-bottom:10px;cursor:pointer}
 .ci:hover{border-color:var(--ac)}
 .ci .av{width:54px;height:54px;font-size:20px}
@@ -57,10 +57,24 @@ a{color:var(--ac)}
 .ci .x{background:none;border:0;color:var(--mut);min-width:40px;min-height:40px;padding:6px;flex:none}
 .pi{cursor:default}
 .pi:hover{border-color:var(--line)}
-.pi .pv{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.pbt{display:flex;gap:6px;flex:none}
+.pi .pv{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.pbt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none}
 .pbt button{min-height:36px;padding:6px 11px;font-size:13px}
-.addp{width:100%;border-style:dashed;color:var(--mut)}
+.addp{width:100%;border-style:dashed;color:var(--mut);margin-top:4px}
+.prof-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.prof-top{display:flex;gap:14px;align-items:center}
+.prof-top .av{width:68px;height:68px;font-size:26px}
+.prof-meta{flex:1;min-width:0}
+.prof-name{font-size:19px;font-weight:800}
+.prof-sub{font-size:13px;color:var(--mut);margin-top:3px}
+.prof-detail{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--tx);line-height:1.5}
+.prof-detail p{margin:0 0 8px}
+.prof-detail p:last-child{margin-bottom:0}
+.prof-detail strong{color:var(--ac3)}
+.sync-bar{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.sync-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sync-title{font-size:14px;font-weight:700}
+.sync-status{font-size:12.5px;color:var(--mut)}
 
 /* ---------- personajes ---------- */
 .cc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
@@ -112,14 +126,14 @@ a{color:var(--ac)}
 .r.bot{align-self:flex-start}
 .r.user{align-self:flex-end;flex-direction:row-reverse}
 .av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:var(--ac2);display:grid;place-items:center;font-weight:600;color:var(--ac);font-size:14px}
-.m{min-width:0;padding:10px 13px;border-radius:18px}
+.m{min-width:0;padding:11px 14px;border-radius:18px}
 .bot .m{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px}
 .user .m{background:var(--ac2);border-bottom-right-radius:4px}
-.n{display:block;font-size:12px;font-weight:600;color:var(--ac);margin-bottom:3px}
-.b{font:16px/1.62 Georgia,"Times New Roman",serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.n{display:block;font-size:12px;font-weight:600;color:var(--ac);margin-bottom:4px}
+.b{font:16px/1.68 Georgia,"Times New Roman",serif;white-space:pre-line;overflow-wrap:anywhere}
 .b em.a{color:var(--ac3)}
 .b.ty{color:var(--mut);font-style:italic}
-.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .tl button{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--mut);padding:4px 10px;min-height:32px;font-size:13px;border-radius:9px}
 .err{background:#2a1418;border:1px solid #5b2a31;color:#f0b4b4;padding:10px 14px;border-radius:12px;font-size:14px}
 
@@ -171,9 +185,6 @@ h2{margin:0 0 4px;font-size:18px}
   <div class="vh"><h1>Mis personajes</h1><button class="pri sm" data-a="newc">＋ Nuevo</button></div>
   <div class="vb"><div class="wrap">
     <div class="cc-grid" id="charGrid"></div>
-    <h2 class="sec">Mis personas</h2>
-    <p class="hint" style="margin:0 0 12px">Así te ve la IA en las historias. Toca “Usar” para elegir con cuál empiezas las historias nuevas.</p>
-    <div id="persList"></div>
   </div></div>
 </section>
 
@@ -192,6 +203,27 @@ h2{margin:0 0 4px;font-size:18px}
         <button id="catPvBack">Volver a la galería</button>
       </div>
     </div>
+  </div></div>
+</section>
+
+<!-- ============ PERFIL Y MIS PERSONAS ============ -->
+<section class="view" data-v="profile" id="vProfile">
+  <div class="vh"><h1>Mi perfil</h1><button class="pri sm" data-a="pnew">＋ Nueva persona</button></div>
+  <div class="vb"><div class="wrap">
+    <div class="sync-bar">
+      <div class="sync-head">
+        <span class="sync-title">Respaldo y sincronización</span>
+        <span class="sync-status" id="profSyncInfo">Listo</span>
+      </div>
+      <div class="btns" style="margin-top:4px">
+        <button class="pri sm" id="bProfSave">💾 Guardar todo</button>
+        <button class="sm" id="bProfLoad">📥 Cargar todo</button>
+      </div>
+    </div>
+    <div class="prof-card" id="profActiveCard"></div>
+    <h2 class="sec">Mis personas</h2>
+    <p class="hint" style="margin:0 0 12px">Revisa, edita o elige cuál de tus personas usas en las historias.</p>
+    <div id="persList"></div>
   </div></div>
 </section>
 
@@ -226,7 +258,7 @@ h2{margin:0 0 4px;font-size:18px}
       <label for="sSyncKey">Clave de perfil (solo se aceptan las 2 claves autorizadas)</label>
       <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ingresa tu clave de perfil">
       <p class="hint" id="syncMsg" role="status"></p>
-      <div class="btns"><button id="bCloudSave">☁️ Guardar en nube</button><button id="bCloudLoad">☁️ Cargar perfil</button></div>
+      <div class="btns"><button class="pri" id="bCloudSave">💾 Guardar todo</button><button id="bCloudLoad">📥 Cargar todo</button></div>
       <div class="btns"><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button></div>
       <input type="file" id="sFile" accept="application/json,.json" hidden>
     </div>
@@ -250,6 +282,7 @@ h2{margin:0 0 4px;font-size:18px}
       <button id="qA" title="Envolver el texto en asteriscos">*acción*</button>
       <button id="qQ" title="Envolver el texto en comillas">&quot;texto&quot;</button>
       <button id="qN">Nota de escena</button>
+      <button id="qClr" class="dg" title="Borrar todo lo escrito en el cuadro de texto">🗑 Borrar escrito</button>
       <button id="bMem">Memoria</button>
       <select id="len" aria-label="Longitud de respuesta"><option value="corta">Corta</option><option value="media">Media</option><option value="larga">Larga</option></select>
     </div>
@@ -266,6 +299,7 @@ h2{margin:0 0 4px;font-size:18px}
   <button data-v="chats" class="on"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg><span>Chats</span></button>
   <button data-v="chars"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Personajes</span></button>
   <button data-v="shared"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Compartidos</span></button>
+  <button data-v="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg><span>Perfil</span></button>
   <button data-v="set"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>Ajustes</span></button>
 </nav>
 
@@ -284,7 +318,7 @@ h2{margin:0 0 4px;font-size:18px}
     <p class="hint" id="qMsg" role="status"></p>
     <div class="btns">
       <button class="pri" id="qEnter">Entrar</button>
-      <button id="qLoad">Cargar nube</button>
+      <button id="qLoad">Cargar todo</button>
       <button id="qMore">Más ajustes</button>
       <button id="qClose">Cerrar</button>
     </div>
@@ -385,13 +419,33 @@ const PROV={
  gemini:{url:'https://generativelanguage.googleapis.com/v1beta/models/',models:['gemini-2.5-flash','gemini-2.5-flash-lite'],help:'Clave gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.'},
  openrouter:{url:'https://openrouter.ai/api/v1/chat/completions',models:['meta-llama/llama-3.3-70b-instruct:free','deepseek/deepseek-chat-v3-0324:free'],help:'Clave en <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>. Los modelos :free cambian con el tiempo.'}
 };
-const LEN={corta:{t:280,d:'1 o 2 párrafos breves. Acción funcional, pensamiento interno puntual y diálogo directo.'},media:{t:550,d:'2 a 3 párrafos equilibrados. Combina diálogo, reacciones físicas concretas y lo que el personaje piensa o calcula por dentro, sin relleno ambiental.'},larga:{t:850,d:'3 a 4 párrafos con profundidad psicológica. Enfócate en el subtexto, los pensamientos internos del personaje y acciones relevantes para la escena, evitando descripciones decorativas del entorno.'}};
+const LEN={
+ corta:{t:360,d:'1 o 2 párrafos ágiles y directos. Combina un gesto o tensión corporal inmediata con diálogo natural y un toque interno preciso, sin relleno.'},
+ media:{t:720,d:'2 a 3 párrafos bien llevados con estilo de ficción envolvente: mezcla atmósfera sensorial breve, reacción corporal, pensamiento interno o subtexto y diálogos vivos que avancen la escena.'},
+ larga:{t:1150,d:'3 a 5 párrafos con narrativa rica y fluida, al estilo de novela/roleplay inmersivo: desarrolla el clima emocional de la escena, los pensamientos y subtexto de {{char}}, los gestos y la interacción con naturalidad y ritmo.'}
+};
 
-const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{groq:PROV.groq.models[0],gemini:PROV.gemini.models[0],openrouter:PROV.openrouter.models[0]},temp:.85,len:'media',theme:'rosa',auto:20,win:60,syncKey:''},chars:[],pers:[],char:null,per:null,chats:[],cur:null,n:0});
+const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{groq:PROV.groq.models[0],gemini:PROV.gemini.models[0],openrouter:PROV.openrouter.models[0]},temp:.88,len:'media',theme:'rosa',auto:20,win:60,syncKey:''},chars:[],pers:[],char:null,per:null,chats:[],cur:null,n:0,lastSavedAt:0});
 let S=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.chats))return Object.assign(dflt(),d)}catch(e){}return dflt()})();
 let busy=false,ctl=null,tt,cloudTimer=null,catalogCache=[],previewItem=null;
 const ch=id=>S.chars.find(x=>x.id===id),pe=id=>S.pers.find(x=>x.id===id),cur=()=>S.chats.find(c=>c.id===S.cur);
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar: almacenamiento lleno o bloqueado.')}}
+function fmtTime(ts){
+  if(!ts)return 'Aún sin guardar';
+  try{return new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){return 'Guardado'}
+}
+function updateSyncLabels(customText){
+  const el=$('#profSyncInfo');
+  if(!el)return;
+  if(customText){el.textContent=customText;return;}
+  const hasCloud=!!(S.set.syncKey&&PERFILES_PERMITIDOS[S.set.syncKey]);
+  const base=S.lastSavedAt?'Guardado a las '+fmtTime(S.lastSavedAt):'Guardado local activo';
+  el.textContent=hasCloud?base+' · Nube vinculada':base+' · Solo local';
+}
+function save(){
+  S.lastSavedAt=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar: almacenamiento lleno o bloqueado.')}
+  updateSyncLabels();
+}
 function scheduleCloudSave(){
   if(!S.set.syncKey||!PERFILES_PERMITIDOS[S.set.syncKey])return;
   clearTimeout(cloudTimer);
@@ -404,9 +458,15 @@ async function cloudSaveSilent(){
   const base=FB_URL.trim().replace(/\/+$/,'');
   const endpoint=base+'/perfiles/'+slot+'.json';
   try{
-    const payload={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,theme:S.set.theme,updatedAt:Date.now()};
+    const now=Date.now();
+    const payload={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,theme:S.set.theme,updatedAt:now};
     const r=await fetch(endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    if(r.ok){st('Guardado');setTimeout(()=>{if($('#st').textContent==='Guardado')st('')},2000);}
+    if(r.ok){
+      S.lastSavedAt=now;
+      try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+      updateSyncLabels();
+      st('Guardado');setTimeout(()=>{if($('#st').textContent==='Guardado')st('')},2000);
+    }
   }catch(e){}
 }
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)}
@@ -483,8 +543,15 @@ function newChat(askFirst){
 function delChat(id){
   const c=S.chats.find(x=>x.id===id);
   if(!c||!confirm('¿Eliminar "'+c.title+'"? No se puede deshacer.'))return;
-  S.chats=S.chats.filter(x=>x.id!==id);if(S.cur===id)S.cur=null;
-  save();scheduleCloudSave();render();
+  S.chats=S.chats.filter(x=>x.id!==id);
+  if(S.cur===id)S.cur=null;
+  save();
+  scheduleCloudSave();
+  if(view==='chat'&&!cur()){
+    go('chats');
+  }else{
+    render();
+  }
 }
 
 /* ---------- navegación y pantallas ---------- */
@@ -504,6 +571,7 @@ function go(v){
 function render(){
   if(view==='chats')renderChats();
   else if(view==='chars')renderChars();
+  else if(view==='profile')renderProfile();
   else if(view==='chat')renderChat();
 }
 function renderChats(){
@@ -531,12 +599,30 @@ function renderChars(){
       +'<div><span class="chip">💬 '+nmsg(n)+'</span></div>'
       +'<div class="bt"><button class="pri" data-a="chat" data-id="'+h.id+'">Chatear</button><button data-a="edit" data-id="'+h.id+'">Editar</button></div></div></div>';
   }).join('')+'<div class="cc new" data-a="newc"><b>＋</b>Nuevo personaje</div>';
+}
+function renderProfile(){
+  const active=pe(S.per)||S.pers[0];
+  const slotName=S.set.syncKey==='magda2026'?'Magda (Nube activa)':(S.set.syncKey==='fran2026'?'Fran (Nube activa)':'Modo local');
+  updateSyncLabels();
+  if(active){
+    const detailParts=[];
+    if(active.phys)detailParts.push('<p><strong>Apariencia:</strong> '+esc(active.phys)+'</p>');
+    if(active.desc)detailParts.push('<p><strong>Carácter y voz:</strong> '+esc(active.desc)+'</p>');
+    if(active.bg)detailParts.push('<p><strong>Trasfondo:</strong> '+esc(active.bg)+'</p>');
+    $('#profActiveCard').innerHTML=
+      '<div class="prof-top">'+av(active.img,active.name)+
+      '<div class="prof-meta"><div class="prof-name">'+esc(active.name||'Sin nombre')+' <span class="chip">Activa</span></div>'+
+      '<div class="prof-sub">'+esc(slotName)+' · '+S.pers.length+' '+(S.pers.length===1?'persona registrada':'personas registradas')+'</div>'+
+      '<div class="btns" style="margin-top:10px"><button class="sm" data-a="pedit" data-id="'+active.id+'">Editar persona activa</button><button class="sm" data-a="pnew">＋ Nueva persona</button></div></div></div>'+
+      (detailParts.length?'<div class="prof-detail">'+detailParts.join('')+'</div>':'<div class="prof-detail"><p class="hint" style="margin:0">Completa la apariencia, el carácter o el trasfondo de tu persona para que la IA te reconozca mejor en las escenas.</p></div>');
+  }
   $('#persList').innerHTML=S.pers.map(p=>{
     const on=p.id===S.per;
+    const summary=[p.desc,p.phys,p.bg].filter(Boolean).join(' · ')||'Sin descripción todavía.';
     return '<div class="ci pi">'+av(p.img,p.name)
-      +'<div class="info"><div class="tt">'+esc(p.name||'Sin nombre')+(on?' <span class="chip">En uso</span>':'')+'</div><div class="pv">'+esc((p.desc||p.phys||p.bg||'Sin descripción todavía.').trim())+'</div></div>'
-      +'<div class="pbt">'+(on?'':'<button data-a="puse" data-id="'+p.id+'">Usar</button>')+'<button data-a="pedit" data-id="'+p.id+'">Editar</button></div></div>';
-  }).join('')+'<button class="addp" data-a="pnew">＋ Nueva persona</button>';
+      +'<div class="info"><div class="tt">'+esc(p.name||'Sin nombre')+(on?' <span class="chip">En uso</span>':'')+'</div><div class="pv">'+esc(summary)+'</div></div>'
+      +'<div class="pbt">'+(on?'':'<button data-a="puse" data-id="'+p.id+'">Usar</button>')+'<button data-a="pedit" data-id="'+p.id+'">Revisar / Editar</button></div></div>';
+  }).join('')+'<button class="addp" data-a="pnew">＋ Agregar otra persona</button>';
 }
 function renderChat(){
   const c=cur(),h=c&&ch(c.cid);
@@ -603,20 +689,29 @@ function delPers(id){
 function sys(c){
   const h=ch(c.cid),p=pe(c.pid),u=p?p.name:'la usuaria';
   const ph=t=>String(t||'').replace(/\{\{user\}\}/gi,u).replace(/\{\{char\}\}/gi,h.name);
-  let s='Eres '+h.name+' en un roleplay literario e inmersivo, en español.\n';
-  if(h.phys)s+='\n# Apariencia física de '+h.name+'\n'+ph(h.phys)+'\n';
+  const lenCfg=LEN[S.set.len]||LEN.media;
+  let s='Eres '+h.name+' en una historia de roleplay literario, vívido y envolvente en español, con el tono narrativo y de personaje de Janitor AI y la inmediatez, naturalidad y química de Tipsy Chat.\n';
+  if(h.phys)s+='\n# Apariencia y presencia de '+h.name+'\n'+ph(h.phys)+'\n';
   s+=ph(h.prompt||'')
-   +'\n\n# REGLAS DE ROL (estrictas)\n- Nunca controles las acciones, diálogos, pensamientos ni emociones de '+u+'. Escribe solo a '+h.name+' y el entorno.\n- Mantén la voz y la psicología de '+h.name+'. Nada de respuestas genéricas de asistente, ni muletillas, ni aperturas repetidas.\n- Las descripciones deben ser breves y funcionales (solo gestos, lenguaje corporal o acciones que importen en la escena). Elimina el relleno ambiental o sensorial irrelevante (no describas el clima, la decoración ni la luz salvo que afecten directamente la acción). Prioriza mostrar lo que '+h.name+' piensa, evalúa o siente por dentro y el subtexto detrás de lo que dice. Nunca rompas el personaje ni menciones que eres una IA.\n\n# FORMATO\n- Las acciones y la narración van entre guiones bajos, así: _se acerca a la ventana_. Los diálogos van en texto normal, sin comillas. Respeta esto en cada respuesta. Si '+u+' marca sus acciones con *asteriscos* en vez de guiones bajos, significa lo mismo: acción o narración. Si '+u+' escribe sus diálogos entre "comillas", es solo su estilo de escritura.\n- Longitud: '+LEN[S.set.len].d;
-  if(h.pace)s+='\n\n# RITMO Y LÍMITES DE LA RELACIÓN (máxima prioridad)\n'+ph(h.pace)+'\nNo aceleres vínculos, confesiones ni cercanía sin un desarrollo gradual.';
+   +'\n\n# ESTILO DE ESCRITURA Y NARRACIÓN\n'
+   +'- Escribe con fluidez de novela y presencia real en la escena: combina diálogos vivos y creíbles con gestos, miradas, pausas, tensión emocional y atmósfera.\n'
+   +'- Haz que '+h.name+' se sienta presente, expresivo y coherente con su carácter; evita respuestas robóticas, explicaciones fuera de personaje o muletillas repetitivas.\n'
+   +'- Separa los párrafos con un salto de línea para que la lectura sea cómoda y disfrutable.\n'
+   +'- Nunca escribas ni decidas acciones, diálogos, pensamientos o emociones de '+u+'. Solo narra y habla desde '+h.name+' y el entorno.\n\n'
+   +'# FORMATO\n'
+   +'- Las acciones y narración van entre guiones bajos, así: _deja la taza sobre la mesa y lo observa en silencio_. Los diálogos van en texto normal o natural sin forzar adornos innecesarios.\n'
+   +'- Si '+u+' usa *asteriscos* para narrar o "comillas" en sus diálogos, entiéndelo y responde con naturalidad.\n'
+   +'- Extensión y ritmo: '+ph(lenCfg.d);
+  if(h.pace)s+='\n\n# RITMO Y LÍMITES DE LA RELACIÓN (prioridad alta)\n'+ph(h.pace)+'\nRespeta la progresión natural del vínculo y no apresures momentos clave sin que la escena lo amerite.';
   if(p){
     let pInfo=[];
     if(p.phys)pInfo.push('Apariencia física: '+ph(p.phys));
-    if(p.desc)pInfo.push('Personalidad y carácter: '+ph(p.desc));
+    if(p.desc)pInfo.push('Personalidad y forma de ser: '+ph(p.desc));
     if(p.bg)pInfo.push('Trasfondo y relación: '+ph(p.bg));
-    if(pInfo.length)s+='\n\n# Persona de la usuaria ('+p.name+')\n'+pInfo.join('\n');
+    if(pInfo.length)s+='\n\n# Persona de '+u+'\n'+pInfo.join('\n');
   }
   if(h.world)s+='\n\n# Ficha fija y lorebook\n'+ph(h.world);
-  if(h.examples)s+='\n\n# Ejemplos de diálogo\n'+ph(h.examples);
+  if(h.examples)s+='\n\n# Ejemplos de tono y diálogo\n'+ph(h.examples);
   if(c.summary)s+='\n\n# Memoria de la trama (resumen hasta ahora)\n'+c.summary;
   return s;
 }
@@ -628,10 +723,10 @@ function turns(c){
 
 function mkErr(s,msg){
   msg=msg||'';
-  if(s===401||s===403||/api key/i.test(msg))return new Error('La API key no es válida o no tiene permiso. Revísala en Ajustes avanzados.');
-  if(s===429)return new Error('Se alcanzó el límite gratuito (por minuto o por día). Espera un momento o cambia de modelo o proveedor en Ajustes avanzados.');
-  if(s===413)return new Error('La conversación es demasiado larga para este modelo. Baja la cantidad de mensajes recientes en Ajustes avanzados o actualiza la memoria.');
-  if(s===404)return new Error('Ese modelo no está disponible. Elige otro en Ajustes avanzados.');
+  if(s===401||s===403||/api key/i.test(msg))return new Error('La API key no es válida o no tiene permiso. Revísala en Ajustes.');
+  if(s===429)return new Error('Se alcanzó el límite gratuito (por minuto o por día). Espera un momento o cambia de modelo o proveedor en Ajustes.');
+  if(s===413)return new Error('La conversación es demasiado larga para este modelo. Baja la cantidad de mensajes recientes en Ajustes o actualiza la memoria.');
+  if(s===404)return new Error('Ese modelo no está disponible. Elige otro en Ajustes.');
   if(s>=500)return new Error('El servicio está saturado. Intenta de nuevo en unos segundos.');
   return new Error('Error '+s+(msg?': '+msg:''));
 }
@@ -654,7 +749,7 @@ async function stream(url,headers,body,pick,onTok,signal){
   return out;
 }
 async function gen(system,t,len,onTok,signal){
-  const s=S.set,p=s.prov,m=s.model[p],tok=LEN[len].t;
+  const s=S.set,p=s.prov,m=s.model[p],tok=(LEN[len]||LEN.media).t;
   try{
     if(p==='gemini')return await stream(PROV.gemini.url+encodeURIComponent(m)+':streamGenerateContent?alt=sse',{'x-goog-api-key':s.keys.gemini},
       {systemInstruction:{parts:[{text:system}]},contents:t.map(x=>({role:x.role==='user'?'user':'model',parts:[{text:x.text}]})),
@@ -674,7 +769,7 @@ function key(){
 }
 function setBusy(b,stop){
   busy=b;const s=$('#bSend');s.textContent=b&&stop?'Detener':'Enviar';s.disabled=b&&!stop;
-  ['bSum','bSug'].forEach(i=>$('#'+i).disabled=b);
+  ['bSum','bSug','qClr'].forEach(i=>{const el=$('#'+i);if(el)el.disabled=b});
 }
 async function respond(){
   const c=cur(),h=ch(c.cid);setBusy(true,true);
@@ -700,7 +795,17 @@ function send(){
   const v=$('#inp').value.trim();if(!v||!key())return;
   const c=cur();c.msgs.push({r:'user',t:v});c.ts=Date.now();
   if(/^Historia( \d+)?$/.test(c.title))c.title=v.slice(0,32);
-  $('#inp').value='';syncComposer();save();scheduleCloudSave();render();respond();
+  $('#inp').value='';sugText='';syncComposer();save();scheduleCloudSave();render();respond();
+}
+function clearWritten(){
+  const i=$('#inp');
+  if(!i.value.trim())return toast('No hay texto escrito para borrar.');
+  i.value='';sugText='';syncComposer();i.focus();toast('Texto borrado.');
+}
+function clearChatHistory(){
+  const c=cur();if(!c||!c.msgs.length)return toast('Este chat ya está vacío.');
+  if(!confirm('¿Borrar todos los mensajes escritos en "'+c.title+'"?'))return;
+  c.msgs=[];c.since=0;save();scheduleCloudSave();render();toast('Mensajes de la historia borrados.');
 }
 function regen(){
   if(busy||!key())return;
@@ -737,21 +842,22 @@ async function suggest(){
   const c=cur();if(!c||!key())return;
   const h=ch(c.cid),p=pe(c.pid)||{name:'Tú'},inp=$('#inp');
   const draft=inp.value.trim(),seed=(draft&&draft!==sugText)?draft:'';
+  const lenCfg=LEN[S.set.len]||LEN.media;
   setBusy(true,false);st('Pensando tu respuesta…');$('#bSug').textContent='…';
   const info=[];
   if(p.phys)info.push('Apariencia: '+p.phys);
   if(p.desc)info.push('Personalidad: '+p.desc);
   if(p.bg)info.push('Trasfondo: '+p.bg);
   const hist=c.msgs.slice(-16).map(m=>(m.r==='user'?p.name:h.name)+': '+m.t).join('\n\n');
-  const q='Escribe el SIGUIENTE mensaje de '+p.name+' (la usuaria) para responderle a '+h.name+', de forma coherente con lo que se está hablando y con el punto exacto de la escena.\n\n'
+  const q='Escribe el SIGUIENTE mensaje de '+p.name+' (la usuaria) para responderle a '+h.name+', con fluidez, naturalidad y coherencia con la escena.\n\n'
     +'# Quién es '+p.name+'\n'+(info.join('\n')||'(sin ficha)')+'\n\n'
     +'# Con quién habla: '+h.name+'\n'+((h.phys||'')+'\n'+(h.prompt||'')).trim().slice(0,900)+'\n\n'
     +(c.summary?'# Memoria de la trama\n'+c.summary+'\n\n':'')
     +'# Últimos mensajes\n'+hist+'\n\n'
     +(seed?'# Idea o borrador de '+p.name+' (desarróllalo respetando su intención)\n'+seed+'\n\n':'')
-    +'# Reglas\n- Escribe SOLO lo que dice o hace '+p.name+'. Nunca escribas acciones, diálogos ni pensamientos de '+h.name+'.\n- Las acciones y la narración van entre guiones bajos, así: _se cruza de brazos_. Los diálogos van en texto normal, sin comillas.\n- Mantén la personalidad de '+p.name+' y el ritmo de la relación; no adelantes la trama.\n- Longitud: '+LEN[S.set.len].d+'\n- Devuelve únicamente el mensaje: sin etiquetas, sin el nombre al inicio y sin explicaciones.';
+    +'# Reglas\n- Escribe SOLO lo que dice o hace '+p.name+'. Nunca escribas acciones, diálogos ni pensamientos de '+h.name+'.\n- Las acciones y la narración van entre guiones bajos, así: _se cruza de brazos_. Los diálogos van en texto normal.\n- Mantén la personalidad de '+p.name+' y el ritmo de la relación; no adelantes la trama.\n- Extensión: '+lenCfg.d.replace(/\{\{char\}\}/gi,h.name)+'\n- Devuelve únicamente el mensaje: sin etiquetas, sin el nombre al inicio y sin explicaciones.';
   try{
-    let t=(await gen('Eres un coescritor de roleplay que redacta el turno de la usuaria, en español.',[{role:'user',text:q}],S.set.len,null,null)).trim();
+    let t=(await gen('Eres un coescritor de roleplay que redacta el turno de la usuaria con estilo natural e inmersivo, en español.',[{role:'user',text:q}],S.set.len,null,null)).trim();
     if(t.toLowerCase().startsWith((p.name+':').toLowerCase()))t=t.slice(p.name.length+1).trim();
     inp.value=t;sugText=t;syncComposer();inp.focus();
   }catch(e){toast(e.message)}
@@ -808,40 +914,74 @@ function getValidProfile(fromPrompt){
   const base=FB_URL.trim().replace(/\/+$/,'');
   return {slot,endpoint:base+'/perfiles/'+slot+'.json'};
 }
-async function cloudSave(fromQuick){
-  const pf=getValidProfile(fromQuick);if(!pf)return;
+async function saveAll(fromQuick){
+  clearTimeout(cloudTimer);
+  save();
+  const pf=getValidProfile(fromQuick);
+  if(!pf){
+    toast('Todo guardado en este dispositivo.');
+    return;
+  }
   if(isOpen('#dSet'))stash();
-  $('#syncMsg').textContent='Guardando perfil en la nube…';toast('Guardando en la nube…');
+  $('#syncMsg').textContent='Guardando todo en la nube…';
+  updateSyncLabels('Guardando todo…');
+  toast('Guardando todo…');
   try{
-    const payload={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,theme:S.set.theme,updatedAt:Date.now()};
+    const now=Date.now();
+    const payload={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,theme:S.set.theme,updatedAt:now};
     const r=await fetch(pf.endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     if(!r.ok)throw new Error('HTTP '+r.status);
-    $('#syncMsg').textContent='Perfil guardado en la nube.';toast('Guardado en la nube.');
-  }catch(e){$('#syncMsg').textContent='Error al guardar ('+e.message+').';toast('No se pudo guardar en la nube.');}
+    S.lastSavedAt=now;
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    $('#syncMsg').textContent='Todo guardado en dispositivo y nube.';
+    updateSyncLabels();
+    toast('Todo guardado correctamente.');
+  }catch(e){
+    $('#syncMsg').textContent='Guardado local listo; error en nube ('+e.message+').';
+    updateSyncLabels();
+    toast('Guardado local listo, pero falló la nube ('+e.message+').');
+  }
 }
-async function cloudLoad(fromQuick){
-  const pf=getValidProfile(fromQuick);if(!pf)return;
+async function loadAll(fromQuick){
+  const pf=getValidProfile(fromQuick);
+  if(!pf){
+    try{
+      const d=JSON.parse(localStorage.getItem(KEY));
+      if(d&&Array.isArray(d.chats)&&Array.isArray(d.chars)&&Array.isArray(d.pers)){
+        S=Object.assign(dflt(),d);
+        closeAllDlgs();
+        boot();
+        toast('Datos locales cargados.');
+      }
+    }catch(e){}
+    return;
+  }
   if(isOpen('#dSet'))stash();
-  $('#syncMsg').textContent='Cargando perfil desde la nube…';$('#qMsg').textContent='Cargando perfil…';toast('Cargando perfil…');
+  $('#syncMsg').textContent='Cargando todo desde la nube…';
+  $('#qMsg').textContent='Cargando todo…';
+  updateSyncLabels('Cargando todo…');
+  toast('Cargando todo…');
   try{
     const r=await fetch(pf.endpoint);
     if(!r.ok)throw new Error('HTTP '+r.status);
     const d=await r.json();
     if(!d||!Array.isArray(d.chats)||!Array.isArray(d.chars)||!Array.isArray(d.pers)){
-      const m='Aún no hay datos guardados para esta clave.';
-      $('#syncMsg').textContent=m;$('#qMsg').textContent=m;toast(m);return;
+      const m='Aún no hay datos guardados para esta clave en la nube.';
+      $('#syncMsg').textContent=m;$('#qMsg').textContent=m;updateSyncLabels();toast(m);return;
     }
     const localKeys=S.set.keys,localSync=S.set.syncKey;
     S.chars=d.chars;S.pers=d.pers;S.chats=d.chats;S.char=d.char;S.per=d.per;S.cur=d.cur;S.n=d.n||0;
+    S.lastSavedAt=d.updatedAt||Date.now();
     S.set.keys=Object.assign({},d.set&&d.set.keys,localKeys);
     S.set.syncKey=localSync||S.set.syncKey;
     if(d.theme&&THEMES[d.theme])S.set.theme=d.theme;
     closeAllDlgs();
-    boot();toast('Perfil cargado.');
+    boot();
+    toast('Todo cargado correctamente.');
     if(!S.set.keys[S.set.prov])openQuick();
   }catch(e){
     const m='Error al cargar ('+e.message+').';
-    $('#syncMsg').textContent=m;$('#qMsg').textContent=m;toast('No se pudo cargar el perfil.');
+    $('#syncMsg').textContent=m;$('#qMsg').textContent=m;updateSyncLabels();toast('No se pudo cargar todo.');
   }
 }
 
@@ -972,7 +1112,7 @@ function saveQuick(loadAfter){
   S.set.syncKey=k;
   S.set.keys[S.set.prov]=api;
   save();
-  if(loadAfter){cloudLoad(false);}
+  if(loadAfter){loadAll(false);}
   else{closeDlg($('#dQuick'));toast('Listo para empezar.');}
 }
 
@@ -1032,7 +1172,7 @@ $('#qLoad').onclick=()=>{
   if(api)S.set.keys[S.set.prov]=api;
   if(k)S.set.syncKey=k;
   save();
-  cloudLoad(false);
+  loadAll(false);
 };
 $('#qMore').onclick=()=>{
   const k=($('#qKey').value||'').trim(),api=($('#qApi').value||'').trim();
@@ -1041,7 +1181,10 @@ $('#qMore').onclick=()=>{
   save();closeDlg($('#dQuick'));openSet();
 };
 
+$('#bProfSave').onclick=()=>saveAll(true);
+$('#bProfLoad').onclick=()=>loadAll(true);
 $('#bSend').onclick=()=>{if(busy&&ctl)ctl.abort();else send()};
+$('#qClr').onclick=clearWritten;
 $('#bMem').onclick=openMem;$('#bSum').onclick=()=>summarize(false);
 $('#qU').onclick=()=>wrapSel('_');$('#qA').onclick=()=>wrapSel('*');$('#qQ').onclick=()=>wrapSel('"');$('#qN').onclick=sceneNote;
 $('#len').onchange=e=>{S.set.len=e.target.value;save()};
@@ -1086,8 +1229,8 @@ $('#pSave').onclick=()=>{
 };
 $('#sP').onchange=()=>{stash();sp=$('#sP').value;fillSet()};
 $('#sT').oninput=e=>$('#sTv').textContent=e.target.value;
-$('#bCloudSave').onclick=()=>cloudSave(false);
-$('#bCloudLoad').onclick=()=>cloudLoad(false);
+$('#bCloudSave').onclick=()=>saveAll(false);
+$('#bCloudLoad').onclick=()=>loadAll(false);
 $('#sSave').onclick=()=>{
   stash();S.set.prov=sp;S.set.temp=+$('#sT').value;S.set.auto=Math.max(0,+$('#sA').value||0);S.set.win=Math.max(6,+$('#sW').value||60);
   const k=($('#sSyncKey').value||'').trim();
@@ -1142,7 +1285,8 @@ $('#bMore').onclick=()=>{
     {label:'Editar a '+h.name,fn:()=>openCh(h.id)},
     {label:'Exportar como .md',fn:()=>exportChat('md')},
     {label:'Exportar como .txt',fn:()=>exportChat('txt')},
-    {label:'Borrar esta historia',danger:1,fn:()=>{delChat(c.id);if(!cur())go('chats')}}
+    {label:'Borrar todos los mensajes del chat',danger:1,fn:clearChatHistory},
+    {label:'Borrar esta historia',danger:1,fn:()=>delChat(c.id)}
   ]);
 };
 $('#bNew').onclick=()=>{
@@ -1160,7 +1304,11 @@ $('#vChars').onclick=e=>{
   if(a==='chat')openCharChat(id);
   else if(a==='edit')openCh(id);
   else if(a==='newc')openCh(null);
-  else if(a==='puse'){S.per=id;save();scheduleCloudSave();render();toast('Usarás a "'+pe(id).name+'" en las historias nuevas.')}
+};
+$('#vProfile').onclick=e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,id=b.dataset.id;
+  if(a==='puse'){S.per=id;save();scheduleCloudSave();render();toast('Usarás a "'+pe(id).name+'" en las historias nuevas.')}
   else if(a==='pedit')openPe(id);
   else if(a==='pnew')openPe(null);
 };
