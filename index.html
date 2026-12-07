@@ -68,15 +68,16 @@ header{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:ca
 #bSend{min-height:44px;padding:10px 15px;flex:none;transition:padding .14s ease,min-height .14s ease,font-size .14s ease}
 .row.typing #bSend{min-height:36px;padding:7px 10px;font-size:13px;border-radius:9px}
 
-dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:16px;width:min(540px,95vw);max-height:88dvh;padding:16px;overflow:auto}
-dialog::backdrop{background:rgba(3,5,10,.75)}
+.ov{display:none;position:fixed;inset:0;z-index:40;background:rgba(3,5,10,.78);align-items:center;justify-content:center;padding:14px}
+.ov.show{display:flex}
+.box{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:16px;width:min(540px,95vw);max-height:88dvh;padding:16px;overflow:auto}
 h2{margin:0 0 4px;font-size:18px}
 .hint{color:var(--mut);font-size:13px;margin:6px 0 0}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .btns button{flex:1 1 auto}
 .pr{display:flex;gap:12px;align-items:center;margin-top:10px}
 .pr .av{width:64px;height:64px;font-size:24px}
-#toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--ac);padding:9px 15px;border-radius:10px;display:none;z-index:10;max-width:92vw;font-size:14px;text-align:center}
+#toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--ac);padding:9px 15px;border-radius:10px;display:none;z-index:60;max-width:92vw;font-size:14px;text-align:center}
 
 @media(min-width:960px){
  #side{position:static;transform:none;width:280px;flex:none}
@@ -120,89 +121,104 @@ h2{margin:0 0 4px;font-size:18px}
   </div></div>
 </div>
 
-<dialog id="dQuick">
-  <h2>Acceso rápido a MI IA</h2>
-  <p class="hint">Ingresa tu clave de perfil y tu API key para empezar. Podrás configurar todo lo demás adentro.</p>
-  <label for="qKey">Clave de perfil</label>
-  <input id="qKey" type="password" autocomplete="off" placeholder="Ej: fran2026 o magda2026">
-  <label for="qApi">API key</label>
-  <input id="qApi" type="password" autocomplete="off" placeholder="Pega tu API key aquí">
-  <p class="hint" id="qMsg" role="status"></p>
-  <div class="btns">
-    <button class="pri" id="qEnter">Entrar</button>
-    <button id="qLoad">Cargar nube</button>
-    <button id="qMore">Más ajustes</button>
+<div class="ov" id="dQuick" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>Acceso rápido a MI IA</h2>
+    <p class="hint">Ingresa tu clave de perfil y tu API key para empezar. Podrás configurar todo lo demás adentro.</p>
+    <label for="qKey">Clave de perfil</label>
+    <input id="qKey" type="password" autocomplete="off" placeholder="Ej: fran2026 o magda2026">
+    <label for="qApi">API key</label>
+    <input id="qApi" type="password" autocomplete="off" placeholder="Pega tu API key aquí">
+    <p class="hint" id="qMsg" role="status"></p>
+    <div class="btns">
+      <button class="pri" id="qEnter">Entrar</button>
+      <button id="qLoad">Cargar nube</button>
+      <button id="qMore">Más ajustes</button>
+      <button id="qClose">Cerrar</button>
+    </div>
   </div>
-</dialog>
+</div>
 
-<dialog id="dInit">
-  <h2>Mensaje inicial del personaje</h2>
-  <p class="hint">Escribe el primer mensaje que envía el personaje al abrir la historia (si lo dejas vacío, usará el saludo de su ficha).</p>
-  <label for="initMsg">Mensaje inicial</label>
-  <textarea id="initMsg" rows="4" placeholder="Ej: _se apoya en el marco de la puerta sin apartar la vista_ Vas a quedarte ahí callada?"></textarea>
-  <div class="btns">
-    <button class="pri" id="initSave">Enviar y crear</button>
-    <button id="initClose">Cancelar</button>
+<div class="ov" id="dInit" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>Mensaje inicial del personaje</h2>
+    <p class="hint">Escribe el primer mensaje que envía el personaje al abrir la historia (si lo dejas vacío, usará el saludo de su ficha).</p>
+    <label for="initMsg">Mensaje inicial</label>
+    <textarea id="initMsg" rows="4" placeholder="Ej: _se apoya en el marco de la puerta sin apartar la vista_ Vas a quedarte ahí callada?"></textarea>
+    <div class="btns">
+      <button class="pri" id="initSave">Enviar y crear</button>
+      <button id="initClose">Cancelar</button>
+    </div>
   </div>
-</dialog>
+</div>
 
-<dialog id="dSet">
-  <h2>Ajustes avanzados</h2>
-  <p class="hint">Tu clave se guarda en este navegador y solo se envía al proveedor que elijas.</p>
-  <label for="sP">Proveedor</label>
-  <select id="sP"><option value="groq">Groq (rápido)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (modelos :free)</option></select>
-  <label for="sK">API key</label><input id="sK" type="password" autocomplete="off" placeholder="Pega tu clave aquí">
-  <p class="hint" id="sH"></p>
-  <label for="sM">Modelo (elige o escribe otro)</label><input id="sM" list="ml" autocomplete="off"><datalist id="ml"></datalist>
-  <label for="sT">Temperatura: <span id="sTv"></span></label><input id="sT" type="range" min="0.3" max="1.2" step="0.05">
-  <label for="sA">Actualizar memoria automáticamente cada N mensajes (0 = nunca)</label><input id="sA" type="number" min="0" max="200">
-  <label for="sW">Mensajes recientes que se envían a la IA</label><input id="sW" type="number" min="6" max="200">
+<div class="ov" id="dSet" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>Ajustes avanzados</h2>
+    <p class="hint">Tu clave se guarda en este navegador y solo se envía al proveedor que elijas.</p>
+    <label for="sP">Proveedor</label>
+    <select id="sP"><option value="groq">Groq (rápido)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (modelos :free)</option></select>
+    <label for="sK">API key</label><input id="sK" type="password" autocomplete="off" placeholder="Pega tu clave aquí">
+    <p class="hint" id="sH"></p>
+    <label for="sM">Modelo (elige o escribe otro)</label><input id="sM" list="ml" autocomplete="off"><datalist id="ml"></datalist>
+    <label for="sT">Temperatura: <span id="sTv"></span></label><input id="sT" type="range" min="0.3" max="1.2" step="0.05">
+    <label for="sA">Actualizar memoria automáticamente cada N mensajes (0 = nunca)</label><input id="sA" type="number" min="0" max="200">
+    <label for="sW">Mensajes recientes que se envían a la IA</label><input id="sW" type="number" min="6" max="200">
 
-  <label for="sSyncKey">Clave de perfil (solo se aceptan las 2 claves autorizadas)</label>
-  <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ingresa tu clave de perfil">
-  <p class="hint" id="syncMsg" role="status"></p>
-  <div class="btns"><button id="bCloudSave">Guardar en nube</button><button id="bCloudLoad">Cargar perfil</button></div>
+    <label for="sSyncKey">Clave de perfil (solo se aceptan las 2 claves autorizadas)</label>
+    <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ingresa tu clave de perfil">
+    <p class="hint" id="syncMsg" role="status"></p>
+    <div class="btns"><button id="bCloudSave">Guardar en nube</button><button id="bCloudLoad">Cargar perfil</button></div>
 
-  <div class="btns"><button class="pri" id="sSave">Guardar</button><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button><button id="sClose">Cerrar</button></div>
-  <input type="file" id="sFile" accept="application/json,.json" hidden>
-</dialog>
+    <div class="btns"><button class="pri" id="sSave">Guardar</button><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button><button id="sClose">Cerrar</button></div>
+    <input type="file" id="sFile" accept="application/json,.json" hidden>
+  </div>
+</div>
 
-<dialog id="dCh">
-  <h2>Personaje</h2>
-  <div class="pr"><span id="chAv"></span><div class="btns" style="margin:0"><button id="chPick">Subir foto</button><button id="chRm">Quitar</button></div></div>
-  <input type="file" id="chF" accept="image/*" hidden>
-  <label for="cN">Nombre</label><input id="cN">
-  <label for="cP">Personalidad, carácter y forma de hablar</label><textarea id="cP" rows="5"></textarea>
-  <label for="cG">Saludo inicial (usa {{user}} y {{char}} si quieres)</label><textarea id="cG" rows="3"></textarea>
-  <label for="cE">Ejemplos de diálogo</label><textarea id="cE" rows="3"></textarea>
-  <label for="cR">Ritmo y límites de la relación (ej. slow burn estricto)</label><textarea id="cR" rows="3" placeholder="Ej: slow burn estricto. Confía poco a poco. Sin confesiones ni contacto físico hasta que la trama lo gane."></textarea>
-  <label for="cW">Ficha fija / lorebook (datos que nunca deben olvidarse)</label><textarea id="cW" rows="3"></textarea>
-  <div class="btns"><button class="pri" id="cSave">Guardar</button><button id="cClose">Cancelar</button></div>
-</dialog>
+<div class="ov" id="dCh" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>Personaje</h2>
+    <div class="pr"><span id="chAv"></span><div class="btns" style="margin:0"><button id="chPick">Subir foto</button><button id="chRm">Quitar</button></div></div>
+    <input type="file" id="chF" accept="image/*" hidden>
+    <label for="cN">Nombre</label><input id="cN">
+    <label for="cP">Personalidad, carácter y forma de hablar</label><textarea id="cP" rows="5"></textarea>
+    <label for="cG">Saludo inicial (usa {{user}} y {{char}} si quieres)</label><textarea id="cG" rows="3"></textarea>
+    <label for="cE">Ejemplos de diálogo</label><textarea id="cE" rows="3"></textarea>
+    <label for="cR">Ritmo y límites de la relación (ej. slow burn estricto)</label><textarea id="cR" rows="3" placeholder="Ej: slow burn estricto. Confía poco a poco. Sin confesiones ni contacto físico hasta que la trama lo gane."></textarea>
+    <label for="cW">Ficha fija / lorebook (datos que nunca deben olvidarse)</label><textarea id="cW" rows="3"></textarea>
+    <div class="btns"><button class="pri" id="cSave">Guardar</button><button id="cClose">Cancelar</button></div>
+  </div>
+</div>
 
-<dialog id="dPe">
-  <h2>Mi Persona</h2>
-  <div class="pr"><span id="peAv"></span><div class="btns" style="margin:0"><button id="pePick">Subir foto</button><button id="peRm">Quitar</button></div></div>
-  <input type="file" id="peF" accept="image/*" hidden>
-  <label for="pN">Nombre</label><input id="pN">
-  <label for="pD">Características / descripción</label><textarea id="pD" rows="5"></textarea>
-  <div class="btns"><button class="pri" id="pSave">Guardar</button><button id="pClose">Cancelar</button></div>
-</dialog>
+<div class="ov" id="dPe" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>Mi Persona</h2>
+    <div class="pr"><span id="peAv"></span><div class="btns" style="margin:0"><button id="pePick">Subir foto</button><button id="peRm">Quitar</button></div></div>
+    <input type="file" id="peF" accept="image/*" hidden>
+    <label for="pN">Nombre</label><input id="pN">
+    <label for="pD">Características / descripción</label><textarea id="pD" rows="5"></textarea>
+    <div class="btns"><button class="pri" id="pSave">Guardar</button><button id="pClose">Cancelar</button></div>
+  </div>
+</div>
 
-<dialog id="dMem">
-  <h2>Memoria de la trama</h2>
-  <p class="hint">Este resumen se envía siempre a la IA junto con la ficha y los mensajes recientes. Puedes editarlo.</p>
-  <label for="sum">Resumen de esta historia</label><textarea id="sum" rows="9"></textarea>
-  <p class="hint" id="sumMsg" role="status"></p>
-  <div class="btns"><button class="pri" id="bSum">Actualizar con IA</button><button id="mSave">Guardar memoria</button></div>
-  <div class="btns"><button id="xMd">Exportar .md</button><button id="xTxt">Exportar .txt</button><button id="mClose">Cerrar</button></div>
-</dialog>
+<div class="ov" id="dMem" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>Memoria de la trama</h2>
+    <p class="hint">Este resumen se envía siempre a la IA junto con la ficha y los mensajes recientes. Puedes editarlo.</p>
+    <label for="sum">Resumen de esta historia</label><textarea id="sum" rows="9"></textarea>
+    <p class="hint" id="sumMsg" role="status"></p>
+    <div class="btns"><button class="pri" id="bSum">Actualizar con IA</button><button id="mSave">Guardar memoria</button></div>
+    <div class="btns"><button id="xMd">Exportar .md</button><button id="xTxt">Exportar .txt</button><button id="mClose">Cerrar</button></div>
+  </div>
+</div>
 
-<dialog id="dEd">
-  <h2>Editar mensaje</h2>
-  <textarea id="edT" rows="10"></textarea>
-  <div class="btns"><button class="pri" id="edSave">Guardar</button><button id="edClose">Cancelar</button></div>
-</dialog>
+<div class="ov" id="dEd" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>Editar mensaje</h2>
+    <textarea id="edT" rows="10"></textarea>
+    <div class="btns"><button class="pri" id="edSave">Guardar</button><button id="edClose">Cancelar</button></div>
+  </div>
+</div>
 
 <div id="toast" role="status"></div>
 
@@ -233,9 +249,10 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)}
 const st=m=>$('#st').textContent=m;
 const av=(img,n)=>img?'<img class="av" src="'+img+'" alt="">':'<span class="av">'+esc((n||'?')[0].toUpperCase())+'</span>';
-function openDlg(d){try{if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')}catch(e){d.setAttribute('open','')}}
-function closeDlg(d){try{if(typeof d.close==='function')d.close();else d.removeAttribute('open')}catch(e){d.removeAttribute('open')}}
-function closeAllDlgs(){document.querySelectorAll('dialog').forEach(d=>closeDlg(d))}
+function isOpen(id){const el=$(id);return !!(el&&el.classList.contains('show'))}
+function openDlg(d){if(d)d.classList.add('show')}
+function closeDlg(d){if(d)d.classList.remove('show')}
+function closeAllDlgs(){document.querySelectorAll('.ov').forEach(d=>closeDlg(d))}
 
 function pic(f,cb){
   const r=new FileReader();
@@ -280,5 +297,400 @@ function delChat(id){
 }
 function render(){
   const h=ch(S.char),c=cur();
-  $('#selC').innerHTML=S.chars.map(x=>'<option value="'+x.id+'">'+esc(x.name\vert{}\vert{}'Sin nombre')+'</option>').join('');$('#selC').value=S.char;
-  $('#selP').innerHTML=S.pers.map(x=>'<option value="'+x.id+'">'+esc(x.name\vert{}\vert{}'Sin nombre')+'</option>').join('');$('#selP').value=c&&
+  $('#selC').innerHTML=S.chars.map(x=>'<option value="'+x.id+'">'+esc(x.name||'Sin nombre')+'</option>').join('');$('#selC').value=S.char;
+  $('#selP').innerHTML=S.pers.map(x=>'<option value="'+x.id+'">'+esc(x.name||'Sin nombre')+'</option>').join('');$('#selP').value=c&&pe(c.pid)?c.pid:S.per;
+  $('#len').value=S.set.len;
+  const list=$('#list');list.innerHTML='';
+  S.chats.filter(x=>x.cid===S.char).forEach(x=>{
+    const d=document.createElement('div');d.className='ci'+(x.id===S.cur?' on':'');
+    const t=document.createElement('button');t.className='t';t.textContent=x.title;t.onclick=()=>{S.cur=x.id;if(pe(x.pid))S.per=x.pid;save();render();closeSide()};
+    const k=document.createElement('button');k.className='x';k.textContent='✕';k.title='Eliminar';k.setAttribute('aria-label','Eliminar historia');k.onclick=()=>delChat(x.id);
+    d.append(t,k);list.append(d);
+  });
+  $('#ttl').textContent=c?c.title:'MI IA';
+  const box=$('#msgs');box.innerHTML='';
+  if(!c)return;
+  c.msgs.forEach((m,i)=>{
+    const u=m.r==='user',who=u?(pe(c.pid)||{name:'Tú',img:''}):h;
+    const d=document.createElement('div');d.className='r '+m.r;
+    d.innerHTML=av(who.img,who.name)+'<div class="m"><span class="n">'+esc(who.name)+'</span><div class="b">'+fmt(m.t)+'</div><div class="tl"><button data-e="'+i+'" aria-label="Editar mensaje">✎</button><button data-d="'+i+'" aria-label="Borrar mensaje">✕</button></div></div>';
+    box.append(d);
+  });
+  scrollEnd();
+}
+const scrollEnd=()=>{const l=$('#log');l.scrollTop=l.scrollHeight};
+function closeSide(){$('#side').classList.remove('open');$('#scrim').classList.remove('open')}
+
+function sys(c){
+  const h=ch(c.cid),p=pe(c.pid),u=p?p.name:'la usuaria';
+  const ph=t=>String(t||'').replace(/\{\{user\}\}/gi,u).replace(/\{\{char\}\}/gi,h.name);
+  let s='Eres '+h.name+' en un roleplay literario e inmersivo, en español.\n'+ph(h.prompt||'')
+   +'\n\n# REGLAS DE ROL (estrictas)\n- Nunca controles las acciones, diálogos, pensamientos ni emociones de '+u+'. Escribe solo a '+h.name+' y el entorno.\n- Mantén la voz y la psicología de '+h.name+'. Nada de respuestas genéricas de asistente, ni muletillas, ni aperturas repetidas.\n- Las descripciones deben ser breves y funcionales (solo gestos, lenguaje corporal o acciones que importen en la escena). Elimina el relleno ambiental o sensorial irrelevante (no describas el clima, la decoración ni la luz salvo que afecten directamente la acción). Prioriza mostrar lo que '+h.name+' piensa, evalúa o siente por dentro y el subtexto detrás de lo que dice. Nunca rompas el personaje ni menciones que eres una IA.\n\n# FORMATO\n- Las acciones y la narración van entre guiones bajos, así: _se acerca a la ventana_. Los diálogos van en texto normal, sin comillas. Respeta esto en cada respuesta.\n- Longitud: '+LEN[S.set.len].d;
+  if(h.pace)s+='\n\n# RITMO Y LÍMITES DE LA RELACIÓN (máxima prioridad)\n'+ph(h.pace)+'\nNo aceleres vínculos, confesiones ni cercanía sin un desarrollo gradual.';
+  if(p&&p.desc)s+='\n\n# Persona de la usuaria ('+p.name+')\n'+ph(p.desc);
+  if(h.world)s+='\n\n# Ficha fija y lorebook\n'+ph(h.world);
+  if(h.examples)s+='\n\n# Ejemplos de diálogo\n'+ph(h.examples);
+  if(c.summary)s+='\n\n# Memoria de la trama (resumen hasta ahora)\n'+c.summary;
+  return s;
+}
+function turns(c){
+  const a=c.msgs.slice(-S.set.win).map(m=>({role:m.r==='user'?'user':'assistant',text:m.t}));
+  if(!a.length||a[0].role!=='user')a.unshift({role:'user',text:'(Comienza la historia.)'});
+  return a;
+}
+
+function mkErr(s,msg){
+  msg=msg||'';
+  if(s===401||s===403||/api key/i.test(msg))return new Error('La API key no es válida o no tiene permiso. Revísala en Ajustes avanzados.');
+  if(s===429)return new Error('Se alcanzó el límite gratuito (por minuto o por día). Espera un momento o cambia de modelo o proveedor en Ajustes avanzados.');
+  if(s===413)return new Error('La conversación es demasiado larga para este modelo. Baja la cantidad de mensajes recientes en Ajustes avanzados o actualiza la memoria.');
+  if(s===404)return new Error('Ese modelo no está disponible. Elige otro en Ajustes avanzados.');
+  if(s>=500)return new Error('El servicio está saturado. Intenta de nuevo en unos segundos.');
+  return new Error('Error '+s+(msg?': '+msg:''));
+}
+async function stream(url,headers,body,pick,onTok,signal){
+  const r=await fetch(url,{method:'POST',signal,headers:Object.assign({'Content-Type':'application/json'},headers),body:JSON.stringify(body)});
+  if(!r.ok){const d=await r.json().catch(()=>({}));const e=Array.isArray(d)?d[0]:d;throw mkErr(r.status,e&&e.error&&e.error.message)}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',out='';
+  for(;;){
+    const x=await rd.read();if(x.done)break;
+    buf+=dec.decode(x.value,{stream:true});
+    let i;
+    while((i=buf.indexOf('\n'))>=0){
+      const line=buf.slice(0,i).trim();buf=buf.slice(i+1);
+      if(line.indexOf('data:')!==0)continue;
+      const p=line.slice(5).trim();if(p==='[DONE]')continue;
+      try{const t=pick(JSON.parse(p));if(t){out+=t;if(onTok)onTok(out)}}catch(e){}
+    }
+  }
+  if(!out.trim())throw new Error('La IA devolvió una respuesta vacía (puede haber sido bloqueada). Prueba a regenerar o cambia de modelo.');
+  return out;
+}
+async function gen(system,t,len,onTok,signal){
+  const s=S.set,p=s.prov,m=s.model[p],tok=LEN[len].t;
+  try{
+    if(p==='gemini')return await stream(PROV.gemini.url+encodeURIComponent(m)+':streamGenerateContent?alt=sse',{'x-goog-api-key':s.keys.gemini},
+      {systemInstruction:{parts:[{text:system}]},contents:t.map(x=>({role:x.role==='user'?'user':'model',parts:[{text:x.text}]})),
+       generationConfig:Object.assign({temperature:s.temp,maxOutputTokens:tok},/2\.5/.test(m)?{thinkingConfig:{thinkingBudget:0}}:{})},
+      d=>((d.candidates||[{}])[0].content||{parts:[]}).parts.map(x=>x.text||'').join(''),onTok,signal);
+    return await stream(PROV[p].url,{Authorization:'Bearer '+s.keys[p]},
+      {model:m,messages:[{role:'system',content:system}].concat(t.map(x=>({role:x.role,content:x.text}))),temperature:s.temp,max_tokens:tok,stream:true},
+      d=>((d.choices||[{}])[0].delta||{}).content||'',onTok,signal);
+  }catch(e){if(e instanceof TypeError)throw new Error('No hay conexión con el proveedor (sin internet o bloqueado por el navegador).');throw e}
+}
+function key(){
+  if(S.set.keys[S.set.prov]&&S.set.syncKey&&PERFILES_PERMITIDOS[S.set.syncKey])return true;
+  closeAllDlgs();
+  openQuick();
+  toast('Ingresa tu clave de perfil y tu API key para continuar.');
+  return false;
+}
+function setBusy(b,stop){
+  busy=b;const s=$('#bSend');s.textContent=b&&stop?'Detener':'Enviar';s.disabled=b&&!stop;
+  ['bReg','bEd','bDel','bSum'].forEach(i=>$('#'+i).disabled=b);
+}
+async function respond(){
+  const c=cur(),h=ch(c.cid);setBusy(true,true);
+  const row=document.createElement('div');row.className='r bot';
+  row.innerHTML=av(h.img,h.name)+'<div class="m"><span class="n">'+esc(h.name)+'</span><div class="b ty">Escribiendo…</div></div>';
+  $('#msgs').append(row);scrollEnd();
+  const b=row.querySelector('.b');let out='',ok=true;ctl=new AbortController();
+  try{await gen(sys(c),turns(c),S.set.len,t=>{out=t;b.classList.remove('ty');b.innerHTML=fmt(t);scrollEnd()},ctl.signal)}
+  catch(e){
+    if(e.name==='AbortError')ok=!!out;
+    else{ok=false;row.remove();const er=document.createElement('div');er.className='err';er.textContent=e.message;$('#msgs').append(er);scrollEnd()}
+  }
+  ctl=null;
+  if(ok){
+    if(out.trim()){c.msgs.push({r:'bot',t:out.trim()});c.since=(c.since||0)+2;save()}
+    render();
+  }
+  setBusy(false);
+  if(ok&&S.set.auto>0&&(c.since||0)>=S.set.auto)summarize(true);
+}
+function send(){
+  if(busy)return;
+  const v=$('#inp').value.trim();if(!v||!key())return;
+  const c=cur();c.msgs.push({r:'user',t:v});
+  if(/^Historia \d+$/.test(c.title))c.title=v.slice(0,32);
+  $('#inp').value='';syncComposer();save();render();respond();
+}
+function regen(){
+  if(busy||!key())return;
+  const c=cur(),l=c.msgs[c.msgs.length-1];
+  if(l&&l.r==='bot')c.msgs.pop();
+  save();render();respond();
+}
+function delMsg(i){const c=cur();c.msgs.splice(i,1);save();render()}
+let ei=-1;
+function editMsg(i){const c=cur();if(i<0||!c.msgs[i])return;ei=i;$('#edT').value=c.msgs[i].t;openDlg($('#dEd'))}
+const syncComposer=()=>{
+  const i=$('#inp');
+  i.style.height='auto';
+  i.style.height=Math.min(i.scrollHeight,140)+'px';
+  const active=document.activeElement===i||i.value.trim().length>0;
+  $('#compRow').classList.toggle('typing',active);
+};
+
+function wrapSel(){
+  const i=$('#inp'),a=i.selectionStart,b=i.selectionEnd,v=i.value;
+  if(a===b){i.value=v.slice(0,a)+'__'+v.slice(b);i.setSelectionRange(a+1,a+1)}
+  else{i.value=v.slice(0,a)+'_'+v.slice(a,b)+'_'+v.slice(b);i.setSelectionRange(b+2,b+2)}
+  i.focus();syncComposer();
+}
+function sceneNote(){
+  const n=prompt('Nota de escena (ej: empieza a llover, es de noche)');
+  if(!n||!n.trim())return;
+  const i=$('#inp');i.value=(i.value?i.value+'\n':'')+'[Nota de escena: '+n.trim()+']';i.focus();syncComposer();
+}
+
+function openMem(){const c=cur();$('#sum').value=c.summary||'';$('#sumMsg').textContent='';openDlg($('#dMem'))}
+async function summarize(auto){
+  const c=cur();if(busy)return;
+  if(c.msgs.length<2){$('#sumMsg').textContent='Aún no hay suficiente historia para resumir.';return}
+  if(!key())return;
+  setBusy(true,false);st('Actualizando memoria…');$('#sumMsg').textContent='Actualizando…';
+  const h=ch(c.cid),p=pe(c.pid);
+  const hist=c.msgs.map(m=>(m.r==='user'?(p?p.name:'Usuaria'):h.name)+': '+m.t).join('\n\n').slice(-60000);
+  const q='Resume esta historia de roleplay como memoria evolutiva. Incluye: hechos clave, relaciones y su estado actual, lugares y objetos importantes, conflictos o promesas abiertas, el punto exacto de la trama y el nivel de cercanía entre los personajes. Máximo 350 palabras, en español, sin inventar.\n\n'
+    +(c.summary?'Resumen previo:\n'+c.summary+'\n\n':'')+'Historia:\n'+hist;
+  try{
+    c.summary=(await gen('Eres un asistente que resume historias con precisión.',[{role:'user',text:q}],'larga',null,null)).trim();
+    c.since=0;save();$('#sum').value=c.summary;$('#sumMsg').textContent='Memoria actualizada.';if(auto)toast('Memoria actualizada.');
+  }catch(e){$('#sumMsg').textContent=e.message;if(auto)toast(e.message)}
+  st('');setBusy(false);
+}
+function dl(name,text,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));
+  a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function exportChat(ext){
+  const c=cur();if(!c)return;
+  const md=ext==='md',h=ch(c.cid),p=pe(c.pid);
+  let o=md?'# '+c.title+'\n\n':c.title+'\n'+'='.repeat(c.title.length)+'\n\n';
+  if(c.summary)o+=(md?'## Memoria de la trama\n\n':'MEMORIA DE LA TRAMA\n')+c.summary+'\n\n'+(md?'---':'-----')+'\n\n';
+  c.msgs.forEach(m=>{const n=m.r==='user'?(p?p.name:'Tú'):h.name;o+=(md?'**'+n+':** ':n+': ')+m.t+'\n\n'});
+  dl((c.title.replace(/[^A-Za-z0-9\- áéíóúñÁÉÍÓÚÑ]+/g,'').trim().replace(/ +/g,'-')||'historia')+'.'+ext,o,md?'text/markdown':'text/plain');
+}
+
+function getValidProfile(fromPrompt){
+  const setOpen=isOpen('#dSet');
+  const quickOpen=isOpen('#dQuick');
+  let rawKey=(setOpen?$('#sSyncKey').value:(quickOpen?$('#qKey').value:(S.set.syncKey||''))).trim();
+  if(!rawKey && fromPrompt){
+    const p=prompt('Ingresa tu clave de perfil (solo se aceptan las 2 claves autorizadas):');
+    if(!p)return null;
+    rawKey=p.trim();
+  }
+  const slot=PERFILES_PERMITIDOS[rawKey];
+  if(!slot){
+    const msg='Clave no autorizada. Solo se aceptan las 2 claves predeterminadas.';
+    $('#syncMsg').textContent=msg;$('#qMsg').textContent=msg;toast(msg);return null;
+  }
+  S.set.syncKey=rawKey;
+  if(setOpen)$('#sSyncKey').value=rawKey;
+  if(quickOpen)$('#qKey').value=rawKey;
+  save();
+  const base=FB_URL.trim().replace(/\/+$/,'');
+  return {slot,endpoint:base+'/perfiles/'+slot+'.json'};
+}
+async function cloudSave(fromQuick){
+  const pf=getValidProfile(fromQuick);if(!pf)return;
+  if(isOpen('#dSet'))stash();
+  $('#syncMsg').textContent='Guardando perfil en la nube…';toast('Guardando en la nube…');
+  try{
+    const payload={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,updatedAt:Date.now()};
+    const r=await fetch(pf.endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    $('#syncMsg').textContent='Perfil guardado en la nube.';toast('Guardado en la nube.');
+  }catch(e){$('#syncMsg').textContent='Error al guardar ('+e.message+').';toast('No se pudo guardar en la nube.');}
+}
+async function cloudLoad(fromQuick){
+  const pf=getValidProfile(fromQuick);if(!pf)return;
+  if(isOpen('#dSet'))stash();
+  $('#syncMsg').textContent='Cargando perfil desde la nube…';$('#qMsg').textContent='Cargando perfil…';toast('Cargando perfil…');
+  try{
+    const r=await fetch(pf.endpoint);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(!d||!Array.isArray(d.chats)||!Array.isArray(d.chars)||!Array.isArray(d.pers)){
+      const m='Aún no hay datos guardados para esta clave.';
+      $('#syncMsg').textContent=m;$('#qMsg').textContent=m;toast(m);return;
+    }
+    const localKeys=S.set.keys,localSync=S.set.syncKey;
+    S.chars=d.chars;S.pers=d.pers;S.chats=d.chats;S.char=d.char;S.per=d.per;S.cur=d.cur;S.n=d.n||0;
+    S.set.keys=Object.assign({},d.set&&d.set.keys,localKeys);
+    S.set.syncKey=localSync||S.set.syncKey;
+    closeAllDlgs();
+    boot();toast('Perfil cargado.');
+    if(!S.set.keys[S.set.prov])openQuick();
+  }catch(e){
+    const m='Error al cargar ('+e.message+').';
+    $('#syncMsg').textContent=m;$('#qMsg').textContent=m;toast('No se pudo cargar el perfil.');
+  }
+}
+
+function openQuick(){
+  $('#qKey').value=S.set.syncKey||'';
+  $('#qApi').value=S.set.keys[S.set.prov]||'';
+  $('#qMsg').textContent='';
+  openDlg($('#dQuick'));
+}
+function saveQuick(loadAfter){
+  const k=($('#qKey').value||'').trim();
+  const api=($('#qApi').value||'').trim();
+  if(!PERFILES_PERMITIDOS[k]){
+    const m='Clave no autorizada. Usa una de las 2 claves permitidas.';
+    $('#qMsg').textContent=m;toast(m);return;
+  }
+  if(!api){
+    const m='Pega tu API key para continuar.';
+    $('#qMsg').textContent=m;toast(m);return;
+  }
+  S.set.syncKey=k;
+  S.set.keys[S.set.prov]=api;
+  save();
+  if(loadAfter){cloudLoad(false);}
+  else{closeDlg($('#dQuick'));toast('Listo para empezar.');}
+}
+
+let sp;
+function fillSet(){
+  const s=S.set;$('#sK').value=s.keys[sp]||'';$('#sM').value=s.model[sp];
+  $('#ml').innerHTML=PROV[sp].models.map(m=>'<option value="'+m+'">').join('');$('#sH').innerHTML=PROV[sp].help;
+}
+function stash(){S.set.keys[sp]=$('#sK').value.trim();S.set.model[sp]=$('#sM').value.trim()||PROV[sp].models[0]}
+function openSet(){
+  sp=S.set.prov;$('#sP').value=sp;$('#sT').value=S.set.temp;$('#sTv').textContent=S.set.temp;
+  $('#sA').value=S.set.auto;$('#sW').value=S.set.win;$('#sSyncKey').value=S.set.syncKey||'';$('#syncMsg').textContent='';
+  fillSet();openDlg($('#dSet'));
+}
+function exportBackup(){
+  const o={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,set:Object.assign({},S.set,{keys:undefined})};
+  dl('respaldo-relatos.json',JSON.stringify(o),'application/json');
+}
+function importBackup(f){
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);if(!Array.isArray(d.chats)||!Array.isArray(d.chars)||!Array.isArray(d.pers))throw 0;
+      if(!confirm('Esto reemplazará tus personajes, personas e historias actuales. ¿Continuar?'))return;
+      const keys=S.set.keys;S.chars=d.chars;S.pers=d.pers;S.chats=d.chats;S.char=d.char;S.per=d.per;S.cur=d.cur;S.n=d.n||0;
+      S.set=Object.assign(S.set,d.set||{},{keys});
+      closeDlg($('#dSet'));boot();toast('Respaldo importado.');
+    }catch(e){alert('Ese archivo no parece un respaldo válido.')}
+  };
+  r.readAsText(f);
+}
+
+let ec,ep;
+function openCh(id){
+  ec=id?Object.assign({},ch(id)):{id:uid(),name:'',img:'',prompt:'',greeting:'',examples:'',pace:'',world:'',isNew:1};
+  $('#cN').value=ec.name;$('#cP').value=ec.prompt;$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
+  $('#chAv').innerHTML=av(ec.img,ec.name);closeSide();openDlg($('#dCh'));
+}
+function openPe(id){
+  ep=id?Object.assign({},pe(id)):{id:uid(),name:'',desc:'',img:'',isNew:1};
+  $('#pN').value=ep.name;$('#pD').value=ep.desc;$('#peAv').innerHTML=av(ep.img,ep.name);closeSide();openDlg($('#dPe'));
+}
+
+$('#bNew').onclick=()=>newChat(true);
+$('#initSave').onclick=()=>{createChatWithGreeting($('#initMsg').value);closeDlg($('#dInit'))};
+$('#initClose').onclick=()=>closeDlg($('#dInit'));
+$('#qEnter').onclick=()=>saveQuick(false);
+$('#qClose').onclick=()=>closeDlg($('#dQuick'));
+$('#qLoad').onclick=()=>{
+  const k=($('#qKey').value||'').trim(),api=($('#qApi').value||'').trim();
+  if(api)S.set.keys[S.set.prov]=api;
+  if(k)S.set.syncKey=k;
+  save();
+  cloudLoad(false);
+};
+$('#qMore').onclick=()=>{
+  const k=($('#qKey').value||'').trim(),api=($('#qApi').value||'').trim();
+  if(api)S.set.keys[S.set.prov]=api;
+  if(k && PERFILES_PERMITIDOS[k])S.set.syncKey=k;
+  save();closeDlg($('#dQuick'));openSet();
+};
+
+$('#bSend').onclick=()=>{if(busy&&ctl)ctl.abort();else send()};
+$('#bReg').onclick=regen;
+$('#bEd').onclick=()=>editMsg(cur().msgs.length-1);
+$('#bDel').onclick=()=>{if(!busy&&cur().msgs.length)delMsg(cur().msgs.length-1)};
+$('#bSet').onclick=openSet;$('#bMem').onclick=openMem;$('#bSum').onclick=()=>summarize(false);
+$('#bQuickSave').onclick=()=>cloudSave(true);
+$('#bQuickLoad').onclick=()=>cloudLoad(true);
+$('#qU').onclick=wrapSel;$('#qN').onclick=sceneNote;
+$('#len').onchange=e=>{S.set.len=e.target.value;save()};
+$('#menu').onclick=()=>{$('#side').classList.add('open');$('#scrim').classList.add('open')};
+$('#scrim').onclick=closeSide;
+$('#ttl').onclick=()=>{const c=cur(),n=c&&prompt('Nuevo nombre de la historia',c.title);if(n&&n.trim()){c.title=n.trim().slice(0,60);save();render()}};
+$('#msgs').onclick=e=>{
+  const b=e.target.closest('button');if(!b||busy)return;
+  if(b.dataset.e!==undefined)editMsg(+b.dataset.e);
+  else if(b.dataset.d!==undefined&&confirm('¿Borrar este mensaje?'))delMsg(+b.dataset.d);
+};
+$('#sClose').onclick=()=>closeDlg($('#dSet'));
+$('#cClose').onclick=()=>closeDlg($('#dCh'));
+$('#pClose').onclick=()=>closeDlg($('#dPe'));
+$('#mClose').onclick=()=>closeDlg($('#dMem'));
+$('#edClose').onclick=()=>closeDlg($('#dEd'));
+$('#edSave').onclick=()=>{const v=$('#edT').value.trim();if(v){cur().msgs[ei].t=v;save();render()}closeDlg($('#dEd'))};
+$('#inp').addEventListener('input',syncComposer);
+$('#inp').addEventListener('focus',syncComposer);
+$('#inp').addEventListener('blur',()=>setTimeout(syncComposer,80));
+$('#inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();send()}});
+$('#selC').onchange=e=>{S.char=e.target.value;S.cur=null;boot();closeSide()};
+$('#selP').onchange=e=>{S.per=e.target.value;const c=cur();if(c)c.pid=S.per;save();render()};
+$('#chEd').onclick=()=>openCh(S.char);$('#chNew').onclick=()=>openCh(null);
+$('#chDel').onclick=()=>{
+  const h=ch(S.char);if(!h||!confirm('¿Eliminar a "'+h.name+'" y todas sus historias? No se puede deshacer.'))return;
+  S.chars=S.chars.filter(x=>x.id!==h.id);S.chats=S.chats.filter(x=>x.cid!==h.id);S.char=null;S.cur=null;boot();
+};
+$('#peEd').onclick=()=>openPe(S.per);$('#peNew').onclick=()=>openPe(null);
+$('#peDel').onclick=()=>{
+  const p=pe(S.per);if(!p)return;
+  if(S.pers.length<2)return toast('Necesitas al menos una Persona.');
+  if(!confirm('¿Eliminar la Persona "'+p.name+'"?'))return;
+  S.pers=S.pers.filter(x=>x.id!==p.id);S.per=S.pers[0].id;S.chats.forEach(c=>{if(c.pid===p.id)c.pid=S.per});save();render();
+};
+$('#chPick').onclick=()=>$('#chF').click();
+$('#chF').onchange=e=>{if(e.target.files[0])pic(e.target.files[0],d=>{ec.img=d;$('#chAv').innerHTML=av(d,ec.name)});e.target.value=''};
+$('#chRm').onclick=()=>{ec.img='';$('#chAv').innerHTML=av('',$('#cN').value)};
+$('#cSave').onclick=()=>{
+  Object.assign(ec,{name:$('#cN').value.trim()||'Personaje',prompt:$('#cP').value.trim(),greeting:$('#cG').value.trim(),examples:$('#cE').value.trim(),pace:$('#cR').value.trim(),world:$('#cW').value.trim()});
+  const isNew=ec.isNew;delete ec.isNew;
+  if(isNew){S.chars.push(ec);S.char=ec.id;S.cur=null}else Object.assign(ch(ec.id),ec);
+  closeDlg($('#dCh'));boot();
+};
+$('#pePick').onclick=()=>$('#peF').click();
+$('#peF').onchange=e=>{if(e.target.files[0])pic(e.target.files[0],d=>{ep.img=d;$('#peAv').innerHTML=av(d,ep.name)});e.target.value=''};
+$('#peRm').onclick=()=>{ep.img='';$('#peAv').innerHTML=av('',$('#pN').value)};
+$('#pSave').onclick=()=>{
+  Object.assign(ep,{name:$('#pN').value.trim()||'Yo',desc:$('#pD').value.trim()});
+  const isNew=ep.isNew;delete ep.isNew;
+  if(isNew){S.pers.push(ep);S.per=ep.id;const c=cur();if(c)c.pid=ep.id}else Object.assign(pe(ep.id),ep);
+  closeDlg($('#dPe'));save();render();
+};
+$('#sP').onchange=()=>{stash();sp=$('#sP').value;fillSet()};
+$('#sT').oninput=e=>$('#sTv').textContent=e.target.value;
+$('#bCloudSave').onclick=()=>cloudSave(false);
+$('#bCloudLoad').onclick=()=>cloudLoad(false);
+$('#sSave').onclick=()=>{
+  stash();S.set.prov=sp;S.set.temp=+$('#sT').value;S.set.auto=Math.max(0,+$('#sA').value||0);S.set.win=Math.max(6,+$('#sW').value||60);
+  const k=($('#sSyncKey').value||'').trim();
+  if(k && !PERFILES_PERMITIDOS[k]){toast('Clave de perfil no autorizada.');return;}
+  S.set.syncKey=k;
+  save();closeDlg($('#dSet'));toast('Ajustes guardados.');
+};
+$('#sExp').onclick=exportBackup;$('#sImp').onclick=()=>$('#sFile').click();
+$('#sFile').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''};
+$('#mSave').onclick=()=>{cur().summary=$('#sum').value.trim();save();$('#sumMsg').textContent='Memoria guardada.'};
+$('#xMd').onclick=()=>exportChat('md');$('#xTxt').onclick=()=>exportChat('txt');
+
+boot();
+syncComposer();
+if(!S.set.keys[S.set.prov]||!S.set.syncKey)openQuick();
+</script>
+</body>
+</html>
