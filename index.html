@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>MI IAX</title>
+<title>Relatos privados</title>
 <style>
 :root{--bg:#090d16;--panel:#0f1523;--p2:#151c2e;--line:#222c44;--tx:#e4e8f1;--mut:#8591ab;--ac:#d8b26e;--ac2:#1d2a47;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -506,4 +506,73 @@ $('#bSet').onclick=openSet;$('#bMem').onclick=openMem;$('#bSum').onclick=()=>sum
 $('#bQuickSave').onclick=()=>cloudSave(true);
 $('#bQuickLoad').onclick=()=>cloudLoad(true);
 $('#qU').onclick=wrapSel;$('#qN').onclick=sceneNote;
-$('#len').onchange=e=>{S.set.len=e
+$('#len').onchange=e=>{S.set.len=e.target.value;save()};
+$('#menu').onclick=()=>{$('#side').classList.add('open');$('#scrim').classList.add('open')};
+$('#scrim').onclick=closeSide;
+$('#ttl').onclick=()=>{const c=cur(),n=c&&prompt('Nuevo nombre de la historia',c.title);if(n&&n.trim()){c.title=n.trim().slice(0,60);save();render()}};
+$('#msgs').onclick=e=>{
+  const b=e.target.closest('button');if(!b||busy)return;
+  if(b.dataset.e!==undefined)editMsg(+b.dataset.e);
+  else if(b.dataset.d!==undefined&&confirm('¿Borrar este mensaje?'))delMsg(+b.dataset.d);
+};
+$('#sClose').onclick=()=>closeDlg($('#dSet'));
+$('#cClose').onclick=()=>closeDlg($('#dCh'));
+$('#pClose').onclick=()=>closeDlg($('#dPe'));
+$('#mClose').onclick=()=>closeDlg($('#dMem'));
+$('#edClose').onclick=()=>closeDlg($('#dEd'));
+$('#edSave').onclick=()=>{const v=$('#edT').value.trim();if(v){cur().msgs[ei].t=v;save();render()}closeDlg($('#dEd'))};
+$('#inp').addEventListener('input',grow);
+$('#inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();send()}});
+$('#selC').onchange=e=>{S.char=e.target.value;S.cur=null;boot();closeSide()};
+$('#selP').onchange=e=>{S.per=e.target.value;const c=cur();if(c)c.pid=S.per;save();render()};
+$('#chEd').onclick=()=>openCh(S.char);$('#chNew').onclick=()=>openCh(null);
+$('#chDel').onclick=()=>{
+  const h=ch(S.char);if(!h||!confirm('¿Eliminar a "'+h.name+'" y todas sus historias? No se puede deshacer.'))return;
+  S.chars=S.chars.filter(x=>x.id!==h.id);S.chats=S.chats.filter(x=>x.cid!==h.id);S.char=null;S.cur=null;boot();
+};
+$('#peEd').onclick=()=>openPe(S.per);$('#peNew').onclick=()=>openPe(null);
+$('#peDel').onclick=()=>{
+  const p=pe(S.per);if(!p)return;
+  if(S.pers.length<2)return toast('Necesitas al menos una Persona.');
+  if(!confirm('¿Eliminar la Persona "'+p.name+'"?'))return;
+  S.pers=S.pers.filter(x=>x.id!==p.id);S.per=S.pers[0].id;S.chats.forEach(c=>{if(c.pid===p.id)c.pid=S.per});save();render();
+};
+$('#chPick').onclick=()=>$('#chF').click();
+$('#chF').onchange=e=>{if(e.target.files[0])pic(e.target.files[0],d=>{ec.img=d;$('#chAv').innerHTML=av(d,ec.name)});e.target.value=''};
+$('#chRm').onclick=()=>{ec.img='';$('#chAv').innerHTML=av('',$('#cN').value)};
+$('#cSave').onclick=()=>{
+  Object.assign(ec,{name:$('#cN').value.trim()||'Personaje',prompt:$('#cP').value.trim(),greeting:$('#cG').value.trim(),examples:$('#cE').value.trim(),pace:$('#cR').value.trim(),world:$('#cW').value.trim()});
+  const isNew=ec.isNew;delete ec.isNew;
+  if(isNew){S.chars.push(ec);S.char=ec.id;S.cur=null}else Object.assign(ch(ec.id),ec);
+  closeDlg($('#dCh'));boot();
+};
+$('#pePick').onclick=()=>$('#peF').click();
+$('#peF').onchange=e=>{if(e.target.files[0])pic(e.target.files[0],d=>{ep.img=d;$('#peAv').innerHTML=av(d,ep.name)});e.target.value=''};
+$('#peRm').onclick=()=>{ep.img='';$('#peAv').innerHTML=av('',$('#pN').value)};
+$('#pSave').onclick=()=>{
+  Object.assign(ep,{name:$('#pN').value.trim()||'Yo',desc:$('#pD').value.trim()});
+  const isNew=ep.isNew;delete ep.isNew;
+  if(isNew){S.pers.push(ep);S.per=ep.id;const c=cur();if(c)c.pid=ep.id}else Object.assign(pe(ep.id),ep);
+  closeDlg($('#dPe'));save();render();
+};
+$('#sP').onchange=()=>{stash();sp=$('#sP').value;fillSet()};
+$('#sT').oninput=e=>$('#sTv').textContent=e.target.value;
+$('#bCloudSave').onclick=()=>cloudSave(false);
+$('#bCloudLoad').onclick=()=>cloudLoad(false);
+$('#sSave').onclick=()=>{
+  stash();S.set.prov=sp;S.set.temp=+$('#sT').value;S.set.auto=Math.max(0,+$('#sA').value||0);S.set.win=Math.max(6,+$('#sW').value||60);
+  const k=($('#sSyncKey').value||'').trim();
+  if(k && !PERFILES_PERMITIDOS[k]){toast('Clave de perfil no autorizada.');return;}
+  S.set.syncKey=k;
+  save();closeDlg($('#dSet'));toast('Ajustes guardados.');
+};
+$('#sExp').onclick=exportBackup;$('#sImp').onclick=()=>$('#sFile').click();
+$('#sFile').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''};
+$('#mSave').onclick=()=>{cur().summary=$('#sum').value.trim();save();$('#sumMsg').textContent='Memoria guardada.'};
+$('#xMd').onclick=()=>exportChat('md');$('#xTxt').onclick=()=>exportChat('txt');
+
+boot();
+if(!S.set.keys[S.set.prov])openSet();
+</script>
+</body>
+</html>
