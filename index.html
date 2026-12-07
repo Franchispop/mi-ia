@@ -41,7 +41,7 @@ a{color:var(--ac)}
 .chip{display:inline-block;background:var(--ac2);color:var(--ac3);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
 
 /* ---------- barra flotante ---------- */
-#nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(490px,calc(100vw - 20px));display:flex;gap:2px;padding:6px;background:rgba(15,21,35,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:20}
+#nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));display:flex;gap:2px;padding:6px;background:rgba(15,21,35,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:20}
 #nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:6px 2px;border:0;background:none;color:var(--mut);border-radius:20px;font-size:10.5px;font-weight:600}
 #nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #nav button.on{background:var(--ac2);color:var(--ac)}
@@ -144,9 +144,10 @@ a{color:var(--ac)}
 .acts button,.acts select{flex:none;width:auto;font-size:13px;padding:7px 11px;min-height:38px;white-space:nowrap;border-radius:10px}
 .row{display:flex;gap:6px;align-items:flex-end}
 #inp{flex:1;min-width:0;resize:none;max-height:140px;line-height:1.45}
-#bSug{min-height:44px;min-width:44px}
-#bSend{min-height:44px;padding:10px 15px;flex:none;transition:padding .14s ease,min-height .14s ease,font-size .14s ease}
-.row.typing #bSend{min-height:36px;padding:7px 10px;font-size:13px;border-radius:10px}
+#bSug{min-height:38px;min-width:38px;padding:7px 10px}
+#bSend{display:grid;place-items:center;min-width:38px;width:38px;height:38px;min-height:38px;padding:0;border-radius:11px;flex:none;transition:transform .12s ease}
+#bSend svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.row.typing #bSend{width:34px;height:34px;min-width:34px;min-height:34px;border-radius:10px}
 
 /* ---------- diálogos y hojas ---------- */
 .ov{display:none;position:fixed;inset:0;z-index:40;background:rgba(3,5,10,.78);align-items:center;justify-content:center;padding:14px}
@@ -206,7 +207,7 @@ h2{margin:0 0 4px;font-size:18px}
   </div></div>
 </section>
 
-<!-- ============ PERFIL Y MIS PERSONAS ============ -->
+<!-- ============ PERFIL, MIS PERSONAS Y CONFIGURACIÓN ============ -->
 <section class="view" data-v="profile" id="vProfile">
   <div class="vh"><h1>Mi perfil</h1><button class="pri sm" data-a="pnew">＋ Nueva persona</button></div>
   <div class="vb"><div class="wrap">
@@ -220,17 +221,14 @@ h2{margin:0 0 4px;font-size:18px}
         <button class="sm" id="bProfLoad">📥 Cargar todo</button>
       </div>
     </div>
+
     <div class="prof-card" id="profActiveCard"></div>
+
     <h2 class="sec">Mis personas</h2>
     <p class="hint" style="margin:0 0 12px">Revisa, edita o elige cuál de tus personas usas en las historias.</p>
     <div id="persList"></div>
-  </div></div>
-</section>
 
-<!-- ============ CONFIGURACIÓN ============ -->
-<section class="view" data-v="set" id="dSet">
-  <div class="vh"><h1>Configuración</h1></div>
-  <div class="vb"><div class="wrap">
+    <h2 class="sec">Configuración</h2>
     <div class="setc">
       <h3>Apariencia</h3>
       <label>Color de la app</label>
@@ -282,14 +280,14 @@ h2{margin:0 0 4px;font-size:18px}
       <button id="qA" title="Envolver el texto en asteriscos">*acción*</button>
       <button id="qQ" title="Envolver el texto en comillas">&quot;texto&quot;</button>
       <button id="qN">Nota de escena</button>
-      <button id="qClr" class="dg" title="Borrar todo lo escrito en el cuadro de texto">🗑 Borrar escrito</button>
       <button id="bMem">Memoria</button>
       <select id="len" aria-label="Longitud de respuesta"><option value="corta">Corta</option><option value="media">Media</option><option value="larga">Larga</option></select>
+      <button id="qClr" class="dg" title="Borrar todo lo escrito en el cuadro de texto">🗑 Borrar escrito</button>
     </div>
     <div class="row" id="compRow">
       <button id="bSug" title="Sugerir mi respuesta con IA" aria-label="Sugerir mi respuesta con IA">✨</button>
       <textarea id="inp" rows="1" placeholder="Escribe tu parte… (_acción_ o *acción* para narrar)"></textarea>
-      <button class="pri" id="bSend">Enviar</button>
+      <button class="pri" id="bSend" title="Enviar" aria-label="Enviar"><svg id="sendIcon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
     </div>
   </div></div>
 </section>
@@ -300,7 +298,6 @@ h2{margin:0 0 4px;font-size:18px}
   <button data-v="chars"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Personajes</span></button>
   <button data-v="shared"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Compartidos</span></button>
   <button data-v="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg><span>Perfil</span></button>
-  <button data-v="set"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>Ajustes</span></button>
 </nav>
 
 <div class="ov sheet" id="dSheet" role="dialog" aria-modal="true">
@@ -319,7 +316,7 @@ h2{margin:0 0 4px;font-size:18px}
     <div class="btns">
       <button class="pri" id="qEnter">Entrar</button>
       <button id="qLoad">Cargar todo</button>
-      <button id="qMore">Más ajustes</button>
+      <button id="qMore">Ir a Perfil</button>
       <button id="qClose">Cerrar</button>
     </div>
   </div>
@@ -327,12 +324,14 @@ h2{margin:0 0 4px;font-size:18px}
 
 <div class="ov" id="dInit" role="dialog" aria-modal="true">
   <div class="box">
-    <h2>Mensaje inicial del personaje</h2>
-    <p class="hint">Escribe el primer mensaje que envía el personaje al abrir la historia (si lo dejas vacío, usará el saludo de su ficha).</p>
-    <label for="initMsg">Mensaje inicial</label>
+    <h2>Nueva historia</h2>
+    <p class="hint">Elige con qué <strong>Persona</strong> entras a esta escena y, si quieres, escribe el primer mensaje del personaje.</p>
+    <label for="initPer">¿Qué Persona quieres usar?</label>
+    <select id="initPer"></select>
+    <label for="initMsg">Mensaje inicial del personaje (opcional)</label>
     <textarea id="initMsg" rows="4" placeholder="Ej: _se apoya en el marco de la puerta sin apartar la vista_ Vas a quedarte ahí callada?"></textarea>
     <div class="btns">
-      <button class="pri" id="initSave">Enviar y crear</button>
+      <button class="pri" id="initSave">Crear historia</button>
       <button id="initClose">Cancelar</button>
     </div>
   </div>
@@ -346,6 +345,7 @@ h2{margin:0 0 4px;font-size:18px}
     <label for="cN">Nombre</label><input id="cN" placeholder="Ej: Ryan Brooks">
     <label for="cF">Características físicas y apariencia</label><textarea id="cF" rows="3" placeholder="Ej: 22 años, 1.86 m, complexión atlética de jugador de hockey, cabello oscuro despeinado, ojos oscuros, mandíbula marcada, suele vestir ropa deportiva o chaqueta del equipo."></textarea>
     <label for="cP">Personalidad, carácter y forma de hablar</label><textarea id="cP" rows="5" placeholder="Ej: Dominante, directo, seco e irónico. Muestra sus pensamientos internos y subtexto..."></textarea>
+    <label for="cRel">Relaciones y vínculos (familia, amigos, rivales, pareja)</label><textarea id="cRel" rows="3" placeholder="Ej: Compañero de equipo y rival sano de {{user}}; mejor amigo de Lucas; relación tensa con su entrenador."></textarea>
     <label for="cG">Saludo inicial (usa {{user}} y {{char}} si quieres)</label><textarea id="cG" rows="3"></textarea>
     <label for="cE">Ejemplos de diálogo</label><textarea id="cE" rows="3"></textarea>
     <label for="cR">Ritmo y límites de la relación (ej. slow burn estricto)</label><textarea id="cR" rows="3" placeholder="Ej: slow burn estricto. Confía poco a poco. Sin confesiones ni contacto físico hasta que la trama lo gane."></textarea>
@@ -372,7 +372,7 @@ h2{margin:0 0 4px;font-size:18px}
 <div class="ov" id="dMem" role="dialog" aria-modal="true">
   <div class="box">
     <h2>Memoria de la trama</h2>
-    <p class="hint">Este resumen se envía siempre a la IA junto con la ficha y los mensajes recientes. Puedes editarlo.</p>
+    <p class="hint">Este resumen se envía siempre a la IA junto con la ficha y los mensajes recientes. Puedes editarlo o añadir mensajes directamente desde el chat.</p>
     <label for="sum">Resumen de esta historia</label><textarea id="sum" rows="9"></textarea>
     <p class="hint" id="sumMsg" role="status"></p>
     <div class="btns"><button class="pri" id="bSum">Actualizar con IA</button><button id="mSave">Guardar memoria</button></div>
@@ -523,20 +523,31 @@ function boot(){
 function applyGreeting(text,h,p){
   return String(text||'').replace(/\{\{user\}\}/gi,p?p.name:'Tú').replace(/\{\{char\}\}/gi,h.name);
 }
-function createChatWithGreeting(customGreeting){
-  const h=ch(S.char),p=pe(S.per);S.n++;
+function createChatWithGreeting(customGreeting,chosenPerId){
+  const h=ch(S.char);if(!h)return;
+  const pid=(chosenPerId&&pe(chosenPerId))?chosenPerId:(pe(S.per)?S.per:S.pers[0].id);
+  S.per=pid;
+  const p=pe(pid);
+  S.n++;
   const baseName=(h&&h.name&&h.name.trim())||'Historia';
   const sameCharCount=S.chats.filter(x=>x.cid===S.char).length;
   const defaultTitle=sameCharCount?baseName+' '+(sameCharCount+1):baseName;
-  const c={id:uid(),cid:S.char,pid:S.per,title:defaultTitle,msgs:[],summary:'',since:0,ts:Date.now()};
+  const c={id:uid(),cid:S.char,pid:pid,title:defaultTitle,msgs:[],summary:'',since:0,ts:Date.now()};
   const trimmed=(customGreeting||'').trim();
   const rawGreeting=trimmed||h.greeting||'';
   if(trimmed && !h.greeting)h.greeting=trimmed;
   if(rawGreeting)c.msgs.push({r:'bot',t:applyGreeting(rawGreeting,h,p)});
   S.chats.unshift(c);S.cur=c.id;save();scheduleCloudSave();go('chat');
 }
+function populateInitPersonas(selectedId){
+  const sel=$('#initPer');
+  const activeId=selectedId||(pe(S.per)?S.per:S.pers[0].id);
+  sel.innerHTML=S.pers.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name||'Sin nombre')+(p.id===activeId?' (actual)':'')+'</option>').join('');
+  sel.value=activeId;
+}
 function newChat(askFirst){
-  if(askFirst===false){createChatWithGreeting('');return;}
+  if(askFirst===false){createChatWithGreeting('',S.per);return;}
+  populateInitPersonas(S.per);
   $('#initMsg').value='';
   openDlg($('#dInit'));
 }
@@ -559,11 +570,12 @@ let view='chats';
 const nmsg=n=>n+(n===1?' mensaje':' mensajes');
 const scrollEnd=()=>{const l=$('#log');l.scrollTop=l.scrollHeight};
 function go(v){
+  if(v==='set')v='profile';
   view=v;
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
   $('#nav').style.display=v==='chat'?'none':'flex';
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  if(v==='set')fillSetView();
+  if(v==='profile')fillSetView();
   if(v==='shared')loadCatalog();
   render();
   if(v==='chat')syncComposer();
@@ -593,7 +605,7 @@ function renderChats(){
 function renderChars(){
   $('#charGrid').innerHTML=S.chars.map(h=>{
     const n=S.chats.filter(x=>x.cid===h.id).reduce((a,x)=>a+x.msgs.length,0);
-    const d=(h.prompt||h.phys||h.world||'').trim();
+    const d=(h.prompt||h.phys||h.rel||h.world||'').trim();
     return '<div class="cc">'+(h.img?'<img class="cv" src="'+esc(h.img)+'" alt="">':'<div class="cv">'+esc((h.name||'?')[0].toUpperCase())+'</div>')
       +'<div class="bd"><div class="nm">'+esc(h.name||'Sin nombre')+'</div><div class="ds">'+(d?esc(d):'Sin descripción todavía.')+'</div>'
       +'<div><span class="chip">💬 '+nmsg(n)+'</span></div>'
@@ -636,7 +648,7 @@ function renderChat(){
     const u=m.r==='user',who=u?(pe(c.pid)||{name:'Tú',img:''}):h;
     const rg=(!u&&i===c.msgs.length-1)?'<button data-g="1" aria-label="Regenerar respuesta">↻ Regenerar</button>':'';
     const d=document.createElement('div');d.className='r '+m.r;
-    d.innerHTML=av(who.img,who.name)+'<div class="m"><span class="n">'+esc(who.name)+'</span><div class="b">'+fmt(m.t)+'</div><div class="tl">'+rg+'<button data-e="'+i+'" aria-label="Editar mensaje">✎</button><button data-d="'+i+'" aria-label="Borrar mensaje">✕</button></div></div>';
+    d.innerHTML=av(who.img,who.name)+'<div class="m"><span class="n">'+esc(who.name)+'</span><div class="b">'+fmt(m.t)+'</div><div class="tl">'+rg+'<button data-m="'+i+'" title="Guardar este mensaje en la memoria" aria-label="Guardar mensaje en memoria">🧠 A memoria</button><button data-e="'+i+'" aria-label="Editar mensaje">✎</button><button data-d="'+i+'" aria-label="Borrar mensaje">✕</button></div></div>';
     box.append(d);
   });
   scrollEnd();
@@ -702,6 +714,7 @@ function sys(c){
    +'- Las acciones y narración van entre guiones bajos, así: _deja la taza sobre la mesa y lo observa en silencio_. Los diálogos van en texto normal o natural sin forzar adornos innecesarios.\n'
    +'- Si '+u+' usa *asteriscos* para narrar o "comillas" en sus diálogos, entiéndelo y responde con naturalidad.\n'
    +'- Extensión y ritmo: '+ph(lenCfg.d);
+  if(h.rel)s+='\n\n# Relaciones y vínculos de '+h.name+'\n'+ph(h.rel)+'\nInterpreta y aplica estas relaciones solo cuando la escena, un tema o un tercero lo requiera de forma coherente.';
   if(h.pace)s+='\n\n# RITMO Y LÍMITES DE LA RELACIÓN (prioridad alta)\n'+ph(h.pace)+'\nRespeta la progresión natural del vínculo y no apresures momentos clave sin que la escena lo amerite.';
   if(p){
     let pInfo=[];
@@ -723,10 +736,10 @@ function turns(c){
 
 function mkErr(s,msg){
   msg=msg||'';
-  if(s===401||s===403||/api key/i.test(msg))return new Error('La API key no es válida o no tiene permiso. Revísala en Ajustes.');
-  if(s===429)return new Error('Se alcanzó el límite gratuito (por minuto o por día). Espera un momento o cambia de modelo o proveedor en Ajustes.');
-  if(s===413)return new Error('La conversación es demasiado larga para este modelo. Baja la cantidad de mensajes recientes en Ajustes o actualiza la memoria.');
-  if(s===404)return new Error('Ese modelo no está disponible. Elige otro en Ajustes.');
+  if(s===401||s===403||/api key/i.test(msg))return new Error('La API key no es válida o no tiene permiso. Revísala en Perfil.');
+  if(s===429)return new Error('Se alcanzó el límite gratuito (por minuto o por día). Espera un momento o cambia de modelo o proveedor en Perfil.');
+  if(s===413)return new Error('La conversación es demasiado larga para este modelo. Baja la cantidad de mensajes recientes en Perfil o actualiza la memoria.');
+  if(s===404)return new Error('Ese modelo no está disponible. Elige otro en Perfil.');
   if(s>=500)return new Error('El servicio está saturado. Intenta de nuevo en unos segundos.');
   return new Error('Error '+s+(msg?': '+msg:''));
 }
@@ -767,8 +780,17 @@ function key(){
   toast('Ingresa tu clave de perfil y tu API key para continuar.');
   return false;
 }
+function setSendIcon(stop){
+  const ic=$('#sendIcon');
+  if(!ic)return;
+  ic.innerHTML=stop
+    ?'<rect x="6" y="6" width="12" height="12" rx="2"/>'
+    :'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>';
+  $('#bSend').title=stop?'Detener':'Enviar';
+  $('#bSend').setAttribute('aria-label',stop?'Detener':'Enviar');
+}
 function setBusy(b,stop){
-  busy=b;const s=$('#bSend');s.textContent=b&&stop?'Detener':'Enviar';s.disabled=b&&!stop;
+  busy=b;const s=$('#bSend');setSendIcon(b&&stop);s.disabled=b&&!stop;
   ['bSum','bSug','qClr'].forEach(i=>{const el=$('#'+i);if(el)el.disabled=b});
 }
 async function respond(){
@@ -806,6 +828,18 @@ function clearChatHistory(){
   const c=cur();if(!c||!c.msgs.length)return toast('Este chat ya está vacío.');
   if(!confirm('¿Borrar todos los mensajes escritos en "'+c.title+'"?'))return;
   c.msgs=[];c.since=0;save();scheduleCloudSave();render();toast('Mensajes de la historia borrados.');
+}
+function saveMsgToMemory(i){
+  const c=cur();if(!c||!c.msgs[i])return;
+  const m=c.msgs[i],h=ch(c.cid),p=pe(c.pid);
+  const who=m.r==='user'?(p?p.name:'Tú'):(h?h.name:'Personaje');
+  const clean=m.t.replace(/\s+/g,' ').trim();
+  const entry='• '+who+': '+clean;
+  const curSum=(c.summary||'').trim();
+  if(curSum.includes(clean)){toast('Ese mensaje ya está en la memoria.');return;}
+  c.summary=curSum?(curSum+'\n'+entry):entry;
+  save();scheduleCloudSave();
+  toast('Mensaje guardado en la memoria.');
 }
 function regen(){
   if(busy||!key())return;
@@ -894,9 +928,8 @@ function exportChat(ext){
 }
 
 function getValidProfile(fromPrompt){
-  const setOpen=isOpen('#dSet');
   const quickOpen=isOpen('#dQuick');
-  let rawKey=(setOpen?$('#sSyncKey').value:(quickOpen?$('#qKey').value:(S.set.syncKey||''))).trim();
+  let rawKey=(quickOpen?$('#qKey').value:($('#sSyncKey').value||S.set.syncKey||'')).trim();
   if(!rawKey && fromPrompt){
     const p=prompt('Ingresa tu clave de perfil (solo se aceptan las 2 claves autorizadas):');
     if(!p)return null;
@@ -908,7 +941,7 @@ function getValidProfile(fromPrompt){
     $('#syncMsg').textContent=msg;$('#qMsg').textContent=msg;toast(msg);return null;
   }
   S.set.syncKey=rawKey;
-  if(setOpen)$('#sSyncKey').value=rawKey;
+  $('#sSyncKey').value=rawKey;
   if(quickOpen)$('#qKey').value=rawKey;
   save();
   const base=FB_URL.trim().replace(/\/+$/,'');
@@ -922,7 +955,7 @@ async function saveAll(fromQuick){
     toast('Todo guardado en este dispositivo.');
     return;
   }
-  if(isOpen('#dSet'))stash();
+  if(view==='profile')stash();
   $('#syncMsg').textContent='Guardando todo en la nube…';
   updateSyncLabels('Guardando todo…');
   toast('Guardando todo…');
@@ -956,7 +989,7 @@ async function loadAll(fromQuick){
     }catch(e){}
     return;
   }
-  if(isOpen('#dSet'))stash();
+  if(view==='profile')stash();
   $('#syncMsg').textContent='Cargando todo desde la nube…';
   $('#qMsg').textContent='Cargando todo…';
   updateSyncLabels('Cargando todo…');
@@ -996,7 +1029,7 @@ function renderCatalog(items){
   const filtered=catalogCache
     .filter(item=>{
       if(!q)return true;
-      const hay=((item.name||'')+' '+(item.phys||'')+' '+(item.prompt||'')+' '+(item.author||'')).toLowerCase();
+      const hay=((item.name||'')+' '+(item.phys||'')+' '+(item.rel||'')+' '+(item.prompt||'')+' '+(item.author||'')).toLowerCase();
       return hay.includes(q);
     })
     .sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
@@ -1023,7 +1056,7 @@ function renderCatalog(items){
     }
 
     const body=document.createElement('div');body.className='cat-body';
-    const summaryText=(item.phys||item.prompt||item.world||'Sin descripción registrada.').trim();
+    const summaryText=(item.phys||item.prompt||item.rel||item.world||'Sin descripción registrada.').trim();
     body.innerHTML=
       '<div class="cat-title">'+esc(item.name||'Sin nombre')+'</div>'+
       '<div class="cat-by">Por '+esc(item.author||'Usuaria')+'</div>'+
@@ -1057,6 +1090,7 @@ function openCatalogPreview(item){
   const parts=[];
   if(item.phys)parts.push('APARIENCIA FÍSICA:\n'+item.phys);
   if(item.prompt)parts.push('PERSONALIDAD Y ESTILO:\n'+item.prompt);
+  if(item.rel)parts.push('RELACIONES Y VÍNCULOS:\n'+item.rel);
   if(item.pace)parts.push('RITMO Y LÍMITES:\n'+item.pace);
   if(item.world)parts.push('LOREBOOK / FICHA FIJA:\n'+item.world);
   if(item.greeting)parts.push('SALUDO INICIAL:\n'+item.greeting);
@@ -1079,7 +1113,7 @@ async function publishChar(id){
   const h=ch(id);
   if(!h||!h.name)return toast('Ese personaje necesita un nombre.');
   const author=S.set.syncKey==='magda2026'?'Magda':'Fran';
-  const entry={id:h.id,name:h.name,img:h.img||'',phys:h.phys||'',prompt:h.prompt||'',greeting:h.greeting||'',examples:h.examples||'',pace:h.pace||'',world:h.world||'',author,updatedAt:Date.now()};
+  const entry={id:h.id,name:h.name,img:h.img||'',phys:h.phys||'',prompt:h.prompt||'',rel:h.rel||'',greeting:h.greeting||'',examples:h.examples||'',pace:h.pace||'',world:h.world||'',author,updatedAt:Date.now()};
   try{
     const r=await fetch(FB_URL.trim().replace(/\/+$/,'')+'/catalogo_personajes/'+encodeURIComponent(h.id)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
     if(!r.ok)throw new Error('HTTP '+r.status);
@@ -1088,7 +1122,7 @@ async function publishChar(id){
   }catch(e){toast('Error al publicar ('+e.message+').');}
 }
 function importFromCatalog(item){
-  const copy={id:uid(),name:item.name||'Personaje',img:item.img||'',phys:item.phys||'',prompt:item.prompt||'',greeting:item.greeting||'',examples:item.examples||'',pace:item.pace||'',world:item.world||''};
+  const copy={id:uid(),name:item.name||'Personaje',img:item.img||'',phys:item.phys||'',prompt:item.prompt||'',rel:item.rel||'',greeting:item.greeting||'',examples:item.examples||'',pace:item.pace||'',world:item.world||''};
   S.chars.push(copy);S.char=copy.id;S.cur=null;save();scheduleCloudSave();boot();go('chars');toast('"'+copy.name+'" agregado a tus personajes.');
 }
 
@@ -1124,7 +1158,7 @@ function fillSet(){
   $('#sM').value=ms.includes(cu)?cu:ms[0];$('#sH').innerHTML=PROV[sp].help;
 }
 function stash(){S.set.keys[sp]=$('#sK').value.trim();S.set.model[sp]=$('#sM').value.trim()||PROV[sp].models[0]}
-function openSet(){go('set')}
+function openSet(){go('profile')}
 function fillSetView(){
   sp=S.set.prov;$('#sP').value=sp;$('#sT').value=S.set.temp;$('#sTv').textContent=S.set.temp;
   $('#sA').value=S.set.auto;$('#sW').value=S.set.win;$('#sSyncKey').value=S.set.syncKey||'';$('#syncMsg').textContent='';
@@ -1142,7 +1176,7 @@ function importBackup(f){
       if(!confirm('Esto reemplazará tus personajes, personas e historias actuales. ¿Continuar?'))return;
       const keys=S.set.keys;S.chars=d.chars;S.pers=d.pers;S.chats=d.chats;S.char=d.char;S.per=d.per;S.cur=d.cur;S.n=d.n||0;
       S.set=Object.assign(S.set,d.set||{},{keys});
-      closeDlg($('#dSet'));boot();scheduleCloudSave();toast('Respaldo importado.');
+      boot();scheduleCloudSave();toast('Respaldo importado.');
     }catch(e){alert('Ese archivo no parece un respaldo válido.')}
   };
   r.readAsText(f);
@@ -1150,8 +1184,8 @@ function importBackup(f){
 
 let ec,ep;
 function openCh(id){
-  ec=id?Object.assign({},ch(id)):{id:uid(),name:'',img:'',phys:'',prompt:'',greeting:'',examples:'',pace:'',world:'',isNew:1};
-  $('#cN').value=ec.name;$('#cF').value=ec.phys||'';$('#cP').value=ec.prompt;$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
+  ec=id?Object.assign({},ch(id)):{id:uid(),name:'',img:'',phys:'',prompt:'',rel:'',greeting:'',examples:'',pace:'',world:'',isNew:1};
+  $('#cN').value=ec.name;$('#cF').value=ec.phys||'';$('#cP').value=ec.prompt;$('#cRel').value=ec.rel||'';$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
   $('#chAv').innerHTML=av(ec.img,ec.name);$('#cShare').style.display=$('#cDel').style.display=ec.isNew?'none':'';openDlg($('#dCh'));
 }
 function openPe(id){
@@ -1159,7 +1193,7 @@ function openPe(id){
   $('#pN').value=ep.name;$('#pF').value=ep.phys||'';$('#pD').value=ep.desc||'';$('#pB').value=ep.bg||'';$('#peAv').innerHTML=av(ep.img,ep.name);$('#pDel').style.display=ep.isNew?'none':'';openDlg($('#dPe'));
 }
 
-$('#initSave').onclick=()=>{createChatWithGreeting($('#initMsg').value);closeDlg($('#dInit'))};
+$('#initSave').onclick=()=>{createChatWithGreeting($('#initMsg').value,$('#initPer').value);closeDlg($('#dInit'))};
 $('#initClose').onclick=()=>closeDlg($('#dInit'));
 $('#catRef').onclick=loadCatalog;
 $('#catQ').addEventListener('input',()=>renderCatalog(catalogCache));
@@ -1191,6 +1225,7 @@ $('#len').onchange=e=>{S.set.len=e.target.value;save()};
 $('#msgs').onclick=e=>{
   const b=e.target.closest('button');if(!b||busy)return;
   if(b.dataset.g!==undefined)regen();
+  else if(b.dataset.m!==undefined)saveMsgToMemory(+b.dataset.m);
   else if(b.dataset.e!==undefined)editMsg(+b.dataset.e);
   else if(b.dataset.d!==undefined&&confirm('¿Borrar este mensaje?'))delMsg(+b.dataset.d);
 };
@@ -1207,7 +1242,7 @@ $('#chPick').onclick=()=>$('#chF').click();
 $('#chF').onchange=e=>{if(e.target.files[0])pic(e.target.files[0],d=>{ec.img=d;$('#chAv').innerHTML=av(d,ec.name)});e.target.value=''};
 $('#chRm').onclick=()=>{ec.img='';$('#chAv').innerHTML=av('',$('#cN').value)};
 function collectCh(){
-  Object.assign(ec,{name:$('#cN').value.trim()||'Personaje',phys:$('#cF').value.trim(),prompt:$('#cP').value.trim(),greeting:$('#cG').value.trim(),examples:$('#cE').value.trim(),pace:$('#cR').value.trim(),world:$('#cW').value.trim()});
+  Object.assign(ec,{name:$('#cN').value.trim()||'Personaje',phys:$('#cF').value.trim(),prompt:$('#cP').value.trim(),rel:$('#cRel').value.trim(),greeting:$('#cG').value.trim(),examples:$('#cE').value.trim(),pace:$('#cR').value.trim(),world:$('#cW').value.trim()});
 }
 $('#cSave').onclick=()=>{
   collectCh();
@@ -1236,7 +1271,7 @@ $('#sSave').onclick=()=>{
   const k=($('#sSyncKey').value||'').trim();
   if(k && !PERFILES_PERMITIDOS[k]){toast('Clave de perfil no autorizada.');return;}
   S.set.syncKey=k;
-  save();closeDlg($('#dSet'));toast('Ajustes guardados.');
+  save();toast('Ajustes guardados.');
 };
 $('#sExp').onclick=exportBackup;$('#sImp').onclick=()=>$('#sFile').click();
 $('#sFile').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''};
