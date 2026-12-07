@@ -61,32 +61,31 @@ a{color:var(--ac)}
 .pbt button{min-height:34px;padding:5px 9px;font-size:12px;border-radius:9px}
 .addp{width:100%;border-style:dashed;color:var(--mut);margin-top:6px}
 
-.prof-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
-.prof-top{display:flex;gap:11px;align-items:center}
-.prof-top .av{width:56px;height:56px;font-size:22px}
+/* tarjeta compacta de persona activa */
+.prof-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:8px}
+.prof-top{display:flex;gap:9px;align-items:center}
+.prof-top .av{width:40px;height:40px;font-size:15px}
 .prof-meta{flex:1;min-width:0}
-.prof-name{font-size:17px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.prof-sub{font-size:12px;color:var(--mut);margin-top:2px}
-.prof-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.prof-actions button{flex:1 1 auto;min-height:36px;padding:6px 10px;font-size:12.5px}
-.prof-detail{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--tx);line-height:1.45}
-.prof-detail p{margin:0 0 6px}
-.prof-detail p:last-child{margin-bottom:0}
-.prof-detail strong{color:var(--ac3)}
+.prof-name{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prof-sub{font-size:11.5px;color:var(--mut);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prof-actions{display:flex;gap:5px;margin-top:8px}
+.prof-actions button{flex:1 1 0;min-height:32px;padding:4px 8px;font-size:12px;border-radius:9px}
+.prof-detail{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prof-detail strong{color:var(--ac3);font-weight:600}
 
-.sync-bar{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:10px}
+.sync-bar{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:8px}
 .sync-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .sync-title{font-size:13.5px;font-weight:700}
-.sync-status{font-size:12px;color:var(--mut)}
+.sync-status{font-size:11.5px;color:var(--mut)}
 
 /* ---------- desplegables en perfil ---------- */
-details.acc{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
-details.acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;font-weight:700;font-size:15px;cursor:pointer;user-select:none}
+details.acc{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;font-weight:700;font-size:14.5px;cursor:pointer;user-select:none}
 details.acc>summary::-webkit-details-marker{display:none}
 details.acc>summary::after{content:"▾";color:var(--ac);font-size:16px;transition:transform .15s ease}
 details.acc[open]>summary::after{transform:rotate(180deg)}
 details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
-.acc-body{padding:12px 13px 14px}
+.acc-body{padding:11px 12px 13px}
 
 /* ---------- personajes ---------- */
 .cc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -152,13 +151,12 @@ details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(25
 
 #comp{border-top:1px solid var(--line);background:var(--panel);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
 .c{max-width:640px;margin:0 auto}
-.acts{display:flex;gap:6px;margin-bottom:7px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.acts{display:flex;align-items:center;gap:6px;margin-bottom:7px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .acts::-webkit-scrollbar{display:none}
-.acts button,.acts select{flex:none;width:auto;font-size:12px;padding:5px 9px;min-height:32px;white-space:nowrap;border-radius:9px}
+.acts button,.acts select{flex:none;width:auto;font-size:12px;padding:5px 9px;min-height:32px;height:32px;line-height:1;white-space:nowrap;border-radius:9px;display:inline-flex;align-items:center;justify-content:center}
+#bSug{min-width:32px;width:32px;padding:0;font-size:13px}
 .row{display:flex;gap:6px;align-items:flex-end}
 #inp{flex:1;min-width:0;resize:none;max-height:130px;line-height:1.4;padding:8px 10px;font-size:15px}
-#bSug{min-height:32px;min-width:32px;width:32px;height:32px;padding:0;border-radius:9px;font-size:13px;background:transparent;border-color:rgba(255,255,255,.08);color:var(--mut);flex:none;align-self:center}
-#bSug:hover{color:var(--ac);border-color:var(--ac)}
 #bSend{display:grid;place-items:center;min-width:36px;width:36px;height:36px;min-height:36px;padding:0;border-radius:11px;flex:none}
 #bSend svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .row.typing #bSend{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:10px}
@@ -309,11 +307,11 @@ h2{margin:0 0 4px;font-size:17px}
       <button id="qA" title="Envolver el texto en asteriscos">*acción*</button>
       <button id="qQ" title="Envolver el texto en comillas">&quot;texto&quot;</button>
       <select id="len" aria-label="Longitud de respuesta"><option value="corta">Corta</option><option value="media">Media</option><option value="larga">Larga</option></select>
+      <button id="bSug" title="Generar / sugerir mi respuesta con IA" aria-label="Generar / sugerir mi respuesta con IA">✨</button>
       <button id="qClr" class="dg" title="Borrar todo lo escrito en el cuadro de texto">🗑 Borrar escrito</button>
     </div>
     <div class="row" id="compRow">
       <textarea id="inp" rows="1" placeholder="Escribe tu parte… (_acción_ o *acción* para narrar)"></textarea>
-      <button id="bSug" title="Sugerir mi respuesta con IA" aria-label="Sugerir mi respuesta con IA">✨</button>
       <button class="pri" id="bSend" title="Enviar" aria-label="Enviar"><svg id="sendIcon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
     </div>
   </div></div>
@@ -648,20 +646,21 @@ function renderProfile(){
   $('#persCountChip').textContent=S.pers.length;
   updateSyncLabels();
   if(active){
-    const detailParts=[];
-    if(active.phys)detailParts.push('<p><strong>Apariencia:</strong> '+esc(active.phys)+'</p>');
-    if(active.desc)detailParts.push('<p><strong>Carácter:</strong> '+esc(active.desc)+'</p>');
-    if(active.bg)detailParts.push('<p><strong>Trasfondo:</strong> '+esc(active.bg)+'</p>');
+    const preview=[
+      active.phys?'<strong>Apariencia:</strong> '+esc(active.phys):'',
+      active.desc?'<strong>Carácter:</strong> '+esc(active.desc):'',
+      active.bg?'<strong>Trasfondo:</strong> '+esc(active.bg):''
+    ].filter(Boolean).join(' · ');
     $('#profActiveCard').innerHTML=
       '<div class="prof-top">'+av(active.img,active.name)+
       '<div class="prof-meta"><div class="prof-name">'+esc(active.name||'Sin nombre')+' <span class="chip">Activa</span></div>'+
       '<div class="prof-sub">'+esc(slotName)+'</div></div></div>'+
       '<div class="prof-actions">'+
-      '<button class="pri" data-a="pswitch">🔄 Cambiar mi persona</button>'+
+      '<button class="pri" data-a="pswitch">🔄 Cambiar persona</button>'+
       '<button data-a="pedit" data-id="'+active.id+'">Editar</button>'+
       '<button data-a="pnew">＋ Nueva</button>'+
       '</div>'+
-      (detailParts.length?'<div class="prof-detail">'+detailParts.join('')+'</div>':'');
+      (preview?'<div class="prof-detail">'+preview+'</div>':'');
   }
   $('#persList').innerHTML=S.pers.map(p=>{
     const on=p.id===S.per;
