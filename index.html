@@ -11,166 +11,180 @@
 :root[data-tema=amarillo]{--ac:#f2d15c;--ac2:#2e2a14;--ac3:#f7e18e;--acx:#2a2306}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{height:100dvh;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;touch-action:manipulation}
+body{height:100dvh;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;touch-action:manipulation}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;color:var(--tx);background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:9px 14px;min-height:42px;touch-action:manipulation}
+button{cursor:pointer;color:var(--tx);background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:40px;touch-action:manipulation}
 button:hover{border-color:var(--ac)}
 button:active{transform:scale(.98)}
 button.pri{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
 button.dg{color:#f0a0a0}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-input,select,textarea{width:100%;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+input,select,textarea{width:100%;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:16px}
 input[type=range]{padding:8px 0;border:0;min-height:36px}
 textarea{resize:vertical}
-label{display:block;margin:14px 0 5px;color:var(--mut);font-size:13px}
+label{display:block;margin:12px 0 4px;color:var(--mut);font-size:12.5px}
 a{color:var(--ac)}
 .ell{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ---------- pantallas ---------- */
+/* ---------- pantallas y móvil ---------- */
 .view{display:none;position:fixed;inset:0;flex-direction:column;background:var(--bg)}
 .view.on{display:flex}
-.vh{display:flex;align-items:center;gap:10px;width:100%;max-width:920px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 10px}
-.vh h1{margin:0;flex:1;font-size:26px;font-weight:800;letter-spacing:-.4px}
-.vb{flex:1;overflow:auto;padding:4px 16px calc(116px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
-.wrap{max-width:920px;margin:0 auto}
-.sm{min-height:38px;padding:7px 14px;font-size:14px}
-.sec{margin:24px 0 6px;font-size:19px}
-.empty{text-align:center;color:var(--mut);padding:56px 20px}
-.empty .big{font-size:46px}
-.chip{display:inline-block;background:var(--ac2);color:var(--ac3);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.vh{display:flex;align-items:center;gap:8px;width:100%;max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 8px}
+.vh h1{margin:0;flex:1;font-size:22px;font-weight:800;letter-spacing:-.3px}
+.vb{flex:1;overflow:auto;padding:4px 12px calc(98px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.wrap{max-width:640px;margin:0 auto}
+.sm{min-height:36px;padding:6px 11px;font-size:13px;border-radius:10px}
+.empty{text-align:center;color:var(--mut);padding:44px 16px}
+.empty .big{font-size:42px}
+.chip{display:inline-block;background:var(--ac2);color:var(--ac3);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600;white-space:nowrap}
 
-/* ---------- barra flotante ---------- */
-#nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));display:flex;gap:2px;padding:6px;background:rgba(15,21,35,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:20}
-#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:6px 2px;border:0;background:none;color:var(--mut);border-radius:20px;font-size:10.5px;font-weight:600}
-#nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- barra flotante móvil ---------- */
+#nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(420px,calc(100vw - 16px));display:flex;gap:2px;padding:5px;background:rgba(15,21,35,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.55);z-index:20}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 2px;border:0;background:none;color:var(--mut);border-radius:16px;font-size:10px;font-weight:600}
+#nav button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #nav button.on{background:var(--ac2);color:var(--ac)}
 
 /* ---------- chats y perfil ---------- */
-.ci{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:18px;margin-bottom:10px;cursor:pointer}
+.ci{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);background:var(--panel);border-radius:16px;margin-bottom:8px;cursor:pointer}
 .ci:hover{border-color:var(--ac)}
-.ci .av{width:54px;height:54px;font-size:20px}
+.ci .av{width:48px;height:48px;font-size:18px}
 .ci .info{flex:1;min-width:0}
-.ci .tt{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ci .su{font-size:13px;color:var(--mut);margin-top:2px}
-.ci .pv{font-size:13px;color:var(--mut);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.ci .x{background:none;border:0;color:var(--mut);min-width:40px;min-height:40px;padding:6px;flex:none}
+.ci .tt{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci .su{font-size:12px;color:var(--mut);margin-top:2px}
+.ci .pv{font-size:12.5px;color:var(--mut);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ci .x{background:none;border:0;color:var(--mut);min-width:36px;min-height:36px;padding:4px;flex:none}
 .pi{cursor:default}
 .pi:hover{border-color:var(--line)}
-.pi .pv{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
-.pbt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none}
-.pbt button{min-height:36px;padding:6px 11px;font-size:13px}
-.addp{width:100%;border-style:dashed;color:var(--mut);margin-top:4px}
-.prof-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-.prof-top{display:flex;gap:14px;align-items:center}
-.prof-top .av{width:68px;height:68px;font-size:26px}
+.pi .pv{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pbt{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex:none}
+.pbt button{min-height:34px;padding:5px 9px;font-size:12px;border-radius:9px}
+.addp{width:100%;border-style:dashed;color:var(--mut);margin-top:6px}
+
+.prof-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
+.prof-top{display:flex;gap:11px;align-items:center}
+.prof-top .av{width:56px;height:56px;font-size:22px}
 .prof-meta{flex:1;min-width:0}
-.prof-name{font-size:19px;font-weight:800}
-.prof-sub{font-size:13px;color:var(--mut);margin-top:3px}
-.prof-detail{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--tx);line-height:1.5}
-.prof-detail p{margin:0 0 8px}
+.prof-name{font-size:17px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prof-sub{font-size:12px;color:var(--mut);margin-top:2px}
+.prof-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.prof-actions button{flex:1 1 auto;min-height:36px;padding:6px 10px;font-size:12.5px}
+.prof-detail{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--tx);line-height:1.45}
+.prof-detail p{margin:0 0 6px}
 .prof-detail p:last-child{margin-bottom:0}
 .prof-detail strong{color:var(--ac3)}
-.sync-bar{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:16px}
-.sync-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.sync-title{font-size:14px;font-weight:700}
-.sync-status{font-size:12.5px;color:var(--mut)}
+
+.sync-bar{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:10px}
+.sync-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.sync-title{font-size:13.5px;font-weight:700}
+.sync-status{font-size:12px;color:var(--mut)}
+
+/* ---------- desplegables en perfil ---------- */
+details.acc{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;font-weight:700;font-size:15px;cursor:pointer;user-select:none}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"▾";color:var(--ac);font-size:16px;transition:transform .15s ease}
+details.acc[open]>summary::after{transform:rotate(180deg)}
+details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.acc-body{padding:12px 13px 14px}
 
 /* ---------- personajes ---------- */
-.cc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
-.cc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.cc .cv{display:grid;place-items:center;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--ac2);font-size:46px;font-weight:700;color:var(--ac)}
-.cc .bd{padding:11px;display:flex;flex-direction:column;gap:7px;flex:1}
-.cc .nm{font-weight:700;font-size:15px}
-.cc .ds{font-size:13px;color:var(--mut);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
-.cc .bt{display:flex;gap:6px}
-.cc .bt button{flex:1;min-height:36px;padding:6px 8px;font-size:13px}
-.cc.new{border-style:dashed;align-items:center;justify-content:center;min-height:230px;color:var(--mut);cursor:pointer;gap:4px;font-size:14px}
-.cc.new b{font-size:36px;color:var(--ac);font-weight:400;line-height:1}
+.cc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cc .cv{display:grid;place-items:center;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--ac2);font-size:40px;font-weight:700;color:var(--ac)}
+.cc .bd{padding:9px 10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cc .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .ds{font-size:12px;color:var(--mut);line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.cc .bt{display:flex;gap:5px}
+.cc .bt button{flex:1;min-height:34px;padding:5px 6px;font-size:12px;border-radius:9px}
+.cc.new{border-style:dashed;align-items:center;justify-content:center;min-height:200px;color:var(--mut);cursor:pointer;gap:4px;font-size:13px}
+.cc.new b{font-size:32px;color:var(--ac);font-weight:400;line-height:1}
 
 /* ---------- compartidos ---------- */
-.cat-search{margin-top:10px}
-.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
-.cat-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
-.cat-cover{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--ac2);display:grid;place-items:center;font-size:46px;font-weight:700;color:var(--ac)}
-.cat-body{padding:11px;display:flex;flex-direction:column;gap:6px;flex:1}
-.cat-title{font-weight:700;font-size:15px;color:var(--tx)}
-.cat-by{font-size:12px;color:var(--ac)}
-.cat-desc{font-size:13px;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:1}
-.cat-actions{display:flex;gap:6px;margin-top:6px}
-.cat-actions button{flex:1;min-height:36px;padding:6px 8px;font-size:13px}
-.cat-detail{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px;line-height:1.5;white-space:pre-wrap}
+.cat-search{margin-top:8px}
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.cat-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.cat-cover{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--ac2);display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--ac)}
+.cat-body{padding:9px 10px;display:flex;flex-direction:column;gap:5px;flex:1}
+.cat-title{font-weight:700;font-size:14px;color:var(--tx)}
+.cat-by{font-size:11.5px;color:var(--ac)}
+.cat-desc{font-size:12px;color:var(--mut);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.cat-actions{display:flex;gap:5px;margin-top:4px}
+.cat-actions button{flex:1;min-height:34px;padding:5px 6px;font-size:12px;border-radius:9px}
+.cat-detail{margin-top:10px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:13px;line-height:1.45;white-space:pre-wrap}
 
-/* ---------- configuración ---------- */
-.setc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:2px 16px 16px;margin-bottom:14px}
-.setc h3{margin:16px 0 0;font-size:16px}
+/* ---------- configuración dentro de desplegable ---------- */
+.set-sec{padding:4px 0 12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.set-sec:last-of-type{border-bottom:0;margin-bottom:6px}
+.set-sec h3{margin:6px 0 2px;font-size:14.5px;color:var(--ac3)}
 .wide{width:100%}
-.tm{display:flex;gap:12px}
-.tm button{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:2px solid transparent}
+.tm{display:flex;gap:10px;margin-top:4px}
+.tm button{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid transparent}
 .tm button.on{border-color:var(--tx);box-shadow:inset 0 0 0 2px var(--panel)}
 
 /* ---------- chat ---------- */
-#vChat header{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);background:var(--panel)}
-.ib{display:grid;place-items:center;min-width:42px;min-height:42px;padding:0;border-radius:12px;font-size:20px;flex:none}
-.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#vChat header{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);background:var(--panel)}
+.ib{display:grid;place-items:center;min-width:38px;width:38px;height:38px;min-height:38px;padding:0;border-radius:11px;font-size:18px;flex:none}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #hav{flex:none;display:flex}
-#hav .av{width:42px;height:42px}
+#hav .av{width:38px;height:38px}
 .ht{flex:1;min-width:0}
-#ttl{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-#sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#st{color:var(--mut);font-size:12px;max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#sub{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#st{color:var(--mut);font-size:11px;max-width:72px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-#log{flex:1;overflow:auto;padding:14px 10px 18px;-webkit-overflow-scrolling:touch}
-.w{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.r{display:flex;gap:8px;align-items:flex-end;max-width:96%}
+#log{flex:1;overflow:auto;padding:12px 10px 16px;-webkit-overflow-scrolling:touch}
+.w{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.r{display:flex;gap:7px;align-items:flex-end;max-width:96%}
 .r.bot{align-self:flex-start}
 .r.user{align-self:flex-end;flex-direction:row-reverse}
-.av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:var(--ac2);display:grid;place-items:center;font-weight:600;color:var(--ac);font-size:14px}
-.m{min-width:0;padding:11px 14px;border-radius:18px}
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:var(--ac2);display:grid;place-items:center;font-weight:600;color:var(--ac);font-size:13px}
+.m{min-width:0;padding:10px 12px;border-radius:16px}
 .bot .m{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px}
 .user .m{background:var(--ac2);border-bottom-right-radius:4px}
-.n{display:block;font-size:12px;font-weight:600;color:var(--ac);margin-bottom:4px}
-.b{font:16px/1.68 Georgia,"Times New Roman",serif;white-space:pre-line;overflow-wrap:anywhere}
+.n{display:block;font-size:11.5px;font-weight:600;color:var(--ac);margin-bottom:3px}
+.b{font:15.5px/1.62 Georgia,"Times New Roman",serif;white-space:pre-line;overflow-wrap:anywhere}
 .b em.a{color:var(--ac3)}
 .b.ty{color:var(--mut);font-style:italic}
-.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-.tl button{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--mut);padding:4px 10px;min-height:32px;font-size:13px;border-radius:9px}
-.err{background:#2a1418;border:1px solid #5b2a31;color:#f0b4b4;padding:10px 14px;border-radius:12px;font-size:14px}
+.tl{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tl button{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--mut);padding:3px 8px;min-height:28px;font-size:11.5px;border-radius:8px}
+.err{background:#2a1418;border:1px solid #5b2a31;color:#f0b4b4;padding:9px 12px;border-radius:12px;font-size:13px}
 
-#comp{border-top:1px solid var(--line);background:var(--panel);padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
-.c{max-width:760px;margin:0 auto}
-.acts{display:flex;gap:7px;margin-bottom:9px;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#comp{border-top:1px solid var(--line);background:var(--panel);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+.c{max-width:640px;margin:0 auto}
+.acts{display:flex;gap:6px;margin-bottom:7px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .acts::-webkit-scrollbar{display:none}
-.acts button,.acts select{flex:none;width:auto;font-size:13px;padding:7px 11px;min-height:38px;white-space:nowrap;border-radius:10px}
+.acts button,.acts select{flex:none;width:auto;font-size:12px;padding:5px 9px;min-height:32px;white-space:nowrap;border-radius:9px}
 .row{display:flex;gap:6px;align-items:flex-end}
-#inp{flex:1;min-width:0;resize:none;max-height:140px;line-height:1.45}
-#bSug{min-height:38px;min-width:38px;padding:7px 10px}
-#bSend{display:grid;place-items:center;min-width:38px;width:38px;height:38px;min-height:38px;padding:0;border-radius:11px;flex:none;transition:transform .12s ease}
-#bSend svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.row.typing #bSend{width:34px;height:34px;min-width:34px;min-height:34px;border-radius:10px}
+#inp{flex:1;min-width:0;resize:none;max-height:130px;line-height:1.4;padding:8px 10px;font-size:15px}
+#bSug{min-height:32px;min-width:32px;width:32px;height:32px;padding:0;border-radius:9px;font-size:13px;background:transparent;border-color:rgba(255,255,255,.08);color:var(--mut);flex:none;align-self:center}
+#bSug:hover{color:var(--ac);border-color:var(--ac)}
+#bSend{display:grid;place-items:center;min-width:36px;width:36px;height:36px;min-height:36px;padding:0;border-radius:11px;flex:none}
+#bSend svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.row.typing #bSend{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:10px}
 
 /* ---------- diálogos y hojas ---------- */
-.ov{display:none;position:fixed;inset:0;z-index:40;background:rgba(3,5,10,.78);align-items:center;justify-content:center;padding:14px}
+.ov{display:none;position:fixed;inset:0;z-index:40;background:rgba(3,5,10,.78);align-items:center;justify-content:center;padding:12px}
 .ov.show{display:flex}
-.box{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:18px;width:min(540px,95vw);max-height:88dvh;padding:16px;overflow:auto}
-h2{margin:0 0 4px;font-size:18px}
-.hint{color:var(--mut);font-size:13px;margin:6px 0 0}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.btns button{flex:1 1 auto}
-.pr{display:flex;gap:12px;align-items:center;margin-top:10px}
-.pr .av{width:64px;height:64px;font-size:24px}
+.box{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:18px;width:min(500px,96vw);max-height:88dvh;padding:14px;overflow:auto}
+h2{margin:0 0 4px;font-size:17px}
+.hint{color:var(--mut);font-size:12.5px;margin:5px 0 0}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.btns button{flex:1 1 auto;min-height:38px;padding:7px 11px;font-size:13.5px}
+.pr{display:flex;gap:10px;align-items:center;margin-top:8px}
+.pr .av{width:56px;height:56px;font-size:22px}
 .ov.sheet{align-items:flex-end;padding:0}
-.ov.sheet .box{width:min(560px,100vw);border-radius:22px 22px 0 0;max-height:80dvh;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-.shl{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.shi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:52px;border-radius:14px}
+.ov.sheet .box{width:min(560px,100vw);border-radius:20px 20px 0 0;max-height:80dvh;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.shl{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.shi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:48px;border-radius:12px;padding:8px 11px}
 .shi.on{background:var(--ac2);border-color:var(--ac)}
 .shi.dg{color:#f0a0a0}
-.shi .av{width:40px;height:40px;font-size:16px}
-.shi small{display:block;color:var(--mut);font-size:12px}
-#toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--ac);padding:9px 15px;border-radius:12px;display:none;z-index:60;max-width:92vw;font-size:14px;text-align:center}
-#cropCv{display:block;width:100%;max-width:300px;aspect-ratio:1/1;margin:12px auto 0;border-radius:12px;touch-action:none;cursor:grab;background:#000}
+.shi .av{width:36px;height:36px;font-size:14px}
+.shi small{display:block;color:var(--mut);font-size:11.5px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--ac);padding:8px 14px;border-radius:12px;display:none;z-index:60;max-width:92vw;font-size:13px;text-align:center}
+#cropCv{display:block;width:100%;max-width:270px;aspect-ratio:1/1;margin:10px auto 0;border-radius:12px;touch-action:none;cursor:grab;background:#000}
 #cropCv:active{cursor:grabbing}
-@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media(prefers-reduced-motion:reduce){button,details.acc>summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -191,23 +205,27 @@ h2{margin:0 0 4px;font-size:18px}
 
 <!-- ============ COMPARTIDOS ============ -->
 <section class="view" data-v="shared" id="vShared">
-  <div class="vh"><h1>Compartidos</h1><button class="sm" id="catRef" aria-label="Actualizar">↻ Actualizar</button></div>
+  <div class="vh">
+    <h1>Compartidos</h1>
+    <button class="pri sm" id="catUploadBtn">＋ Subir</button>
+    <button class="sm" id="catRef" aria-label="Actualizar">↻</button>
+  </div>
   <div class="vb"><div class="wrap">
-    <p class="hint" style="margin:0">Personajes publicados. Revisa su ficha e impórtalos a tu perfil. Para compartir uno tuyo: Personajes → Editar → Compartir en el catálogo.</p>
+    <p class="hint" style="margin:0">Explora personajes compartidos, personalízalos a tu gusto al bajarlos o sube nuevos personajes (incluso sin tener chat con ellos).</p>
     <input class="cat-search" id="catQ" type="search" autocomplete="off" placeholder="Buscar personaje por nombre o rasgo…">
     <div id="catList" class="cat-grid"></div>
-    <div id="catPreview" style="display:none;margin-top:12px">
+    <div id="catPreview" style="display:none;margin-top:10px">
       <div class="pr" id="catPvHead"></div>
       <div class="cat-detail" id="catPvBody"></div>
       <div class="btns">
-        <button class="pri" id="catPvImp">Importar a mis personajes</button>
-        <button id="catPvBack">Volver a la galería</button>
+        <button class="pri" id="catPvImp">Bajar y personalizar</button>
+        <button id="catPvBack">Volver</button>
       </div>
     </div>
   </div></div>
 </section>
 
-<!-- ============ PERFIL, MIS PERSONAS Y CONFIGURACIÓN ============ -->
+<!-- ============ PERFIL ============ -->
 <section class="view" data-v="profile" id="vProfile">
   <div class="vh"><h1>Mi perfil</h1><button class="pri sm" data-a="pnew">＋ Nueva persona</button></div>
   <div class="vb"><div class="wrap">
@@ -216,7 +234,7 @@ h2{margin:0 0 4px;font-size:18px}
         <span class="sync-title">Respaldo y sincronización</span>
         <span class="sync-status" id="profSyncInfo">Listo</span>
       </div>
-      <div class="btns" style="margin-top:4px">
+      <div class="btns" style="margin-top:2px">
         <button class="pri sm" id="bProfSave">💾 Guardar todo</button>
         <button class="sm" id="bProfLoad">📥 Cargar todo</button>
       </div>
@@ -224,43 +242,54 @@ h2{margin:0 0 4px;font-size:18px}
 
     <div class="prof-card" id="profActiveCard"></div>
 
-    <h2 class="sec">Mis personas</h2>
-    <p class="hint" style="margin:0 0 12px">Revisa, edita o elige cuál de tus personas usas en las historias.</p>
-    <div id="persList"></div>
-
-    <h2 class="sec">Configuración</h2>
-    <div class="setc">
-      <h3>Apariencia</h3>
-      <label>Color de la app</label>
-      <div class="tm" id="tm">
-        <button type="button" data-t="rosa" style="background:#f49ac1" aria-label="Rosa" title="Rosa"></button>
-        <button type="button" data-t="morado" style="background:#b79cf5" aria-label="Morado" title="Morado"></button>
-        <button type="button" data-t="celeste" style="background:#7cc8f5" aria-label="Celeste" title="Celeste"></button>
-        <button type="button" data-t="amarillo" style="background:#f2d15c" aria-label="Amarillo" title="Amarillo"></button>
+    <details class="acc" id="accPersonas" open>
+      <summary>Mis personas <span class="chip" id="persCountChip">0</span></summary>
+      <div class="acc-body">
+        <p class="hint" style="margin:0 0 10px">Elige qué persona usar o edita sus datos.</p>
+        <div id="persList"></div>
       </div>
-    </div>
-    <div class="setc">
-      <h3>Inteligencia artificial</h3>
-      <p class="hint">Tu clave se guarda en este navegador y solo se envía al proveedor que elijas.</p>
-      <label for="sP">Proveedor</label>
-      <select id="sP"><option value="groq">Groq (rápido)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (modelos :free)</option></select>
-      <label for="sK">API key</label><input id="sK" type="password" autocomplete="off" placeholder="Pega tu clave aquí">
-      <p class="hint" id="sH"></p>
-      <label for="sM">Modelo</label><select id="sM"></select>
-      <label for="sT">Temperatura: <span id="sTv"></span></label><input id="sT" type="range" min="0.3" max="1.2" step="0.05">
-      <label for="sA">Actualizar memoria automáticamente cada N mensajes (0 = nunca)</label><input id="sA" type="number" min="0" max="200">
-      <label for="sW">Mensajes recientes que se envían a la IA</label><input id="sW" type="number" min="6" max="200">
-    </div>
-    <div class="setc">
-      <h3>Perfil y nube</h3>
-      <label for="sSyncKey">Clave de perfil (solo se aceptan las 2 claves autorizadas)</label>
-      <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ingresa tu clave de perfil">
-      <p class="hint" id="syncMsg" role="status"></p>
-      <div class="btns"><button class="pri" id="bCloudSave">💾 Guardar todo</button><button id="bCloudLoad">📥 Cargar todo</button></div>
-      <div class="btns"><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button></div>
-      <input type="file" id="sFile" accept="application/json,.json" hidden>
-    </div>
-    <button class="pri wide" id="sSave">Guardar ajustes</button>
+    </details>
+
+    <details class="acc" id="accConfig">
+      <summary>Configuración</summary>
+      <div class="acc-body">
+        <div class="set-sec">
+          <h3>Apariencia</h3>
+          <label>Color de la app</label>
+          <div class="tm" id="tm">
+            <button type="button" data-t="rosa" style="background:#f49ac1" aria-label="Rosa" title="Rosa"></button>
+            <button type="button" data-t="morado" style="background:#b79cf5" aria-label="Morado" title="Morado"></button>
+            <button type="button" data-t="celeste" style="background:#7cc8f5" aria-label="Celeste" title="Celeste"></button>
+            <button type="button" data-t="amarillo" style="background:#f2d15c" aria-label="Amarillo" title="Amarillo"></button>
+          </div>
+        </div>
+
+        <div class="set-sec">
+          <h3>Inteligencia artificial</h3>
+          <p class="hint">Tu clave se guarda en este navegador y solo se envía al proveedor que elijas.</p>
+          <label for="sP">Proveedor</label>
+          <select id="sP"><option value="groq">Groq (rápido)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (modelos :free)</option></select>
+          <label for="sK">API key</label><input id="sK" type="password" autocomplete="off" placeholder="Pega tu clave aquí">
+          <p class="hint" id="sH"></p>
+          <label for="sM">Modelo</label><select id="sM"></select>
+          <label for="sT">Temperatura: <span id="sTv"></span></label><input id="sT" type="range" min="0.3" max="1.2" step="0.05">
+          <label for="sA">Actualizar memoria automáticamente cada N mensajes (0 = nunca)</label><input id="sA" type="number" min="0" max="200">
+          <label for="sW">Mensajes recientes que se envían a la IA</label><input id="sW" type="number" min="6" max="200">
+        </div>
+
+        <div class="set-sec">
+          <h3>Perfil y nube</h3>
+          <label for="sSyncKey">Clave de perfil (solo se aceptan las 2 claves autorizadas)</label>
+          <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ingresa tu clave de perfil">
+          <p class="hint" id="syncMsg" role="status"></p>
+          <div class="btns"><button class="pri" id="bCloudSave">💾 Guardar todo</button><button id="bCloudLoad">📥 Cargar todo</button></div>
+          <div class="btns"><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button></div>
+          <input type="file" id="sFile" accept="application/json,.json" hidden>
+        </div>
+
+        <button class="pri wide" id="sSave">Guardar ajustes</button>
+      </div>
+    </details>
   </div></div>
 </section>
 
@@ -279,14 +308,12 @@ h2{margin:0 0 4px;font-size:18px}
       <button id="qU" title="Envolver el texto en guiones bajos">_acción_</button>
       <button id="qA" title="Envolver el texto en asteriscos">*acción*</button>
       <button id="qQ" title="Envolver el texto en comillas">&quot;texto&quot;</button>
-      <button id="qN">Nota de escena</button>
-      <button id="bMem">Memoria</button>
       <select id="len" aria-label="Longitud de respuesta"><option value="corta">Corta</option><option value="media">Media</option><option value="larga">Larga</option></select>
       <button id="qClr" class="dg" title="Borrar todo lo escrito en el cuadro de texto">🗑 Borrar escrito</button>
     </div>
     <div class="row" id="compRow">
-      <button id="bSug" title="Sugerir mi respuesta con IA" aria-label="Sugerir mi respuesta con IA">✨</button>
       <textarea id="inp" rows="1" placeholder="Escribe tu parte… (_acción_ o *acción* para narrar)"></textarea>
+      <button id="bSug" title="Sugerir mi respuesta con IA" aria-label="Sugerir mi respuesta con IA">✨</button>
       <button class="pri" id="bSend" title="Enviar" aria-label="Enviar"><svg id="sendIcon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
     </div>
   </div></div>
@@ -307,7 +334,7 @@ h2{margin:0 0 4px;font-size:18px}
 <div class="ov" id="dQuick" role="dialog" aria-modal="true">
   <div class="box">
     <h2>Acceso rápido a MI IA</h2>
-    <p class="hint">Ingresa tu clave de perfil y tu API key para empezar. Podrás configurar todo lo demás adentro.</p>
+    <p class="hint">Ingresa tu clave de perfil y tu API key para empezar.</p>
     <label for="qKey">Clave de perfil</label>
     <input id="qKey" type="password" autocomplete="off" placeholder="Ej: clave de acceso">
     <label for="qApi">API key</label>
@@ -329,7 +356,7 @@ h2{margin:0 0 4px;font-size:18px}
     <label for="initPer">¿Qué Persona quieres usar?</label>
     <select id="initPer"></select>
     <label for="initMsg">Mensaje inicial del personaje (opcional)</label>
-    <textarea id="initMsg" rows="4" placeholder="Ej: _se apoya en el marco de la puerta sin apartar la vista_ Vas a quedarte ahí callada?"></textarea>
+    <textarea id="initMsg" rows="3" placeholder="Ej: _se apoya en el marco de la puerta sin apartar la vista_ Vas a quedarte ahí callada?"></textarea>
     <div class="btns">
       <button class="pri" id="initSave">Crear historia</button>
       <button id="initClose">Cancelar</button>
@@ -339,19 +366,33 @@ h2{margin:0 0 4px;font-size:18px}
 
 <div class="ov" id="dCh" role="dialog" aria-modal="true">
   <div class="box">
-    <h2>Personaje</h2>
+    <h2 id="dChTitle">Personaje</h2>
     <div class="pr"><span id="chAv"></span><div class="btns" style="margin:0"><button id="chPick">Subir foto</button><button id="chRm">Quitar</button></div></div>
     <input type="file" id="chF" accept="image/*" hidden>
     <label for="cN">Nombre</label><input id="cN" placeholder="Ej: Ryan Brooks">
-    <label for="cF">Características físicas y apariencia</label><textarea id="cF" rows="3" placeholder="Ej: 22 años, 1.86 m, complexión atlética de jugador de hockey, cabello oscuro despeinado, ojos oscuros, mandíbula marcada, suele vestir ropa deportiva o chaqueta del equipo."></textarea>
-    <label for="cP">Personalidad, carácter y forma de hablar</label><textarea id="cP" rows="5" placeholder="Ej: Dominante, directo, seco e irónico. Muestra sus pensamientos internos y subtexto..."></textarea>
-    <label for="cRel">Relaciones y vínculos (familia, amigos, rivales, pareja)</label><textarea id="cRel" rows="3" placeholder="Ej: Compañero de equipo y rival sano de {{user}}; mejor amigo de Lucas; relación tensa con su entrenador."></textarea>
-    <label for="cG">Saludo inicial (usa {{user}} y {{char}} si quieres)</label><textarea id="cG" rows="3"></textarea>
-    <label for="cE">Ejemplos de diálogo</label><textarea id="cE" rows="3"></textarea>
-    <label for="cR">Ritmo y límites de la relación (ej. slow burn estricto)</label><textarea id="cR" rows="3" placeholder="Ej: slow burn estricto. Confía poco a poco. Sin confesiones ni contacto físico hasta que la trama lo gane."></textarea>
-    <label for="cW">Ficha fija / lorebook (datos que nunca deben olvidarse)</label><textarea id="cW" rows="3"></textarea>
+    <label for="cF">Características físicas y apariencia</label><textarea id="cF" rows="2" placeholder="Ej: 22 años, 1.86 m, complexión atlética, cabello oscuro..."></textarea>
+    <label for="cP">Personalidad, carácter y forma de hablar</label><textarea id="cP" rows="4" placeholder="Ej: Dominante, directo, seco e irónico..."></textarea>
+    <label for="cRel">Relaciones y vínculos (familia, amigos, rivales, pareja)</label><textarea id="cRel" rows="2" placeholder="Ej: Compañero de equipo y rival sano de {{user}}; mejor amigo de Lucas..."></textarea>
+    <label for="cG">Saludo inicial (usa {{user}} y {{char}} si quieres)</label><textarea id="cG" rows="2"></textarea>
+    <label for="cE">Ejemplos de diálogo</label><textarea id="cE" rows="2"></textarea>
+    <label for="cR">Ritmo y límites de la relación (ej. slow burn estricto)</label><textarea id="cR" rows="2" placeholder="Ej: slow burn estricto. Confía poco a poco..."></textarea>
+    <label for="cW">Ficha fija / lorebook (datos que nunca deben olvidarse)</label><textarea id="cW" rows="2"></textarea>
     <div class="btns"><button class="pri" id="cSave">Guardar</button><button id="cClose">Cancelar</button></div>
     <div class="btns"><button id="cShare">🌐 Compartir en el catálogo</button><button class="dg" id="cDel">Eliminar personaje</button></div>
+  </div>
+</div>
+
+<div class="ov" id="dSharePick" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>Subir personaje a Compartidos</h2>
+    <p class="hint">Elige uno de tus personajes (aunque no tengas chat con él) o crea uno nuevo para publicarlo.</p>
+    <label for="shChSel">Selecciona un personaje</label>
+    <select id="shChSel"></select>
+    <div class="btns">
+      <button class="pri" id="shChGo">Publicar elegido</button>
+      <button id="shChCreate">＋ Crear nuevo y subir</button>
+      <button id="shChClose">Cancelar</button>
+    </div>
   </div>
 </div>
 
@@ -361,37 +402,26 @@ h2{margin:0 0 4px;font-size:18px}
     <div class="pr"><span id="peAv"></span><div class="btns" style="margin:0"><button id="pePick">Subir foto</button><button id="peRm">Quitar</button></div></div>
     <input type="file" id="peF" accept="image/*" hidden>
     <label for="pN">Nombre</label><input id="pN" placeholder="Ej: Fran">
-    <label for="pF">Apariencia física y vestimenta habitual</label><textarea id="pF" rows="3" placeholder="Ej: 20 años, 1.60 m, contextura atlética y esbelta de patinadora artística, cabello castaño oscuro largo, suele entrenar con mallas ajustadas y camiseta de compresión."></textarea>
-    <label for="pD">Personalidad, carácter y forma de hablar</label><textarea id="pD" rows="4" placeholder="Ej: Determinada, competitiva, sarcástica cuando la provocan, orgullosa pero disciplinada."></textarea>
-    <label for="pB">Trasfondo, ocupación y relación con el personaje</label><textarea id="pB" rows="4" placeholder="Ej: Patinadora artística que entrena para las regionales y nacionales con la meta de llegar a los Juegos Olímpicos. Comparte recinto de hielo con el equipo de hockey."></textarea>
+    <label for="pF">Apariencia física y vestimenta habitual</label><textarea id="pF" rows="2" placeholder="Ej: 20 años, 1.60 m, contextura atlética..."></textarea>
+    <label for="pD">Personalidad, carácter y forma de hablar</label><textarea id="pD" rows="3" placeholder="Ej: Determinada, competitiva, sarcástica..."></textarea>
+    <label for="pB">Trasfondo, ocupación y relación con el personaje</label><textarea id="pB" rows="3" placeholder="Ej: Patinadora artística..."></textarea>
     <div class="btns"><button class="pri" id="pSave">Guardar</button><button id="pClose">Cancelar</button></div>
     <div class="btns"><button class="dg" id="pDel">Eliminar persona</button></div>
-  </div>
-</div>
-
-<div class="ov" id="dMem" role="dialog" aria-modal="true">
-  <div class="box">
-    <h2>Memoria de la trama</h2>
-    <p class="hint">Este resumen se envía siempre a la IA junto con la ficha y los mensajes recientes. Puedes editarlo o añadir mensajes directamente desde el chat.</p>
-    <label for="sum">Resumen de esta historia</label><textarea id="sum" rows="9"></textarea>
-    <p class="hint" id="sumMsg" role="status"></p>
-    <div class="btns"><button class="pri" id="bSum">Actualizar con IA</button><button id="mSave">Guardar memoria</button></div>
-    <div class="btns"><button id="xMd">Exportar .md</button><button id="xTxt">Exportar .txt</button><button id="mClose">Cerrar</button></div>
   </div>
 </div>
 
 <div class="ov" id="dEd" role="dialog" aria-modal="true">
   <div class="box">
     <h2>Editar mensaje</h2>
-    <textarea id="edT" rows="10"></textarea>
+    <textarea id="edT" rows="8"></textarea>
     <div class="btns"><button class="pri" id="edSave">Guardar</button><button id="edClose">Cancelar</button></div>
   </div>
 </div>
 
 <div class="ov" id="dCrop" role="dialog" aria-modal="true">
-  <div class="box" style="width:min(380px,95vw)">
+  <div class="box" style="width:min(360px,95vw)">
     <h2>Recortar foto</h2>
-    <p class="hint">Arrastra para mover y usa el zoom (o pellizca) para acercar. Lo que queda dentro del círculo es lo que se verá.</p>
+    <p class="hint">Arrastra para mover y usa el zoom o pellizca.</p>
     <canvas id="cropCv" width="300" height="300"></canvas>
     <label for="cropZ">Zoom</label><input id="cropZ" type="range" min="1" max="4" step="0.01" value="1">
     <div class="btns"><button class="pri" id="cropOk">Usar foto</button><button id="cropNo">Cancelar</button></div>
@@ -427,7 +457,7 @@ const LEN={
 
 const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{groq:PROV.groq.models[0],gemini:PROV.gemini.models[0],openrouter:PROV.openrouter.models[0]},temp:.88,len:'media',theme:'rosa',auto:20,win:60,syncKey:''},chars:[],pers:[],char:null,per:null,chats:[],cur:null,n:0,lastSavedAt:0});
 let S=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.chats))return Object.assign(dflt(),d)}catch(e){}return dflt()})();
-let busy=false,ctl=null,tt,cloudTimer=null,catalogCache=[],previewItem=null;
+let busy=false,ctl=null,tt,cloudTimer=null,catalogCache=[],previewItem=null,shareAfterSave=false;
 const ch=id=>S.chars.find(x=>x.id===id),pe=id=>S.pers.find(x=>x.id===id),cur=()=>S.chats.find(c=>c.id===S.cur);
 function fmtTime(ts){
   if(!ts)return 'Aún sin guardar';
@@ -438,8 +468,8 @@ function updateSyncLabels(customText){
   if(!el)return;
   if(customText){el.textContent=customText;return;}
   const hasCloud=!!(S.set.syncKey&&PERFILES_PERMITIDOS[S.set.syncKey]);
-  const base=S.lastSavedAt?'Guardado a las '+fmtTime(S.lastSavedAt):'Guardado local activo';
-  el.textContent=hasCloud?base+' · Nube vinculada':base+' · Solo local';
+  const base=S.lastSavedAt?'Guardado '+fmtTime(S.lastSavedAt):'Guardado local';
+  el.textContent=hasCloud?base+' · Nube':base+' · Local';
 }
 function save(){
   S.lastSavedAt=Date.now();
@@ -469,7 +499,7 @@ async function cloudSaveSilent(){
     }
   }catch(e){}
 }
-function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)}
 const st=m=>$('#st').textContent=m;
 const av=(img,n)=>img?'<img class="av" src="'+esc(img)+'" alt="">':'<span class="av">'+esc((n||'?')[0].toUpperCase())+'</span>';
 function isOpen(id){const el=$(id);return !!(el&&(el.classList.contains('show')||el.classList.contains('on')))}
@@ -614,26 +644,31 @@ function renderChars(){
 }
 function renderProfile(){
   const active=pe(S.per)||S.pers[0];
-  const slotName=S.set.syncKey==='magda2026'?'Magda (Nube activa)':(S.set.syncKey==='fran2026'?'Fran (Nube activa)':'Modo local');
+  const slotName=S.set.syncKey==='magda2026'?'Magda · Nube':(S.set.syncKey==='fran2026'?'Fran · Nube':'Solo local');
+  $('#persCountChip').textContent=S.pers.length;
   updateSyncLabels();
   if(active){
     const detailParts=[];
     if(active.phys)detailParts.push('<p><strong>Apariencia:</strong> '+esc(active.phys)+'</p>');
-    if(active.desc)detailParts.push('<p><strong>Carácter y voz:</strong> '+esc(active.desc)+'</p>');
+    if(active.desc)detailParts.push('<p><strong>Carácter:</strong> '+esc(active.desc)+'</p>');
     if(active.bg)detailParts.push('<p><strong>Trasfondo:</strong> '+esc(active.bg)+'</p>');
     $('#profActiveCard').innerHTML=
       '<div class="prof-top">'+av(active.img,active.name)+
       '<div class="prof-meta"><div class="prof-name">'+esc(active.name||'Sin nombre')+' <span class="chip">Activa</span></div>'+
-      '<div class="prof-sub">'+esc(slotName)+' · '+S.pers.length+' '+(S.pers.length===1?'persona registrada':'personas registradas')+'</div>'+
-      '<div class="btns" style="margin-top:10px"><button class="sm" data-a="pedit" data-id="'+active.id+'">Editar persona activa</button><button class="sm" data-a="pnew">＋ Nueva persona</button></div></div></div>'+
-      (detailParts.length?'<div class="prof-detail">'+detailParts.join('')+'</div>':'<div class="prof-detail"><p class="hint" style="margin:0">Completa la apariencia, el carácter o el trasfondo de tu persona para que la IA te reconozca mejor en las escenas.</p></div>');
+      '<div class="prof-sub">'+esc(slotName)+'</div></div></div>'+
+      '<div class="prof-actions">'+
+      '<button class="pri" data-a="pswitch">🔄 Cambiar mi persona</button>'+
+      '<button data-a="pedit" data-id="'+active.id+'">Editar</button>'+
+      '<button data-a="pnew">＋ Nueva</button>'+
+      '</div>'+
+      (detailParts.length?'<div class="prof-detail">'+detailParts.join('')+'</div>':'');
   }
   $('#persList').innerHTML=S.pers.map(p=>{
     const on=p.id===S.per;
     const summary=[p.desc,p.phys,p.bg].filter(Boolean).join(' · ')||'Sin descripción todavía.';
     return '<div class="ci pi">'+av(p.img,p.name)
-      +'<div class="info"><div class="tt">'+esc(p.name||'Sin nombre')+(on?' <span class="chip">En uso</span>':'')+'</div><div class="pv">'+esc(summary)+'</div></div>'
-      +'<div class="pbt">'+(on?'':'<button data-a="puse" data-id="'+p.id+'">Usar</button>')+'<button data-a="pedit" data-id="'+p.id+'">Revisar / Editar</button></div></div>';
+      +'<div class="info"><div class="tt">'+esc(p.name||'Sin nombre')+(on?' <span class="chip">Activa</span>':'')+'</div><div class="pv">'+esc(summary)+'</div></div>'
+      +'<div class="pbt">'+(on?'':'<button class="pri" data-a="puse" data-id="'+p.id+'">Usar</button>')+'<button data-a="pedit" data-id="'+p.id+'">Editar</button></div></div>';
   }).join('')+'<button class="addp" data-a="pnew">＋ Agregar otra persona</button>';
 }
 function renderChat(){
@@ -648,7 +683,7 @@ function renderChat(){
     const u=m.r==='user',who=u?(pe(c.pid)||{name:'Tú',img:''}):h;
     const rg=(!u&&i===c.msgs.length-1)?'<button data-g="1" aria-label="Regenerar respuesta">↻ Regenerar</button>':'';
     const d=document.createElement('div');d.className='r '+m.r;
-    d.innerHTML=av(who.img,who.name)+'<div class="m"><span class="n">'+esc(who.name)+'</span><div class="b">'+fmt(m.t)+'</div><div class="tl">'+rg+'<button data-m="'+i+'" title="Guardar este mensaje en la memoria" aria-label="Guardar mensaje en memoria">🧠 A memoria</button><button data-e="'+i+'" aria-label="Editar mensaje">✎</button><button data-d="'+i+'" aria-label="Borrar mensaje">✕</button></div></div>';
+    d.innerHTML=av(who.img,who.name)+'<div class="m"><span class="n">'+esc(who.name)+'</span><div class="b">'+fmt(m.t)+'</div><div class="tl">'+rg+'<button data-e="'+i+'" aria-label="Editar mensaje">✎</button><button data-d="'+i+'" aria-label="Borrar mensaje">✕</button></div></div>';
     box.append(d);
   });
   scrollEnd();
@@ -677,10 +712,20 @@ function renameChat(){
   const c=cur(),n=c&&prompt('Nuevo nombre de la historia',c.title);
   if(n&&n.trim()){c.title=n.trim().slice(0,60);save();scheduleCloudSave();render()}
 }
-function pickPersona(){
-  const c=cur();if(!c)return;
-  sheet('¿Quién eres en esta historia?',S.pers.map(p=>({av:av(p.img,p.name),label:p.name||'Sin nombre',sub:(p.desc||p.phys||'').slice(0,60),on:p.id===c.pid,
-    fn:()=>{c.pid=p.id;S.per=p.id;save();scheduleCloudSave();render()}})));
+function pickPersona(forCurrentChat){
+  const c=cur();
+  sheet('Elige tu Persona',S.pers.map(p=>({
+    av:av(p.img,p.name),
+    label:p.name||'Sin nombre',
+    sub:(p.desc||p.phys||'').slice(0,55),
+    on:p.id===(forCurrentChat&&c?c.pid:S.per),
+    fn:()=>{
+      S.per=p.id;
+      if(forCurrentChat&&c)c.pid=p.id;
+      save();scheduleCloudSave();render();
+      toast('Persona activa: '+(p.name||'Sin nombre'));
+    }
+  })));
 }
 function delChar(id){
   const h=ch(id);
@@ -791,7 +836,7 @@ function setSendIcon(stop){
 }
 function setBusy(b,stop){
   busy=b;const s=$('#bSend');setSendIcon(b&&stop);s.disabled=b&&!stop;
-  ['bSum','bSug','qClr'].forEach(i=>{const el=$('#'+i);if(el)el.disabled=b});
+  ['bSug','qClr'].forEach(i=>{const el=$('#'+i);if(el)el.disabled=b});
 }
 async function respond(){
   const c=cur(),h=ch(c.cid);setBusy(true,true);
@@ -829,18 +874,6 @@ function clearChatHistory(){
   if(!confirm('¿Borrar todos los mensajes escritos en "'+c.title+'"?'))return;
   c.msgs=[];c.since=0;save();scheduleCloudSave();render();toast('Mensajes de la historia borrados.');
 }
-function saveMsgToMemory(i){
-  const c=cur();if(!c||!c.msgs[i])return;
-  const m=c.msgs[i],h=ch(c.cid),p=pe(c.pid);
-  const who=m.r==='user'?(p?p.name:'Tú'):(h?h.name:'Personaje');
-  const clean=m.t.replace(/\s+/g,' ').trim();
-  const entry='• '+who+': '+clean;
-  const curSum=(c.summary||'').trim();
-  if(curSum.includes(clean)){toast('Ese mensaje ya está en la memoria.');return;}
-  c.summary=curSum?(curSum+'\n'+entry):entry;
-  save();scheduleCloudSave();
-  toast('Mensaje guardado en la memoria.');
-}
 function regen(){
   if(busy||!key())return;
   const c=cur(),l=c.msgs[c.msgs.length-1];
@@ -853,7 +886,7 @@ function editMsg(i){const c=cur();if(i<0||!c.msgs[i])return;ei=i;$('#edT').value
 const syncComposer=()=>{
   const i=$('#inp');
   i.style.height='auto';
-  i.style.height=Math.min(i.scrollHeight,140)+'px';
+  i.style.height=Math.min(i.scrollHeight,130)+'px';
   const active=document.activeElement===i||i.value.trim().length>0;
   $('#compRow').classList.toggle('typing',active);
 };
@@ -864,11 +897,6 @@ function wrapSel(c){
   else{i.value=v.slice(0,a)+c+v.slice(a,b)+c+v.slice(b);i.setSelectionRange(b+2,b+2)}
   i.focus();syncComposer();
 }
-function sceneNote(){
-  const n=prompt('Nota de escena (ej: empieza a llover, es de noche)');
-  if(!n||!n.trim())return;
-  const i=$('#inp');i.value=(i.value?i.value+'\n':'')+'[Nota de escena: '+n.trim()+']';i.focus();syncComposer();
-}
 
 let sugText='';
 async function suggest(){
@@ -877,7 +905,7 @@ async function suggest(){
   const h=ch(c.cid),p=pe(c.pid)||{name:'Tú'},inp=$('#inp');
   const draft=inp.value.trim(),seed=(draft&&draft!==sugText)?draft:'';
   const lenCfg=LEN[S.set.len]||LEN.media;
-  setBusy(true,false);st('Pensando tu respuesta…');$('#bSug').textContent='…';
+  setBusy(true,false);st('Pensando…');$('#bSug').textContent='…';
   const info=[];
   if(p.phys)info.push('Apariencia: '+p.phys);
   if(p.desc)info.push('Personalidad: '+p.desc);
@@ -898,20 +926,19 @@ async function suggest(){
   $('#bSug').textContent='✨';st('');setBusy(false);
 }
 
-function openMem(){const c=cur();$('#sum').value=c.summary||'';$('#sumMsg').textContent='';openDlg($('#dMem'))}
 async function summarize(auto){
   const c=cur();if(busy)return;
-  if(c.msgs.length<2){$('#sumMsg').textContent='Aún no hay suficiente historia para resumir.';return}
+  if(c.msgs.length<2){toast('Aún no hay suficiente historia para resumir.');return}
   if(!key())return;
-  setBusy(true,false);st('Actualizando memoria…');$('#sumMsg').textContent='Actualizando…';
+  setBusy(true,false);st('Resumiendo…');
   const h=ch(c.cid),p=pe(c.pid);
   const hist=c.msgs.map(m=>(m.r==='user'?(p?p.name:'Usuaria'):h.name)+': '+m.t).join('\n\n').slice(-60000);
   const q='Resume esta historia de roleplay como memoria evolutiva. Incluye: hechos clave, relaciones y su estado actual, lugares y objetos importantes, conflictos o promesas abiertas, el punto exacto de la trama y el nivel de cercanía entre los personajes. Máximo 350 palabras, en español, sin inventar.\n\n'
     +(c.summary?'Resumen previo:\n'+c.summary+'\n\n':'')+'Historia:\n'+hist;
   try{
     c.summary=(await gen('Eres un asistente que resume historias con precisión.',[{role:'user',text:q}],'larga',null,null)).trim();
-    c.since=0;save();scheduleCloudSave();$('#sum').value=c.summary;$('#sumMsg').textContent='Memoria actualizada.';if(auto)toast('Memoria actualizada.');
-  }catch(e){$('#sumMsg').textContent=e.message;if(auto)toast(e.message)}
+    c.since=0;save();scheduleCloudSave();if(auto)toast('Memoria actualizada.');
+  }catch(e){if(auto)toast(e.message)}
   st('');setBusy(false);
 }
 function dl(name,text,type){
@@ -957,7 +984,7 @@ async function saveAll(fromQuick){
   }
   if(view==='profile')stash();
   $('#syncMsg').textContent='Guardando todo en la nube…';
-  updateSyncLabels('Guardando todo…');
+  updateSyncLabels('Guardando…');
   toast('Guardando todo…');
   try{
     const now=Date.now();
@@ -992,7 +1019,7 @@ async function loadAll(fromQuick){
   if(view==='profile')stash();
   $('#syncMsg').textContent='Cargando todo desde la nube…';
   $('#qMsg').textContent='Cargando todo…';
-  updateSyncLabels('Cargando todo…');
+  updateSyncLabels('Cargando…');
   toast('Cargando todo…');
   try{
     const r=await fetch(pf.endpoint);
@@ -1064,13 +1091,13 @@ function renderCatalog(items){
 
     const acts=document.createElement('div');acts.className='cat-actions';
     const bView=document.createElement('button');
-    bView.textContent='Ver ficha';
+    bView.textContent='Ver';
     bView.onclick=()=>openCatalogPreview(item);
 
     const bImp=document.createElement('button');
     bImp.className='pri';
-    bImp.textContent='Importar';
-    bImp.onclick=()=>importFromCatalog(item);
+    bImp.textContent='Bajar';
+    bImp.onclick=()=>openCustomizeImported(item);
 
     acts.append(bView,bImp);
     body.append(acts);
@@ -1096,6 +1123,37 @@ function openCatalogPreview(item){
   if(item.greeting)parts.push('SALUDO INICIAL:\n'+item.greeting);
   $('#catPvBody').textContent=parts.join('\n\n')||'Sin detalles adicionales.';
 }
+function openCustomizeImported(item){
+  shareAfterSave=false;
+  ec={
+    id:uid(),
+    name:item.name||'Personaje',
+    img:item.img||'',
+    phys:item.phys||'',
+    prompt:item.prompt||'',
+    rel:item.rel||'',
+    greeting:item.greeting||'',
+    examples:item.examples||'',
+    pace:item.pace||'',
+    world:item.world||'',
+    isNew:1
+  };
+  $('#dChTitle').textContent='Personalizar antes de bajar';
+  $('#cN').value=ec.name;$('#cF').value=ec.phys;$('#cP').value=ec.prompt;$('#cRel').value=ec.rel;$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
+  $('#chAv').innerHTML=av(ec.img,ec.name);
+  $('#cShare').style.display='none';
+  $('#cDel').style.display='none';
+  openDlg($('#dCh'));
+}
+function openSharePicker(){
+  const sel=$('#shChSel');
+  if(!S.chars.length){
+    openCh(null,true);
+    return;
+  }
+  sel.innerHTML=S.chars.map(h=>'<option value="'+esc(h.id)+'">'+esc(h.name||'Sin nombre')+'</option>').join('');
+  openDlg($('#dSharePick'));
+}
 async function loadCatalog(){
   const box=$('#catList');
   $('#catPreview').style.display='none';
@@ -1120,10 +1178,6 @@ async function publishChar(id){
     toast('"'+h.name+'" publicado en Compartidos.');
     if(view==='shared')loadCatalog();
   }catch(e){toast('Error al publicar ('+e.message+').');}
-}
-function importFromCatalog(item){
-  const copy={id:uid(),name:item.name||'Personaje',img:item.img||'',phys:item.phys||'',prompt:item.prompt||'',rel:item.rel||'',greeting:item.greeting||'',examples:item.examples||'',pace:item.pace||'',world:item.world||''};
-  S.chars.push(copy);S.char=copy.id;S.cur=null;save();scheduleCloudSave();boot();go('chars');toast('"'+copy.name+'" agregado a tus personajes.');
 }
 
 function openQuick(){
@@ -1158,7 +1212,7 @@ function fillSet(){
   $('#sM').value=ms.includes(cu)?cu:ms[0];$('#sH').innerHTML=PROV[sp].help;
 }
 function stash(){S.set.keys[sp]=$('#sK').value.trim();S.set.model[sp]=$('#sM').value.trim()||PROV[sp].models[0]}
-function openSet(){go('profile')}
+function openSet(){go('profile');$('#accConfig').open=true;}
 function fillSetView(){
   sp=S.set.prov;$('#sP').value=sp;$('#sT').value=S.set.temp;$('#sTv').textContent=S.set.temp;
   $('#sA').value=S.set.auto;$('#sW').value=S.set.win;$('#sSyncKey').value=S.set.syncKey||'';$('#syncMsg').textContent='';
@@ -1183,8 +1237,10 @@ function importBackup(f){
 }
 
 let ec,ep;
-function openCh(id){
+function openCh(id,shareOnSave){
+  shareAfterSave=!!shareOnSave;
   ec=id?Object.assign({},ch(id)):{id:uid(),name:'',img:'',phys:'',prompt:'',rel:'',greeting:'',examples:'',pace:'',world:'',isNew:1};
+  $('#dChTitle').textContent=ec.isNew?'Nuevo personaje':'Personaje';
   $('#cN').value=ec.name;$('#cF').value=ec.phys||'';$('#cP').value=ec.prompt;$('#cRel').value=ec.rel||'';$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
   $('#chAv').innerHTML=av(ec.img,ec.name);$('#cShare').style.display=$('#cDel').style.display=ec.isNew?'none':'';openDlg($('#dCh'));
 }
@@ -1195,10 +1251,14 @@ function openPe(id){
 
 $('#initSave').onclick=()=>{createChatWithGreeting($('#initMsg').value,$('#initPer').value);closeDlg($('#dInit'))};
 $('#initClose').onclick=()=>closeDlg($('#dInit'));
+$('#catUploadBtn').onclick=openSharePicker;
+$('#shChClose').onclick=()=>closeDlg($('#dSharePick'));
+$('#shChCreate').onclick=()=>{closeDlg($('#dSharePick'));openCh(null,true)};
+$('#shChGo').onclick=()=>{const id=$('#shChSel').value;closeDlg($('#dSharePick'));if(id)publishChar(id)};
 $('#catRef').onclick=loadCatalog;
 $('#catQ').addEventListener('input',()=>renderCatalog(catalogCache));
 $('#catPvBack').onclick=()=>{$('#catPreview').style.display='none';$('#catList').style.display='grid'};
-$('#catPvImp').onclick=()=>{if(previewItem)importFromCatalog(previewItem)};
+$('#catPvImp').onclick=()=>{if(previewItem)openCustomizeImported(previewItem)};
 $('#qEnter').onclick=()=>saveQuick(false);
 $('#qClose').onclick=()=>closeDlg($('#dQuick'));
 $('#qLoad').onclick=()=>{
@@ -1219,19 +1279,16 @@ $('#bProfSave').onclick=()=>saveAll(true);
 $('#bProfLoad').onclick=()=>loadAll(true);
 $('#bSend').onclick=()=>{if(busy&&ctl)ctl.abort();else send()};
 $('#qClr').onclick=clearWritten;
-$('#bMem').onclick=openMem;$('#bSum').onclick=()=>summarize(false);
-$('#qU').onclick=()=>wrapSel('_');$('#qA').onclick=()=>wrapSel('*');$('#qQ').onclick=()=>wrapSel('"');$('#qN').onclick=sceneNote;
+$('#qU').onclick=()=>wrapSel('_');$('#qA').onclick=()=>wrapSel('*');$('#qQ').onclick=()=>wrapSel('"');
 $('#len').onchange=e=>{S.set.len=e.target.value;save()};
 $('#msgs').onclick=e=>{
   const b=e.target.closest('button');if(!b||busy)return;
   if(b.dataset.g!==undefined)regen();
-  else if(b.dataset.m!==undefined)saveMsgToMemory(+b.dataset.m);
   else if(b.dataset.e!==undefined)editMsg(+b.dataset.e);
   else if(b.dataset.d!==undefined&&confirm('¿Borrar este mensaje?'))delMsg(+b.dataset.d);
 };
-$('#cClose').onclick=()=>closeDlg($('#dCh'));
+$('#cClose').onclick=()=>{shareAfterSave=false;closeDlg($('#dCh'))};
 $('#pClose').onclick=()=>closeDlg($('#dPe'));
-$('#mClose').onclick=()=>closeDlg($('#dMem'));
 $('#edClose').onclick=()=>closeDlg($('#dEd'));
 $('#edSave').onclick=()=>{const v=$('#edT').value.trim();if(v){cur().msgs[ei].t=v;save();scheduleCloudSave();render()}closeDlg($('#dEd'))};
 $('#inp').addEventListener('input',syncComposer);
@@ -1246,9 +1303,12 @@ function collectCh(){
 }
 $('#cSave').onclick=()=>{
   collectCh();
-  const isNew=ec.isNew;delete ec.isNew;
+  const isNew=ec.isNew,shouldShare=shareAfterSave;
+  shareAfterSave=false;
+  delete ec.isNew;
   if(isNew){S.chars.push(ec);S.char=ec.id;S.cur=null}else Object.assign(ch(ec.id),ec);
   closeDlg($('#dCh'));boot();scheduleCloudSave();
+  if(shouldShare)publishChar(ec.id);
 };
 $('#cShare').onclick=()=>{collectCh();Object.assign(ch(ec.id),ec);save();scheduleCloudSave();publishChar(ec.id);boot()};
 $('#cDel').onclick=()=>{if(delChar(ec.id))closeDlg($('#dCh'))};
@@ -1275,8 +1335,6 @@ $('#sSave').onclick=()=>{
 };
 $('#sExp').onclick=exportBackup;$('#sImp').onclick=()=>$('#sFile').click();
 $('#sFile').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''};
-$('#mSave').onclick=()=>{cur().summary=$('#sum').value.trim();save();scheduleCloudSave();$('#sumMsg').textContent='Memoria guardada.'};
-$('#xMd').onclick=()=>exportChat('md');$('#xTxt').onclick=()=>exportChat('txt');
 
 $('#tm').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.theme=b.dataset.t;save();scheduleCloudSave();applyTheme()};
 document.addEventListener('click',e=>{document.querySelectorAll('.dd.open').forEach(d=>{if(!d.contains(e.target))d.classList.remove('open')})});
@@ -1315,7 +1373,8 @@ $('#bMore').onclick=()=>{
   const c=cur();if(!c)return;const h=ch(c.cid);if(!h)return;
   sheet('Opciones de la historia',[
     {label:'Renombrar historia',fn:renameChat},
-    {label:'Cambiar mi Persona',sub:(pe(c.pid)||{}).name,fn:pickPersona},
+    {label:'Cambiar mi Persona',sub:(pe(c.pid)||{}).name,fn:()=>pickPersona(true)},
+    {label:'Actualizar memoria con IA',fn:()=>summarize(false)},
     {label:'Nueva historia con '+h.name,fn:()=>newChat(true)},
     {label:'Editar a '+h.name,fn:()=>openCh(h.id)},
     {label:'Exportar como .md',fn:()=>exportChat('md')},
@@ -1326,7 +1385,7 @@ $('#bMore').onclick=()=>{
 };
 $('#bNew').onclick=()=>{
   if(!S.chars.length){toast('Primero crea un personaje.');go('chars');return}
-  sheet('¿Con quién quieres una nueva historia?',S.chars.map(h=>({av:av(h.img,h.name),label:h.name||'Sin nombre',sub:(h.prompt||h.phys||'').slice(0,60),fn:()=>{S.char=h.id;newChat(true)}})));
+  sheet('¿Con quién quieres una nueva historia?',S.chars.map(h=>({av:av(h.img,h.name),label:h.name||'Sin nombre',sub:(h.prompt||h.phys||'').slice(0,55),fn:()=>{S.char=h.id;newChat(true)}})));
 };
 $('#chatList').onclick=e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
@@ -1343,7 +1402,8 @@ $('#vChars').onclick=e=>{
 $('#vProfile').onclick=e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
-  if(a==='puse'){S.per=id;save();scheduleCloudSave();render();toast('Usarás a "'+pe(id).name+'" en las historias nuevas.')}
+  if(a==='pswitch')pickPersona(false);
+  else if(a==='puse'){S.per=id;save();scheduleCloudSave();render();toast('Persona activa: "'+pe(id).name+'".')}
   else if(a==='pedit')openPe(id);
   else if(a==='pnew')openPe(null);
 };
