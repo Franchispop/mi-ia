@@ -78,7 +78,7 @@ a{color:var(--ac)}
 .sync-title{font-size:13.5px;font-weight:700}
 .sync-status{font-size:11.5px;color:var(--mut)}
 
-/* ---------- desplegables en perfil ---------- */
+/* ---------- desplegables y tarjeta de apariencia en perfil ---------- */
 details.acc{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
 details.acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;font-weight:700;font-size:14.5px;cursor:pointer;user-select:none}
 details.acc>summary::-webkit-details-marker{display:none}
@@ -86,6 +86,14 @@ details.acc>summary::after{content:"▾";color:var(--ac);font-size:16px;transiti
 details.acc[open]>summary::after{transform:rotate(180deg)}
 details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
 .acc-body{padding:11px 12px 13px}
+
+.app-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.app-info{min-width:0}
+.app-title{font-size:14.5px;font-weight:700}
+.app-sub{font-size:12px;color:var(--mut);margin-top:1px}
+.tm{display:flex;gap:10px}
+.tm button{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:2px solid transparent}
+.tm button.on{border-color:var(--tx);box-shadow:inset 0 0 0 2px var(--panel)}
 
 /* ---------- personajes ---------- */
 .cc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -112,14 +120,11 @@ details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(25
 .cat-actions button{flex:1;min-height:34px;padding:5px 6px;font-size:12px;border-radius:9px}
 .cat-detail{margin-top:10px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:13px;line-height:1.45;white-space:pre-wrap}
 
-/* ---------- configuración dentro de desplegable ---------- */
+/* ---------- configuración modal ---------- */
 .set-sec{padding:4px 0 12px;border-bottom:1px solid var(--line);margin-bottom:10px}
 .set-sec:last-of-type{border-bottom:0;margin-bottom:6px}
 .set-sec h3{margin:6px 0 2px;font-size:14.5px;color:var(--ac3)}
 .wide{width:100%}
-.tm{display:flex;gap:10px;margin-top:4px}
-.tm button{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid transparent}
-.tm button.on{border-color:var(--tx);box-shadow:inset 0 0 0 2px var(--panel)}
 
 /* ---------- chat ---------- */
 #vChat header{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);background:var(--panel)}
@@ -225,7 +230,7 @@ h2{margin:0 0 4px;font-size:17px}
 
 <!-- ============ PERFIL ============ -->
 <section class="view" data-v="profile" id="vProfile">
-  <div class="vh"><h1>Mi perfil</h1><button class="pri sm" data-a="pnew">＋ Nueva persona</button></div>
+  <div class="vh"><h1>Mi perfil</h1><button class="sm" id="bOpenSet" aria-label="Configuración">⚙️ Configuración</button></div>
   <div class="vb"><div class="wrap">
     <div class="sync-bar">
       <div class="sync-head">
@@ -248,46 +253,18 @@ h2{margin:0 0 4px;font-size:17px}
       </div>
     </details>
 
-    <details class="acc" id="accConfig">
-      <summary>Configuración</summary>
-      <div class="acc-body">
-        <div class="set-sec">
-          <h3>Apariencia</h3>
-          <label>Color de la app</label>
-          <div class="tm" id="tm">
-            <button type="button" data-t="rosa" style="background:#f49ac1" aria-label="Rosa" title="Rosa"></button>
-            <button type="button" data-t="morado" style="background:#b79cf5" aria-label="Morado" title="Morado"></button>
-            <button type="button" data-t="celeste" style="background:#7cc8f5" aria-label="Celeste" title="Celeste"></button>
-            <button type="button" data-t="amarillo" style="background:#f2d15c" aria-label="Amarillo" title="Amarillo"></button>
-          </div>
-        </div>
-
-        <div class="set-sec">
-          <h3>Inteligencia artificial</h3>
-          <p class="hint">Tu clave se guarda en este navegador y solo se envía al proveedor que elijas.</p>
-          <label for="sP">Proveedor</label>
-          <select id="sP"><option value="groq">Groq (rápido)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (modelos :free)</option></select>
-          <label for="sK">API key</label><input id="sK" type="password" autocomplete="off" placeholder="Pega tu clave aquí">
-          <p class="hint" id="sH"></p>
-          <label for="sM">Modelo</label><select id="sM"></select>
-          <label for="sT">Temperatura: <span id="sTv"></span></label><input id="sT" type="range" min="0.3" max="1.2" step="0.05">
-          <label for="sA">Actualizar memoria automáticamente cada N mensajes (0 = nunca)</label><input id="sA" type="number" min="0" max="200">
-          <label for="sW">Mensajes recientes que se envían a la IA</label><input id="sW" type="number" min="6" max="200">
-        </div>
-
-        <div class="set-sec">
-          <h3>Perfil y nube</h3>
-          <label for="sSyncKey">Clave de perfil (solo se aceptan las 2 claves autorizadas)</label>
-          <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ingresa tu clave de perfil">
-          <p class="hint" id="syncMsg" role="status"></p>
-          <div class="btns"><button class="pri" id="bCloudSave">💾 Guardar todo</button><button id="bCloudLoad">📥 Cargar todo</button></div>
-          <div class="btns"><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button></div>
-          <input type="file" id="sFile" accept="application/json,.json" hidden>
-        </div>
-
-        <button class="pri wide" id="sSave">Guardar ajustes</button>
+    <div class="app-card">
+      <div class="app-info">
+        <div class="app-title">Apariencia</div>
+        <div class="app-sub">Color de la app</div>
       </div>
-    </details>
+      <div class="tm" id="tm">
+        <button type="button" data-t="rosa" style="background:#f49ac1" aria-label="Rosa" title="Rosa"></button>
+        <button type="button" data-t="morado" style="background:#b79cf5" aria-label="Morado" title="Morado"></button>
+        <button type="button" data-t="celeste" style="background:#7cc8f5" aria-label="Celeste" title="Celeste"></button>
+        <button type="button" data-t="amarillo" style="background:#f2d15c" aria-label="Amarillo" title="Amarillo"></button>
+      </div>
+    </div>
   </div></div>
 </section>
 
@@ -329,6 +306,39 @@ h2{margin:0 0 4px;font-size:17px}
   <div class="box"><h2 id="shT"></h2><div class="shl" id="shL"></div><div class="btns"><button id="shX">Cerrar</button></div></div>
 </div>
 
+<div class="ov" id="dSet" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>Configuración</h2>
+    <div class="set-sec">
+      <h3>Inteligencia artificial</h3>
+      <p class="hint">Tu clave se guarda en este navegador y solo se envía al proveedor que elijas.</p>
+      <label for="sP">Proveedor</label>
+      <select id="sP"><option value="groq">Groq (rápido)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (modelos :free)</option></select>
+      <label for="sK">API key</label><input id="sK" type="password" autocomplete="off" placeholder="Pega tu clave aquí">
+      <p class="hint" id="sH"></p>
+      <label for="sM">Modelo</label><select id="sM"></select>
+      <label for="sT">Temperatura: <span id="sTv"></span></label><input id="sT" type="range" min="0.3" max="1.2" step="0.05">
+      <label for="sA">Actualizar memoria automáticamente cada N mensajes (0 = nunca)</label><input id="sA" type="number" min="0" max="200">
+      <label for="sW">Mensajes recientes que se envían a la IA</label><input id="sW" type="number" min="6" max="200">
+    </div>
+
+    <div class="set-sec">
+      <h3>Perfil y nube</h3>
+      <label for="sSyncKey">Clave de perfil (solo se aceptan las 2 claves autorizadas)</label>
+      <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ingresa tu clave de perfil">
+      <p class="hint" id="syncMsg" role="status"></p>
+      <div class="btns"><button class="pri" id="bCloudSave">💾 Guardar todo</button><button id="bCloudLoad">📥 Cargar todo</button></div>
+      <div class="btns"><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button></div>
+      <input type="file" id="sFile" accept="application/json,.json" hidden>
+    </div>
+
+    <div class="btns">
+      <button class="pri" id="sSave">Guardar ajustes</button>
+      <button id="sClose">Cerrar</button>
+    </div>
+  </div>
+</div>
+
 <div class="ov" id="dQuick" role="dialog" aria-modal="true">
   <div class="box">
     <h2>Acceso rápido a MI IA</h2>
@@ -341,7 +351,7 @@ h2{margin:0 0 4px;font-size:17px}
     <div class="btns">
       <button class="pri" id="qEnter">Entrar</button>
       <button id="qLoad">Cargar todo</button>
-      <button id="qMore">Ir a Perfil</button>
+      <button id="qMore">Configuración</button>
       <button id="qClose">Cerrar</button>
     </div>
   </div>
@@ -598,12 +608,11 @@ let view='chats';
 const nmsg=n=>n+(n===1?' mensaje':' mensajes');
 const scrollEnd=()=>{const l=$('#log');l.scrollTop=l.scrollHeight};
 function go(v){
-  if(v==='set')v='profile';
+  if(v==='set'){openSet();return}
   view=v;
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
   $('#nav').style.display=v==='chat'?'none':'flex';
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  if(v==='profile')fillSetView();
   if(v==='shared')loadCatalog();
   render();
   if(v==='chat')syncComposer();
@@ -780,10 +789,10 @@ function turns(c){
 
 function mkErr(s,msg){
   msg=msg||'';
-  if(s===401||s===403||/api key/i.test(msg))return new Error('La API key no es válida o no tiene permiso. Revísala en Perfil.');
-  if(s===429)return new Error('Se alcanzó el límite gratuito (por minuto o por día). Espera un momento o cambia de modelo o proveedor en Perfil.');
-  if(s===413)return new Error('La conversación es demasiado larga para este modelo. Baja la cantidad de mensajes recientes en Perfil o actualiza la memoria.');
-  if(s===404)return new Error('Ese modelo no está disponible. Elige otro en Perfil.');
+  if(s===401||s===403||/api key/i.test(msg))return new Error('La API key no es válida o no tiene permiso. Revísala en Configuración.');
+  if(s===429)return new Error('Se alcanzó el límite gratuito (por minuto o por día). Espera un momento o cambia de modelo o proveedor en Configuración.');
+  if(s===413)return new Error('La conversación es demasiado larga para este modelo. Baja la cantidad de mensajes recientes en Configuración o actualiza la memoria.');
+  if(s===404)return new Error('Ese modelo no está disponible. Elige otro en Configuración.');
   if(s>=500)return new Error('El servicio está saturado. Intenta de nuevo en unos segundos.');
   return new Error('Error '+s+(msg?': '+msg:''));
 }
@@ -981,7 +990,7 @@ async function saveAll(fromQuick){
     toast('Todo guardado en este dispositivo.');
     return;
   }
-  if(view==='profile')stash();
+  if(isOpen('#dSet'))stash();
   $('#syncMsg').textContent='Guardando todo en la nube…';
   updateSyncLabels('Guardando…');
   toast('Guardando todo…');
@@ -1015,7 +1024,7 @@ async function loadAll(fromQuick){
     }catch(e){}
     return;
   }
-  if(view==='profile')stash();
+  if(isOpen('#dSet'))stash();
   $('#syncMsg').textContent='Cargando todo desde la nube…';
   $('#qMsg').textContent='Cargando todo…';
   updateSyncLabels('Cargando…');
@@ -1211,11 +1220,11 @@ function fillSet(){
   $('#sM').value=ms.includes(cu)?cu:ms[0];$('#sH').innerHTML=PROV[sp].help;
 }
 function stash(){S.set.keys[sp]=$('#sK').value.trim();S.set.model[sp]=$('#sM').value.trim()||PROV[sp].models[0]}
-function openSet(){go('profile');$('#accConfig').open=true;}
-function fillSetView(){
+function openSet(){
   sp=S.set.prov;$('#sP').value=sp;$('#sT').value=S.set.temp;$('#sTv').textContent=S.set.temp;
   $('#sA').value=S.set.auto;$('#sW').value=S.set.win;$('#sSyncKey').value=S.set.syncKey||'';$('#syncMsg').textContent='';
   fillSet();
+  openDlg($('#dSet'));
 }
 function exportBackup(){
   const o={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,set:Object.assign({},S.set,{keys:undefined})};
@@ -1274,6 +1283,8 @@ $('#qMore').onclick=()=>{
   save();closeDlg($('#dQuick'));openSet();
 };
 
+$('#bOpenSet').onclick=openSet;
+$('#sClose').onclick=()=>closeDlg($('#dSet'));
 $('#bProfSave').onclick=()=>saveAll(true);
 $('#bProfLoad').onclick=()=>loadAll(true);
 $('#bSend').onclick=()=>{if(busy&&ctl)ctl.abort();else send()};
@@ -1330,7 +1341,7 @@ $('#sSave').onclick=()=>{
   const k=($('#sSyncKey').value||'').trim();
   if(k && !PERFILES_PERMITIDOS[k]){toast('Clave de perfil no autorizada.');return;}
   S.set.syncKey=k;
-  save();toast('Ajustes guardados.');
+  save();closeDlg($('#dSet'));toast('Ajustes guardados.');
 };
 $('#sExp').onclick=exportBackup;$('#sImp').onclick=()=>$('#sFile').click();
 $('#sFile').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''};
