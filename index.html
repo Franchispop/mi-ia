@@ -133,12 +133,6 @@ h2{margin:0 0 4px;font-size:18px}
     <button id="bQuickSave" title="Guardar perfil en la nube">☁️ Guardar</button>
     <button id="bQuickLoad" title="Cargar perfil desde la nube">☁️ Cargar</button>
   </div>
-  <div><label>Color de la app</label><div class="tm" id="tm">
-    <button type="button" data-t="rosa" style="background:#f49ac1" aria-label="Rosa" title="Rosa"></button>
-    <button type="button" data-t="morado" style="background:#b79cf5" aria-label="Morado" title="Morado"></button>
-    <button type="button" data-t="celeste" style="background:#7cc8f5" aria-label="Celeste" title="Celeste"></button>
-    <button type="button" data-t="amarillo" style="background:#f2d15c" aria-label="Amarillo" title="Amarillo"></button>
-  </div></div>
   <button id="bSet">Ajustes avanzados</button>
 </aside>
 
@@ -217,6 +211,12 @@ h2{margin:0 0 4px;font-size:18px}
   <div class="box">
     <h2>Ajustes avanzados</h2>
     <p class="hint">Tu clave se guarda en este navegador y solo se envía al proveedor que elijas.</p>
+    <label>Color de la app</label><div class="tm" id="tm">
+    <button type="button" data-t="rosa" style="background:#f49ac1" aria-label="Rosa" title="Rosa"></button>
+    <button type="button" data-t="morado" style="background:#b79cf5" aria-label="Morado" title="Morado"></button>
+    <button type="button" data-t="celeste" style="background:#7cc8f5" aria-label="Celeste" title="Celeste"></button>
+    <button type="button" data-t="amarillo" style="background:#f2d15c" aria-label="Amarillo" title="Amarillo"></button>
+  </div>
     <label for="sP">Proveedor</label>
     <select id="sP"><option value="groq">Groq (rápido)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (modelos :free)</option></select>
     <label for="sK">API key</label><input id="sK" type="password" autocomplete="off" placeholder="Pega tu clave aquí">
