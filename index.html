@@ -107,7 +107,7 @@ h2{margin:0 0 4px;font-size:18px}
 
 <dialog id="dSet">
   <h2>Ajustes</h2>
-  <p class="hint">Tu clave se guarda solo en este navegador y solo se envía al proveedor que elijas.</p>
+  <p class="hint">Tu clave se guarda en este navegador y solo se envía al proveedor que elijas.</p>
   <label for="sP">Proveedor</label>
   <select id="sP"><option value="groq">Groq (rápido)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (modelos :free)</option></select>
   <label for="sK">API key</label><input id="sK" type="password" autocomplete="off" placeholder="Pega tu clave aquí">
@@ -116,6 +116,14 @@ h2{margin:0 0 4px;font-size:18px}
   <label for="sT">Temperatura: <span id="sTv"></span></label><input id="sT" type="range" min="0.3" max="1.2" step="0.05">
   <label for="sA">Actualizar memoria automáticamente cada N mensajes (0 = nunca)</label><input id="sA" type="number" min="0" max="200">
   <label for="sW">Mensajes recientes que se envían a la IA</label><input id="sW" type="number" min="6" max="200">
+
+  <label for="sFbUrl">URL Firebase Realtime Database (opcional, para sincronizar entre PC y celular)</label>
+  <input id="sFbUrl" type="url" autocomplete="off" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com">
+  <label for="sSyncKey">Clave de perfil (para activar tus chats en PC y celular)</label>
+  <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ej: fran-clave-secreta-2026">
+  <p class="hint" id="syncMsg" role="status"></p>
+  <div class="btns"><button id="bCloudSave">Guardar en nube</button><button id="bCloudLoad">Cargar perfil</button></div>
+
   <div class="btns"><button class="pri" id="sSave">Guardar</button><button id="sExp">Exportar respaldo</button><button id="sImp">Importar respaldo</button><button onclick="this.closest('dialog').close()">Cerrar</button></div>
   <input type="file" id="sFile" accept="application/json,.json" hidden>
 </dialog>
@@ -166,14 +174,14 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const fmt=s=>esc(s).replace(/(?<![\p{L}\p{N}_])_([^_]+?)_(?![\p{L}\p{N}_])/gu,'<em class="a">$1</em>');
 const KEY='relatos_v2';
 const PROV={
- groq:{url:'https://api.groq.com/openai/v1/chat/completions',models:['llama-3.3-70b-versatile','llama-3.1-8b-instant'],help:'Clave gratis en <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.'},
+ groq:{url:'https://api.groq.com/openai/v1/chat/completions',models:['openai/gpt-oss-120b','openai/gpt-oss-20b'],help:'Clave gratis en <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>. Puedes escribir o elegir un modelo activo.'},
  gemini:{url:'https://generativelanguage.googleapis.com/v1beta/models/',models:['gemini-2.5-flash','gemini-2.5-flash-lite'],help:'Clave gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.'},
  openrouter:{url:'https://openrouter.ai/api/v1/chat/completions',models:['meta-llama/llama-3.3-70b-instruct:free','deepseek/deepseek-chat-v3-0324:free'],help:'Clave en <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>. Los modelos :free cambian con el tiempo.'}
 };
 const LEN={corta:{t:300,d:'1 o 2 párrafos breves.'},media:{t:600,d:'2 a 4 párrafos.'},larga:{t:900,d:'4 a 6 párrafos, estilo novela, con detalle sensorial y emocional.'}};
 
 /* ---------- Estado ---------- */
-const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{groq:PROV.groq.models[0],gemini:PROV.gemini.models[0],openrouter:PROV.openrouter.models[0]},temp:.85,len:'media',auto:20,win:60},chars:[],pers:[],char:null,per:null,chats:[],cur:null,n:0});
+const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{groq:PROV.groq.models[0],gemini:PROV.gemini.models[0],openrouter:PROV.openrouter.models[0]},temp:.85,len:'media',auto:20,win:60,fbUrl:'',syncKey:''},chars:[],pers:[],char:null,per:null,chats:[],cur:null,n:0});
 let S=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.chats))return Object.assign(dflt(),d)}catch(e){}return dflt()})();
 let busy=false,ctl=null,tt;
 const ch=id=>S.chars.find(x=>x.id===id),pe=id=>S.pers.find(x=>x.id===id),cur=()=>S.chats.find(c=>c.id===S.cur);
@@ -387,6 +395,43 @@ function exportChat(ext){
   dl((c.title.replace(/[^\w\- áéíóúñÁÉÍÓÚÑ]+/g,'').trim().replace(/ +/g,'-')||'historia')+'.'+ext,o,md?'text/markdown':'text/plain');
 }
 
+/* ---------- Nube por clave (Firebase Realtime Database) ---------- */
+function readCloudFields(){
+  const rawUrl=($('#sFbUrl').value||S.set.fbUrl||'').trim().replace(/\/+$/,'');
+  const rawKey=($('#sSyncKey').value||S.set.syncKey||'').trim();
+  if(!rawUrl||!rawKey)return null;
+  const safeKey=encodeURIComponent(rawKey);
+  return {rawUrl,rawKey,endpoint:rawUrl+'/perfiles/'+safeKey+'.json'};
+}
+async function cloudSave(){
+  const cf=readCloudFields();
+  if(!cf){$('#syncMsg').textContent='Completa la URL de Firebase y tu clave de perfil.';return}
+  stash();S.set.fbUrl=cf.rawUrl;S.set.syncKey=cf.rawKey;save();
+  $('#syncMsg').textContent='Guardando perfil en la nube…';
+  try{
+    const payload={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,updatedAt:Date.now()};
+    const r=await fetch(cf.endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    $('#syncMsg').textContent='Perfil guardado en la nube.';toast('Perfil sincronizado.');
+  }catch(e){$('#syncMsg').textContent='No se pudo guardar en la nube ('+e.message+'). Revisa la URL y las reglas de Firebase.';}
+}
+async function cloudLoad(){
+  const cf=readCloudFields();
+  if(!cf){$('#syncMsg').textContent='Completa la URL de Firebase y tu clave de perfil.';return}
+  stash();S.set.fbUrl=cf.rawUrl;S.set.syncKey=cf.rawKey;save();
+  $('#syncMsg').textContent='Cargando perfil desde la nube…';
+  try{
+    const r=await fetch(cf.endpoint);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(!d||!Array.isArray(d.chats)||!Array.isArray(d.chars)||!Array.isArray(d.pers)){
+      $('#syncMsg').textContent='No se encontró un perfil guardado con esa clave.';return;
+    }
+    S.chars=d.chars;S.pers=d.pers;S.chats=d.chats;S.char=d.char;S.per=d.per;S.cur=d.cur;S.n=d.n||0;
+    $('#dSet').close();boot();toast('Perfil cargado en este dispositivo.');
+  }catch(e){$('#syncMsg').textContent='No se pudo cargar el perfil ('+e.message+').';}
+}
+
 /* ---------- Ajustes y respaldo ---------- */
 let sp;
 function fillSet(){
@@ -396,7 +441,8 @@ function fillSet(){
 function stash(){S.set.keys[sp]=$('#sK').value.trim();S.set.model[sp]=$('#sM').value.trim()||PROV[sp].models[0]}
 function openSet(){
   sp=S.set.prov;$('#sP').value=sp;$('#sT').value=S.set.temp;$('#sTv').textContent=S.set.temp;
-  $('#sA').value=S.set.auto;$('#sW').value=S.set.win;fillSet();$('#dSet').showModal();
+  $('#sA').value=S.set.auto;$('#sW').value=S.set.win;$('#sFbUrl').value=S.set.fbUrl||'';$('#sSyncKey').value=S.set.syncKey||'';$('#syncMsg').textContent='';
+  fillSet();$('#dSet').showModal();
 }
 function exportBackup(){
   const o={chars:S.chars,pers:S.pers,chats:S.chats,char:S.char,per:S.per,cur:S.cur,n:S.n,set:Object.assign({},S.set,{keys:undefined})};
@@ -482,8 +528,11 @@ $('#pSave').onclick=()=>{
 };
 $('#sP').onchange=()=>{stash();sp=$('#sP').value;fillSet()};
 $('#sT').oninput=e=>$('#sTv').textContent=e.target.value;
+$('#bCloudSave').onclick=cloudSave;
+$('#bCloudLoad').onclick=cloudLoad;
 $('#sSave').onclick=()=>{
   stash();S.set.prov=sp;S.set.temp=+$('#sT').value;S.set.auto=Math.max(0,+$('#sA').value||0);S.set.win=Math.max(6,+$('#sW').value||60);
+  S.set.fbUrl=($('#sFbUrl').value||'').trim().replace(/\/+$/,'');S.set.syncKey=($('#sSyncKey').value||'').trim();
   save();$('#dSet').close();toast('Ajustes guardados.');
 };
 $('#sExp').onclick=exportBackup;$('#sImp').onclick=()=>$('#sFile').click();
