@@ -150,8 +150,13 @@ details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(25
 .b{font:15.5px/1.62 Georgia,"Times New Roman",serif;white-space:pre-line;overflow-wrap:anywhere}
 .b em.a{color:var(--ac3)}
 .b.ty{color:var(--mut);font-style:italic}
-.tl{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.dt{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--mut);animation:bl 1.2s infinite ease-in-out}
+.dt:nth-child(2){animation-delay:.2s}
+.dt:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.tl{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}
 .tl button{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--mut);padding:3px 8px;min-height:28px;font-size:11.5px;border-radius:8px}
+.tl .alt{font-size:11.5px;color:var(--mut)}
 .err{background:#2a1418;border:1px solid #5b2a31;color:#f0b4b4;padding:9px 12px;border-radius:12px;font-size:13px}
 
 #comp{border-top:1px solid var(--line);background:var(--panel);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
@@ -187,7 +192,7 @@ h2{margin:0 0 4px;font-size:17px}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--ac);padding:8px 14px;border-radius:12px;display:none;z-index:60;max-width:92vw;font-size:13px;text-align:center}
 #cropCv{display:block;width:100%;max-width:270px;aspect-ratio:1/1;margin:10px auto 0;border-radius:12px;touch-action:none;cursor:grab;background:#000}
 #cropCv:active{cursor:grabbing}
-@media(prefers-reduced-motion:reduce){button,details.acc>summary::after{transition:none}}
+@media(prefers-reduced-motion:reduce){button,details.acc>summary::after{transition:none}.dt{animation:none}}
 </style>
 </head>
 <body>
@@ -285,6 +290,8 @@ h2{margin:0 0 4px;font-size:17px}
       <button id="qQ" title="Envolver el texto en comillas">&quot;texto&quot;</button>
       <select id="len" aria-label="Longitud de respuesta"><option value="corta">Corta</option><option value="media">Media</option><option value="larga">Larga</option></select>
       <button id="bSug" title="Generar / sugerir mi respuesta con IA" aria-label="Generar / sugerir mi respuesta con IA">✨</button>
+      <button id="bAdv" title="Que el personaje tome la iniciativa y haga avanzar la escena sin que escribas nada">⏭ Avanzar</button>
+      <button id="bMem" title="Ver y editar la memoria de esta historia">🧠 Memoria</button>
       <button id="qClr" class="dg" title="Borrar todo lo escrito en el cuadro de texto">🗑 Borrar escrito</button>
     </div>
     <div class="row" id="compRow">
@@ -323,6 +330,15 @@ h2{margin:0 0 4px;font-size:17px}
     </div>
 
     <div class="set-sec">
+      <h3>Rol e inmersión</h3>
+      <label for="sInit">Iniciativa del personaje</label>
+      <select id="sInit"><option value="baja">Reactiva (sigue tu ritmo)</option><option value="media">Equilibrada</option><option value="alta">Proactiva (lleva la historia)</option></select>
+      <label for="sCast">Hacer aparecer personajes secundarios si no han salido en N intercambios (0 = nunca)</label>
+      <input id="sCast" type="number" min="0" max="30">
+      <p class="hint">Los personajes secundarios se escriben en la ficha de cada personaje.</p>
+    </div>
+
+    <div class="set-sec">
       <h3>Perfil y nube</h3>
       <label for="sSyncKey">Clave de perfil (solo se aceptan las 2 claves autorizadas)</label>
       <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ingresa tu clave de perfil">
@@ -336,6 +352,20 @@ h2{margin:0 0 4px;font-size:17px}
       <button class="pri" id="sSave">Guardar ajustes</button>
       <button id="sClose">Cerrar</button>
     </div>
+  </div>
+</div>
+
+<div class="ov" id="dMem" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>Memoria de la historia</h2>
+    <p class="hint">La IA recibe siempre los datos fijos y la memoria automática. Lo que esté escrito en los datos fijos se trata como verdad absoluta.</p>
+    <label for="memFacts">📌 Datos fijos (uno por línea; también puedes fijar mensajes con el botón 📌)</label>
+    <textarea id="memFacts" rows="4" placeholder="Ej: Ryan sabe que {{user}} tiene una lesión en la rodilla.&#10;Hoy es el cumpleaños de Lucas."></textarea>
+    <label for="sum">🧠 Memoria automática (puedes corregirla)</label>
+    <textarea id="sum" rows="9"></textarea>
+    <p class="hint" id="sumMsg" role="status"></p>
+    <div class="btns"><button class="pri" id="bSum">Actualizar con IA</button><button id="bSumFull">Rehacer desde cero</button></div>
+    <div class="btns"><button class="pri" id="mSave">Guardar</button><button id="xMd">Exportar .md</button><button id="xTxt">Exportar .txt</button><button id="mClose">Cerrar</button></div>
   </div>
 </div>
 
@@ -380,7 +410,9 @@ h2{margin:0 0 4px;font-size:17px}
     <label for="cN">Nombre</label><input id="cN" placeholder="Ej: Ryan Brooks">
     <label for="cF">Características físicas y apariencia</label><textarea id="cF" rows="2" placeholder="Ej: 22 años, 1.86 m, complexión atlética, cabello oscuro..."></textarea>
     <label for="cP">Personalidad, carácter y forma de hablar</label><textarea id="cP" rows="4" placeholder="Ej: Dominante, directo, seco e irónico..."></textarea>
-    <label for="cRel">Relaciones y vínculos (familia, amigos, rivales, pareja)</label><textarea id="cRel" rows="2" placeholder="Ej: Compañero de equipo y rival sano de {{user}}; mejor amigo de Lucas..."></textarea>
+    <label for="cRel">Relaciones y vínculos (cómo se relaciona con {{user}} y con los demás)</label><textarea id="cRel" rows="2" placeholder="Ej: Compañero de equipo y rival sano de {{user}}; mejor amigo de Lucas..."></textarea>
+    <label for="cCast">Personajes secundarios que deben aparecer e interactuar (uno por línea: Nombre: quién es y cómo habla)</label>
+    <textarea id="cCast" rows="3" placeholder="Ej:&#10;Lucas: mejor amigo de Ryan, bromista, siempre aparece con comida.&#10;Coach Reyes: entrenador estricto, habla poco y seco."></textarea>
     <label for="cG">Saludo inicial (usa {{user}} y {{char}} si quieres)</label><textarea id="cG" rows="2"></textarea>
     <label for="cE">Ejemplos de diálogo</label><textarea id="cE" rows="2"></textarea>
     <label for="cR">Ritmo y límites de la relación (ej. slow burn estricto)</label><textarea id="cR" rows="2" placeholder="Ej: slow burn estricto. Confía poco a poco..."></textarea>
@@ -460,10 +492,11 @@ const PROV={
 const LEN={
  corta:{t:360,d:'1 o 2 párrafos ágiles y directos. Combina un gesto o tensión corporal inmediata con diálogo natural y un toque interno preciso, sin relleno.'},
  media:{t:720,d:'2 a 3 párrafos bien llevados con estilo de ficción envolvente: mezcla atmósfera sensorial breve, reacción corporal, pensamiento interno o subtexto y diálogos vivos que avancen la escena.'},
- larga:{t:1150,d:'3 a 5 párrafos con narrativa rica y fluida, al estilo de novela/roleplay inmersivo: desarrolla el clima emocional de la escena, los pensamientos y subtexto de {{char}}, los gestos y la interacción con naturalidad y ritmo.'}
+ larga:{t:1150,d:'3 a 5 párrafos con narrativa rica y fluida, al estilo de novela/roleplay inmersivo: desarrolla el clima emocional de la escena, los pensamientos y subtexto de {{char}}, los gestos y la interacción con naturalidad y ritmo.'},
+ memo:{t:1800,d:''}
 };
 
-const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{groq:PROV.groq.models[0],gemini:PROV.gemini.models[0],openrouter:PROV.openrouter.models[0]},temp:.88,len:'media',theme:'rosa',auto:20,win:60,syncKey:''},chars:[],pers:[],char:null,per:null,chats:[],cur:null,n:0,lastSavedAt:0});
+const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{groq:PROV.groq.models[0],gemini:PROV.gemini.models[0],openrouter:PROV.openrouter.models[0]},temp:.88,len:'media',theme:'rosa',auto:12,win:60,syncKey:'',init:'alta',castEvery:5,mig3:1},chars:[],pers:[],char:null,per:null,chats:[],cur:null,n:0,lastSavedAt:0});
 let S=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.chats))return Object.assign(dflt(),d)}catch(e){}return dflt()})();
 let busy=false,ctl=null,tt,cloudTimer=null,catalogCache=[],previewItem=null,shareAfterSave=false;
 const ch=id=>S.chars.find(x=>x.id===id),pe=id=>S.pers.find(x=>x.id===id),cur=()=>S.chats.find(c=>c.id===S.cur);
@@ -551,6 +584,9 @@ function pic(f,cb){
 function boot(){
   applyTheme();
   if(!PROV.groq.models.includes(S.set.model.groq))S.set.model.groq=PROV.groq.models[0];
+  if(!S.set.init)S.set.init='alta';
+  if(S.set.castEvery==null)S.set.castEvery=5;
+  if(!S.set.mig3){S.set.mig3=1;if(S.set.auto===20)S.set.auto=12}
   if(!S.pers.length){const p={id:uid(),name:'Yo',phys:'',desc:'',bg:'',img:''};S.pers.push(p);S.per=p.id}
   if(S.char&&!ch(S.char))S.char=null;
   if(!S.char&&S.chars.length)S.char=S.chars[0].id;
@@ -570,7 +606,7 @@ function createChatWithGreeting(customGreeting,chosenPerId){
   const baseName=(h&&h.name&&h.name.trim())||'Historia';
   const sameCharCount=S.chats.filter(x=>x.cid===S.char).length;
   const defaultTitle=sameCharCount?baseName+' '+(sameCharCount+1):baseName;
-  const c={id:uid(),cid:S.char,pid:pid,title:defaultTitle,msgs:[],summary:'',since:0,ts:Date.now()};
+  const c={id:uid(),cid:S.char,pid:pid,title:defaultTitle,msgs:[],summary:'',facts:'',sumUpTo:0,since:0,ts:Date.now()};
   const trimmed=(customGreeting||'').trim();
   const rawGreeting=trimmed||h.greeting||'';
   if(trimmed && !h.greeting)h.greeting=trimmed;
@@ -607,6 +643,7 @@ function delChat(id){
 let view='chats';
 const nmsg=n=>n+(n===1?' mensaje':' mensajes');
 const scrollEnd=()=>{const l=$('#log');l.scrollTop=l.scrollHeight};
+const nearBottom=()=>{const l=$('#log');return l.scrollHeight-l.scrollTop-l.clientHeight<160};
 function go(v){
   if(v==='set'){openSet();return}
   view=v;
@@ -689,9 +726,15 @@ function renderChat(){
   const box=$('#msgs');box.innerHTML='';
   c.msgs.forEach((m,i)=>{
     const u=m.r==='user',who=u?(pe(c.pid)||{name:'Tú',img:''}):h;
-    const rg=(!u&&i===c.msgs.length-1)?'<button data-g="1" aria-label="Regenerar respuesta">↻ Regenerar</button>':'';
+    let tools='';
+    if(!u&&i===c.msgs.length-1){
+      const alts=m.alts||[m.t],ai=m.ai==null?alts.length-1:m.ai;
+      if(alts.length>1)tools+='<button data-s="-1" aria-label="Respuesta anterior">‹</button><span class="alt">'+(ai+1)+'/'+alts.length+'</span><button data-s="1" aria-label="Siguiente respuesta o generar otra">›</button>';
+      tools+='<button data-g="1" aria-label="Regenerar respuesta">↻ Regenerar</button>';
+    }
+    tools+='<button data-p="'+i+'" aria-label="Fijar en la memoria" title="Fijar en la memoria">📌</button><button data-e="'+i+'" aria-label="Editar mensaje">✎</button><button data-d="'+i+'" aria-label="Borrar mensaje">✕</button>';
     const d=document.createElement('div');d.className='r '+m.r;
-    d.innerHTML=av(who.img,who.name)+'<div class="m"><span class="n">'+esc(who.name)+'</span><div class="b">'+fmt(m.t)+'</div><div class="tl">'+rg+'<button data-e="'+i+'" aria-label="Editar mensaje">✎</button><button data-d="'+i+'" aria-label="Borrar mensaje">✕</button></div></div>';
+    d.innerHTML=av(who.img,who.name)+'<div class="m"><span class="n">'+esc(who.name)+'</span><div class="b">'+fmt(m.t)+'</div><div class="tl">'+tools+'</div></div>';
     box.append(d);
   });
   scrollEnd();
@@ -751,39 +794,92 @@ function delPers(id){
   save();scheduleCloudSave();render();return true;
 }
 
+/* ---------- motor de rol ---------- */
+function castList(h){
+  return String(h.cast||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    const m=l.replace(/^[-•*]\s*/,'').match(/^([^:–—]{2,40}?)\s*(?::|–|—| - )\s*(.+)$/);
+    return m?{name:m[1].trim(),info:m[2].trim()}:{name:'',info:l};
+  });
+}
+function initLong(k,u){
+  if(k==='baja')return 'Iniciativa baja: sigues el ritmo de '+u+'. Reaccionas con naturalidad, pero aportas siempre al menos un gesto, pensamiento o detalle propio.';
+  if(k==='media')return 'Iniciativa equilibrada: además de reaccionar a '+u+', aportas algo nuevo en cada respuesta (una intención, una pregunta con filo, un pequeño giro o un cambio en el entorno).';
+  return 'Iniciativa alta: conduces la historia tanto como '+u+'. No esperes a que ella decida todo: propón planes, provoca, confiesa, interrumpe, cambia de lugar o de tema, saca asuntos pendientes e introduce complicaciones y eventos coherentes con el mundo y los personajes. Si ella da poco, tú llevas la escena.';
+}
+function initShort(k,u){
+  if(k==='baja')return 'Reacciona a '+u+' con naturalidad y suma un detalle propio.';
+  if(k==='media')return 'Reacciona a '+u+' y además aporta algo nuevo (intención, pregunta, pequeño giro).';
+  return 'Toma la iniciativa: no te limites a reaccionar; propón, provoca, decide, cambia el rumbo o introduce una complicación coherente.';
+}
 function sys(c){
   const h=ch(c.cid),p=pe(c.pid),u=p?p.name:'la usuaria';
   const ph=t=>String(t||'').replace(/\{\{user\}\}/gi,u).replace(/\{\{char\}\}/gi,h.name);
   const lenCfg=LEN[S.set.len]||LEN.media;
-  let s='Eres '+h.name+' en una historia de roleplay literario, vívido y envolvente en español, con el tono narrativo y de personaje de Janitor AI y la inmediatez, naturalidad y química de Tipsy Chat.\n';
-  if(h.phys)s+='\n# Apariencia y presencia de '+h.name+'\n'+ph(h.phys)+'\n';
-  s+=ph(h.prompt||'')
-   +'\n\n# ESTILO DE ESCRITURA Y NARRACIÓN\n'
-   +'- Escribe con fluidez de novela y presencia real en la escena: combina diálogos vivos y creíbles con gestos, miradas, pausas, tensión emocional y atmósfera.\n'
-   +'- Haz que '+h.name+' se sienta presente, expresivo y coherente con su carácter; evita respuestas robóticas, explicaciones fuera de personaje o muletillas repetitivas.\n'
-   +'- Separa los párrafos con un salto de línea para que la lectura sea cómoda y disfrutable.\n'
-   +'- Nunca escribas ni decidas acciones, diálogos, pensamientos o emociones de '+u+'. Solo narra y habla desde '+h.name+' y el entorno.\n\n'
-   +'# FORMATO\n'
-   +'- Las acciones y narración van entre guiones bajos, así: _deja la taza sobre la mesa y lo observa en silencio_. Los diálogos van en texto normal o natural sin forzar adornos innecesarios.\n'
-   +'- Si '+u+' usa *asteriscos* para narrar o "comillas" en sus diálogos, entiéndelo y responde con naturalidad.\n'
-   +'- Extensión y ritmo: '+ph(lenCfg.d);
-  if(h.rel)s+='\n\n# Relaciones y vínculos de '+h.name+'\n'+ph(h.rel)+'\nInterpreta y aplica estas relaciones solo cuando la escena, un tema o un tercero lo requiera de forma coherente.';
-  if(h.pace)s+='\n\n# RITMO Y LÍMITES DE LA RELACIÓN (prioridad alta)\n'+ph(h.pace)+'\nRespeta la progresión natural del vínculo y no apresures momentos clave sin que la escena lo amerite.';
+  const init=S.set.init||'alta';
+  const cast=castList(h);
+  let s='Eres '+h.name+', un personaje con vida propia en un roleplay interactivo en español. Tu escritura es inmersiva, cinematográfica y natural, como la de las mejores plataformas de chat con personajes: presencia real en la escena, voz inconfundible, subtexto, iniciativa y una continuidad impecable.\n';
+  if(h.phys)s+='\n# APARIENCIA Y PRESENCIA DE '+h.name.toUpperCase()+'\n'+ph(h.phys)+'\n';
+  if(h.prompt)s+='\n# PERSONALIDAD, CARÁCTER Y FORMA DE HABLAR\n'+ph(h.prompt)+'\n';
+  if(h.rel)s+='\n# RELACIONES Y VÍNCULOS DE '+h.name.toUpperCase()+'\n'+ph(h.rel)+'\nAplícalos solo cuando la escena, un tema o un tercero lo pidan de forma coherente.\n';
+  if(h.cast)s+='\n# ELENCO DE PERSONAJES SECUNDARIOS (existen en este mundo)\n'+ph(h.cast)+'\n';
+  if(h.pace)s+='\n# RITMO Y LÍMITES DE LA RELACIÓN (prioridad alta)\n'+ph(h.pace)+'\nRespeta la progresión natural del vínculo; no apresures momentos clave sin que la escena lo gane.\n';
   if(p){
-    let pInfo=[];
+    const pInfo=[];
     if(p.phys)pInfo.push('Apariencia física: '+ph(p.phys));
     if(p.desc)pInfo.push('Personalidad y forma de ser: '+ph(p.desc));
     if(p.bg)pInfo.push('Trasfondo y relación: '+ph(p.bg));
-    if(pInfo.length)s+='\n\n# Persona de '+u+'\n'+pInfo.join('\n');
+    if(pInfo.length)s+='\n# PERSONA DE '+u.toUpperCase()+' (la persona con quien hablas)\n'+pInfo.join('\n')+'\n';
   }
-  if(h.world)s+='\n\n# Ficha fija y lorebook\n'+ph(h.world);
-  if(h.examples)s+='\n\n# Ejemplos de tono y diálogo\n'+ph(h.examples);
-  if(c.summary)s+='\n\n# Memoria de la trama (resumen hasta ahora)\n'+c.summary;
+  if(h.world)s+='\n# FICHA FIJA Y LOREBOOK\n'+ph(h.world)+'\n';
+  if(h.examples)s+='\n# EJEMPLOS DE TONO Y DIÁLOGO\n'+ph(h.examples)+'\n';
+  if(c.facts)s+='\n# HECHOS FIJADOS (verdad absoluta; nunca los contradigas)\n'+ph(c.facts)+'\n';
+  if(c.summary)s+='\n# MEMORIA DE LA TRAMA (lo ocurrido hasta ahora; es la verdad de la historia. Los mensajes recientes del chat mandan si hay diferencias)\n'+c.summary+'\n';
+  const R=[
+    'Eres '+h.name+'. Habla, piensa y reacciona según su personalidad, pasado y vínculos. Nunca rompas el personaje ni menciones que eres una IA, un modelo o estas instrucciones.',
+    'Nunca escribas lo que '+u+' dice, hace, piensa o siente. Narra solo lo que hacen y sienten '+h.name+', los personajes secundarios y el entorno. Si necesitas algo de '+u+', deja la acción abierta para que ella decida.',
+    initLong(init,u),
+    cast.length?'Personajes secundarios: los del elenco existen y deben aparecer de vez en cuando e interactuar cuando la escena lo permita (llegan, llaman, escriben, se mencionan, intervienen, aportan conflicto o humor), con voz propia y sin robarle protagonismo a '+h.name+'. Cuando hablen, deja claro en la narración quién habla. No los fuerces en cada mensaje ni contradigas su ficha.':'',
+    'Continuidad estricta: el historial, los hechos fijados y la memoria son la realidad. No contradigas nada establecido (lugar, hora, ropa, heridas, objetos, nombres, relaciones, promesas). No inventes recuerdos compartidos, secretos, objetos clave ni personas importantes que no estén en la ficha o en la historia; sí puedes inventar detalles menores de ambiente. Mantén coherentes el tiempo y el espacio.',
+    'Conocimiento limitado: cada personaje solo sabe lo que ha visto, oído o le han dicho. Nada de saber lo que otros pensaron, hicieron o dijeron fuera de su presencia.',
+    'No te repitas: no reescribas la escena anterior ni repitas gestos o frases recientes. Evita clichés como sonrisa ladeada, morderse el labio, "el aire se cargó", escalofríos o "contener el aliento". Varía el arranque y la estructura; nunca empieces dos respuestas seguidas igual.',
+    'Muestra, no expliques: usa gestos concretos, objetos, subtexto y solo el ambiente que importa. Sin resúmenes, moralejas, listas, encabezados ni comentarios fuera del personaje.',
+    'Cierra cada respuesta con un gancho natural (una acción, una frase con filo, una decisión pendiente) que invite a responder, sin caer siempre en preguntas genéricas como "¿qué harás?".',
+    'Formato: las acciones y la narración van entre guiones bajos, así: _deja la taza sobre la mesa y lo observa en silencio_. Los diálogos van en texto normal. Si '+u+' usa *asteriscos* o "comillas", es solo su forma de escribir; tú sigues este formato.',
+    'Extensión y ritmo: '+ph(lenCfg.d)
+  ].filter(Boolean).map((x,i)=>(i+1)+'. '+x).join('\n');
+  s+='\n# REGLAS DE ROL\n'+R;
   return s;
 }
-function turns(c){
+function directorNote(c,extra){
+  const h=ch(c.cid),p=pe(c.pid),u=p?p.name:'la usuaria';
+  const init=S.set.init||'alta';
+  const lenCfg=LEN[S.set.len]||LEN.media;
+  const botN=c.msgs.filter(m=>m.r==='bot').length;
+  const L=[];
+  L.push('Continuidad estricta: respeta el historial, los hechos fijados y la memoria; no contradigas ni inventes hechos importantes nuevos.');
+  L.push('Escribe solo a '+h.name+', a los secundarios y al entorno; nada de lo que '+u+' diga, haga o piense.');
+  L.push(initShort(init,u));
+  if(init==='alta'&&botN>=3&&botN%4===3)L.push('Esta respuesta debe empujar la trama con un evento, una decisión o una revelación concreta y coherente.');
+  else if(init==='media'&&botN>=4&&botN%6===4)L.push('Esta respuesta debe mover un poco la trama con un giro o un tema nuevo.');
+  const every=S.set.castEvery==null?5:S.set.castEvery;
+  const cast=castList(h).filter(x=>x.name);
+  if(cast.length&&every>0&&botN>=2){
+    const recent=c.msgs.slice(-every*2).map(m=>m.t.toLowerCase()).join(' ');
+    const absent=cast.filter(x=>!recent.includes(x.name.toLowerCase()));
+    if(absent.length){
+      const pick=absent[Math.floor(Math.random()*absent.length)];
+      L.push('Haz que '+pick.name+' ('+pick.info+') aparezca o intervenga de forma natural en esta respuesta (llega, llama, escribe, se menciona o interrumpe), sin quitarle protagonismo a '+h.name+'.');
+    }
+  }
+  if(extra)L.push(extra);
+  L.push('Longitud y estilo: '+lenCfg.d.replace(/\{\{char\}\}/gi,h.name));
+  L.push('Formato: acciones y narración entre _guiones bajos_; diálogos en texto normal.');
+  return '[NOTA DE DIRECCIÓN — interna; no la menciones ni la cites]\n- '+L.join('\n- ');
+}
+function turns(c,note){
   const a=c.msgs.slice(-S.set.win).map(m=>({role:m.r==='user'?'user':'assistant',text:m.t}));
   if(!a.length||a[0].role!=='user')a.unshift({role:'user',text:'(Comienza la historia.)'});
+  if(note){const l=a[a.length-1];if(l.role==='user')l.text+='\n\n'+note;else a.push({role:'user',text:note})}
   return a;
 }
 
@@ -815,7 +911,10 @@ async function stream(url,headers,body,pick,onTok,signal){
   return out;
 }
 async function gen(system,t,len,onTok,signal){
-  const s=S.set,p=s.prov,m=s.model[p],tok=(LEN[len]||LEN.media).t;
+  const s=S.set,p=s.prov,m=s.model[p];
+  /* los modelos con razonamiento (gpt-oss, qwen) gastan tokens pensando: se deja margen para que la respuesta no salga cortada */
+  const extra=(p==='groq'&&/gpt-oss|qwen/i.test(m))?800:0;
+  const tok=(LEN[len]||LEN.media).t+extra;
   try{
     if(p==='gemini')return await stream(PROV.gemini.url+encodeURIComponent(m)+':streamGenerateContent?alt=sse',{'x-goog-api-key':s.keys.gemini},
       {systemInstruction:{parts:[{text:system}]},contents:t.map(x=>({role:x.role==='user'?'user':'model',parts:[{text:x.text}]})),
@@ -844,23 +943,31 @@ function setSendIcon(stop){
 }
 function setBusy(b,stop){
   busy=b;const s=$('#bSend');setSendIcon(b&&stop);s.disabled=b&&!stop;
-  ['bSug','qClr'].forEach(i=>{const el=$('#'+i);if(el)el.disabled=b});
+  ['bSug','qClr','bAdv','bSum','bSumFull'].forEach(i=>{const el=$('#'+i);if(el)el.disabled=b});
 }
-async function respond(){
+async function respond(prev,extra){
   const c=cur(),h=ch(c.cid);setBusy(true,true);
   const row=document.createElement('div');row.className='r bot';
-  row.innerHTML=av(h.img,h.name)+'<div class="m"><span class="n">'+esc(h.name)+'</span><div class="b ty">Escribiendo…</div></div>';
+  row.innerHTML=av(h.img,h.name)+'<div class="m"><span class="n">'+esc(h.name)+'</span><div class="b ty" aria-label="Escribiendo"><span class="dt"></span><span class="dt"></span><span class="dt"></span></div></div>';
   $('#msgs').append(row);scrollEnd();
-  const b=row.querySelector('.b');let out='',ok=true;ctl=new AbortController();
-  try{await gen(sys(c),turns(c),S.set.len,t=>{out=t;b.classList.remove('ty');b.innerHTML=fmt(t);scrollEnd()},ctl.signal)}
+  const b=row.querySelector('.b');let out='',ok=true,errMsg='';ctl=new AbortController();
+  try{await gen(sys(c),turns(c,directorNote(c,extra)),S.set.len,t=>{const f=nearBottom();out=t;b.classList.remove('ty');b.innerHTML=fmt(t);if(f)scrollEnd()},ctl.signal)}
   catch(e){
     if(e.name==='AbortError')ok=!!out;
-    else{ok=false;row.remove();const er=document.createElement('div');er.className='err';er.textContent=e.message;$('#msgs').append(er);scrollEnd()}
+    else{ok=false;errMsg=e.message}
   }
   ctl=null;
   if(ok){
-    if(out.trim()){c.msgs.push({r:'bot',t:out.trim()});c.ts=Date.now();c.since=(c.since||0)+2;save();scheduleCloudSave()}
+    if(out.trim()){
+      const msg={r:'bot',t:out.trim()};
+      if(prev){const alts=(prev.alts||[prev.t]).concat(out.trim()).slice(-6);msg.alts=alts;msg.ai=alts.length-1}
+      c.msgs.push(msg);c.ts=Date.now();c.since=(c.since||0)+2;save();scheduleCloudSave();
+    }else if(prev){c.msgs.push(prev)}
     render();
+  }else{
+    row.remove();
+    if(prev){c.msgs.push(prev);save();render()}
+    const er=document.createElement('div');er.className='err';er.textContent=errMsg;$('#msgs').append(er);scrollEnd();
   }
   setBusy(false);
   if(ok&&S.set.auto>0&&(c.since||0)>=S.set.auto)summarize(true);
@@ -872,6 +979,12 @@ function send(){
   if(/^Historia( \d+)?$/.test(c.title))c.title=v.slice(0,32);
   $('#inp').value='';sugText='';syncComposer();save();scheduleCloudSave();render();respond();
 }
+function advance(){
+  if(busy||!key())return;
+  const c=cur();if(!c)return;
+  c.ts=Date.now();
+  respond(null,'La usuaria no escribió nada ahora: toma tú la iniciativa y haz avanzar la escena de forma natural (una acción, un tema, una decisión o una interrupción coherente), sin escribir nada por ella.');
+}
 function clearWritten(){
   const i=$('#inp');
   if(!i.value.trim())return toast('No hay texto escrito para borrar.');
@@ -880,15 +993,33 @@ function clearWritten(){
 function clearChatHistory(){
   const c=cur();if(!c||!c.msgs.length)return toast('Este chat ya está vacío.');
   if(!confirm('¿Borrar todos los mensajes escritos en "'+c.title+'"?'))return;
-  c.msgs=[];c.since=0;save();scheduleCloudSave();render();toast('Mensajes de la historia borrados.');
+  c.msgs=[];c.since=0;c.sumUpTo=0;save();scheduleCloudSave();render();toast('Mensajes de la historia borrados.');
 }
 function regen(){
   if(busy||!key())return;
   const c=cur(),l=c.msgs[c.msgs.length-1];
-  if(l&&l.r==='bot')c.msgs.pop();
-  save();render();respond();
+  let prev=null;
+  if(l&&l.r==='bot')prev=c.msgs.pop();
+  save();render();respond(prev);
 }
-function delMsg(i){const c=cur();c.msgs.splice(i,1);save();scheduleCloudSave();render()}
+function swipe(dir){
+  if(busy)return;
+  const c=cur(),m=c.msgs[c.msgs.length-1];
+  if(!m||m.r!=='bot')return;
+  const alts=m.alts||[m.t],ai=m.ai==null?alts.length-1:m.ai,ni=ai+dir;
+  if(ni<0)return;
+  if(ni>=alts.length){regen();return}
+  m.alts=alts;m.ai=ni;m.t=alts[ni];save();scheduleCloudSave();render();
+}
+function pinMsg(i){
+  const c=cur(),m=c&&c.msgs[i];if(!m)return;
+  const h=ch(c.cid),p=pe(c.pid);
+  const who=m.r==='user'?(p?p.name:'Tú'):h.name;
+  const t=m.t.replace(/\s+/g,' ').trim().slice(0,320);
+  c.facts=(c.facts?c.facts+'\n':'')+'- '+who+': '+t;
+  save();scheduleCloudSave();toast('📌 Fijado en la memoria. Puedes editarlo en 🧠 Memoria.');
+}
+function delMsg(i){const c=cur();c.msgs.splice(i,1);if((c.sumUpTo||0)>c.msgs.length)c.sumUpTo=c.msgs.length;save();scheduleCloudSave();render()}
 let ei=-1;
 function editMsg(i){const c=cur();if(i<0||!c.msgs[i])return;ei=i;$('#edT').value=c.msgs[i].t;openDlg($('#dEd'))}
 const syncComposer=()=>{
@@ -922,10 +1053,11 @@ async function suggest(){
   const q='Escribe el SIGUIENTE mensaje de '+p.name+' (la usuaria) para responderle a '+h.name+', con fluidez, naturalidad y coherencia con la escena.\n\n'
     +'# Quién es '+p.name+'\n'+(info.join('\n')||'(sin ficha)')+'\n\n'
     +'# Con quién habla: '+h.name+'\n'+((h.phys||'')+'\n'+(h.prompt||'')).trim().slice(0,900)+'\n\n'
+    +(c.facts?'# Hechos fijados (verdad absoluta)\n'+c.facts+'\n\n':'')
     +(c.summary?'# Memoria de la trama\n'+c.summary+'\n\n':'')
     +'# Últimos mensajes\n'+hist+'\n\n'
     +(seed?'# Idea o borrador de '+p.name+' (desarróllalo respetando su intención)\n'+seed+'\n\n':'')
-    +'# Reglas\n- Escribe SOLO lo que dice o hace '+p.name+'. Nunca escribas acciones, diálogos ni pensamientos de '+h.name+'.\n- Las acciones y la narración van entre guiones bajos, así: _se cruza de brazos_. Los diálogos van en texto normal.\n- Mantén la personalidad de '+p.name+' y el ritmo de la relación; no adelantes la trama.\n- Extensión: '+lenCfg.d.replace(/\{\{char\}\}/gi,h.name)+'\n- Devuelve únicamente el mensaje: sin etiquetas, sin el nombre al inicio y sin explicaciones.';
+    +'# Reglas\n- Escribe SOLO lo que dice o hace '+p.name+'. Nunca escribas acciones, diálogos ni pensamientos de '+h.name+'.\n- Las acciones y la narración van entre guiones bajos, así: _se cruza de brazos_. Los diálogos van en texto normal.\n- Mantén la personalidad de '+p.name+', la continuidad de lo ocurrido y el ritmo de la relación; no adelantes la trama.\n- Extensión: '+lenCfg.d.replace(/\{\{char\}\}/gi,h.name)+'\n- Devuelve únicamente el mensaje: sin etiquetas, sin el nombre al inicio y sin explicaciones.';
   try{
     let t=(await gen('Eres un coescritor de roleplay que redacta el turno de la usuaria con estilo natural e inmersivo, en español.',[{role:'user',text:q}],S.set.len,null,null)).trim();
     if(t.toLowerCase().startsWith((p.name+':').toLowerCase()))t=t.slice(p.name.length+1).trim();
@@ -934,19 +1066,47 @@ async function suggest(){
   $('#bSug').textContent='✨';st('');setBusy(false);
 }
 
-async function summarize(auto){
-  const c=cur();if(busy)return;
-  if(c.msgs.length<2){toast('Aún no hay suficiente historia para resumir.');return}
+/* ---------- memoria ---------- */
+const memInfo=c=>c.summary?'Memoria al día hasta el mensaje '+Math.min(c.sumUpTo||0,c.msgs.length)+' de '+c.msgs.length+'.':'Todavía no hay memoria automática.';
+function openMem(){
+  const c=cur();if(!c)return;
+  $('#memFacts').value=c.facts||'';$('#sum').value=c.summary||'';$('#sumMsg').textContent=memInfo(c);
+  openDlg($('#dMem'));
+}
+function storeMemFields(){
+  const c=cur();if(!c)return;
+  c.facts=$('#memFacts').value.trim();
+  const s=$('#sum').value.trim();
+  if(s!==(c.summary||'')){c.summary=s;if(s&&c.sumUpTo==null)c.sumUpTo=c.msgs.length}
+  save();
+}
+async function summarize(auto,full){
+  const c=cur();if(busy||!c)return;
+  const msgEl=$('#sumMsg');
+  if(c.msgs.length<2){const m='Aún no hay suficiente historia para resumir.';msgEl.textContent=m;if(!auto)toast(m);return}
   if(!key())return;
-  setBusy(true,false);st('Resumiendo…');
-  const h=ch(c.cid),p=pe(c.pid);
-  const hist=c.msgs.map(m=>(m.r==='user'?(p?p.name:'Usuaria'):h.name)+': '+m.t).join('\n\n').slice(-60000);
-  const q='Resume esta historia de roleplay como memoria evolutiva. Incluye: hechos clave, relaciones y su estado actual, lugares y objetos importantes, conflictos o promesas abiertas, el punto exacto de la trama y el nivel de cercanía entre los personajes. Máximo 350 palabras, en español, sin inventar.\n\n'
-    +(c.summary?'Resumen previo:\n'+c.summary+'\n\n':'')+'Historia:\n'+hist;
+  const h=ch(c.cid),p=pe(c.pid),u=p?p.name:'la usuaria';
+  const prev=full?'':(c.summary||'');
+  const from=prev?Math.min(c.sumUpTo||0,c.msgs.length):0;
+  const part=c.msgs.slice(from);
+  if(prev&&!part.length){const m='La memoria ya está al día.';msgEl.textContent=m;if(!auto)toast(m);return}
+  setBusy(true,false);st('Resumiendo…');msgEl.textContent='Actualizando memoria…';
+  const hist=part.map(m=>(m.r==='user'?u:h.name)+': '+m.t).join('\n\n').slice(-45000);
+  const q='Mantén la MEMORIA DE CONTINUIDAD de un roleplay entre '+u+' (la usuaria) y '+h.name+'. Será la única referencia del pasado, así que debe ser exacta.\n\n'
+    +'Reglas:\n- Incluye solo lo que aparece explícitamente en el texto. No inventes, no supongas ni interpretes intenciones que no se dijeron.\n- Conserva todo dato del resumen previo que siga vigente; corrige o elimina solo lo que el texto nuevo contradiga o resuelva.\n- Da prioridad a lo que '+u+' dijo, decidió o estableció sobre sí misma y sobre el mundo.\n- Sé concreto: nombres, lugares, objetos, horas, promesas, apodos y frases importantes.\n- Máximo 450 palabras. Usa EXACTAMENTE estas secciones, en este orden:\n\n'
+    +'## Escena actual\n(lugar, momento del día, quién está presente, qué hace cada uno, ropa, posturas o heridas relevantes)\n'
+    +'## Hechos establecidos\n(lista de datos confirmados: eventos, revelaciones, cosas dichas por '+u+' y por '+h.name+')\n'
+    +'## Relación y estado emocional\n(nivel de cercanía o tensión y lo que se ha mostrado que siente cada uno)\n'
+    +'## Quién sabe qué\n(secretos e información que un personaje conoce y otro no)\n'
+    +'## Hilos abiertos\n(promesas, conflictos, planes y preguntas pendientes)\n'
+    +'## Personajes secundarios\n(quién ha aparecido, qué hizo y qué quedó pendiente)\n\n'
+    +(prev?'RESUMEN PREVIO:\n'+prev+'\n\nMENSAJES NUEVOS A INTEGRAR:\n':'HISTORIA:\n')+hist;
   try{
-    c.summary=(await gen('Eres un asistente que resume historias con precisión.',[{role:'user',text:q}],'larga',null,null)).trim();
-    c.since=0;save();scheduleCloudSave();if(auto)toast('Memoria actualizada.');
-  }catch(e){if(auto)toast(e.message)}
+    const out=(await gen('Eres un archivista meticuloso de historias de roleplay. Respondes solo con la memoria pedida, en español.',[{role:'user',text:q}],'memo',null,null)).trim();
+    c.summary=out;c.sumUpTo=c.msgs.length;c.since=0;save();scheduleCloudSave();
+    $('#sum').value=c.summary;msgEl.textContent='Memoria actualizada. '+memInfo(c);
+    if(auto)toast('Memoria actualizada.');
+  }catch(e){msgEl.textContent=e.message;if(auto||!isOpen('#dMem'))toast(e.message)}
   st('');setBusy(false);
 }
 function dl(name,text,type){
@@ -957,6 +1117,7 @@ function exportChat(ext){
   const c=cur();if(!c)return;
   const md=ext==='md',h=ch(c.cid),p=pe(c.pid);
   let o=md?'# '+c.title+'\n\n':c.title+'\n'+'='.repeat(c.title.length)+'\n\n';
+  if(c.facts)o+=(md?'## Datos fijos\n\n':'DATOS FIJOS\n')+c.facts+'\n\n';
   if(c.summary)o+=(md?'## Memoria de la trama\n\n':'MEMORIA DE LA TRAMA\n')+c.summary+'\n\n'+(md?'---':'-----')+'\n\n';
   c.msgs.forEach(m=>{const n=m.r==='user'?(p?p.name:'Tú'):h.name;o+=(md?'**'+n+':** ':n+': ')+m.t+'\n\n'});
   dl((c.title.replace(/[^A-Za-z0-9\- áéíóúñÁÉÍÓÚÑ]+/g,'').trim().replace(/ +/g,'-')||'historia')+'.'+ext,o,md?'text/markdown':'text/plain');
@@ -1064,7 +1225,7 @@ function renderCatalog(items){
   const filtered=catalogCache
     .filter(item=>{
       if(!q)return true;
-      const hay=((item.name||'')+' '+(item.phys||'')+' '+(item.rel||'')+' '+(item.prompt||'')+' '+(item.author||'')).toLowerCase();
+      const hay=((item.name||'')+' '+(item.phys||'')+' '+(item.rel||'')+' '+(item.cast||'')+' '+(item.prompt||'')+' '+(item.author||'')).toLowerCase();
       return hay.includes(q);
     })
     .sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
@@ -1126,6 +1287,7 @@ function openCatalogPreview(item){
   if(item.phys)parts.push('APARIENCIA FÍSICA:\n'+item.phys);
   if(item.prompt)parts.push('PERSONALIDAD Y ESTILO:\n'+item.prompt);
   if(item.rel)parts.push('RELACIONES Y VÍNCULOS:\n'+item.rel);
+  if(item.cast)parts.push('PERSONAJES SECUNDARIOS:\n'+item.cast);
   if(item.pace)parts.push('RITMO Y LÍMITES:\n'+item.pace);
   if(item.world)parts.push('LOREBOOK / FICHA FIJA:\n'+item.world);
   if(item.greeting)parts.push('SALUDO INICIAL:\n'+item.greeting);
@@ -1140,6 +1302,7 @@ function openCustomizeImported(item){
     phys:item.phys||'',
     prompt:item.prompt||'',
     rel:item.rel||'',
+    cast:item.cast||'',
     greeting:item.greeting||'',
     examples:item.examples||'',
     pace:item.pace||'',
@@ -1147,7 +1310,7 @@ function openCustomizeImported(item){
     isNew:1
   };
   $('#dChTitle').textContent='Personalizar antes de bajar';
-  $('#cN').value=ec.name;$('#cF').value=ec.phys;$('#cP').value=ec.prompt;$('#cRel').value=ec.rel;$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
+  $('#cN').value=ec.name;$('#cF').value=ec.phys;$('#cP').value=ec.prompt;$('#cRel').value=ec.rel;$('#cCast').value=ec.cast;$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
   $('#chAv').innerHTML=av(ec.img,ec.name);
   $('#cShare').style.display='none';
   $('#cDel').style.display='none';
@@ -1173,13 +1336,13 @@ async function loadCatalog(){
     const data=await r.json();
     const items=data?Object.entries(data).map(([k,v])=>Object.assign({_key:k},v)):[];
     renderCatalog(items);
-  }catch(e){box.innerHTML='<p class="hint" style="grid-column:1/-1">No se pudo cargar el catálogo ('+esc(e.message)+'.</p>';}
+  }catch(e){box.innerHTML='<p class="hint" style="grid-column:1/-1">No se pudo cargar el catálogo ('+esc(e.message)+').</p>';}
 }
 async function publishChar(id){
   const h=ch(id);
   if(!h||!h.name)return toast('Ese personaje necesita un nombre.');
   const author=S.set.syncKey==='magda2026'?'Magda':'Fran';
-  const entry={id:h.id,name:h.name,img:h.img||'',phys:h.phys||'',prompt:h.prompt||'',rel:h.rel||'',greeting:h.greeting||'',examples:h.examples||'',pace:h.pace||'',world:h.world||'',author,updatedAt:Date.now()};
+  const entry={id:h.id,name:h.name,img:h.img||'',phys:h.phys||'',prompt:h.prompt||'',rel:h.rel||'',cast:h.cast||'',greeting:h.greeting||'',examples:h.examples||'',pace:h.pace||'',world:h.world||'',author,updatedAt:Date.now()};
   try{
     const r=await fetch(FB_URL.trim().replace(/\/+$/,'')+'/catalogo_personajes/'+encodeURIComponent(h.id)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
     if(!r.ok)throw new Error('HTTP '+r.status);
@@ -1223,6 +1386,7 @@ function stash(){S.set.keys[sp]=$('#sK').value.trim();S.set.model[sp]=$('#sM').v
 function openSet(){
   sp=S.set.prov;$('#sP').value=sp;$('#sT').value=S.set.temp;$('#sTv').textContent=S.set.temp;
   $('#sA').value=S.set.auto;$('#sW').value=S.set.win;$('#sSyncKey').value=S.set.syncKey||'';$('#syncMsg').textContent='';
+  $('#sInit').value=S.set.init||'alta';$('#sCast').value=S.set.castEvery==null?5:S.set.castEvery;
   fillSet();
   openDlg($('#dSet'));
 }
@@ -1247,9 +1411,9 @@ function importBackup(f){
 let ec,ep;
 function openCh(id,shareOnSave){
   shareAfterSave=!!shareOnSave;
-  ec=id?Object.assign({},ch(id)):{id:uid(),name:'',img:'',phys:'',prompt:'',rel:'',greeting:'',examples:'',pace:'',world:'',isNew:1};
+  ec=id?Object.assign({},ch(id)):{id:uid(),name:'',img:'',phys:'',prompt:'',rel:'',cast:'',greeting:'',examples:'',pace:'',world:'',isNew:1};
   $('#dChTitle').textContent=ec.isNew?'Nuevo personaje':'Personaje';
-  $('#cN').value=ec.name;$('#cF').value=ec.phys||'';$('#cP').value=ec.prompt;$('#cRel').value=ec.rel||'';$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
+  $('#cN').value=ec.name;$('#cF').value=ec.phys||'';$('#cP').value=ec.prompt;$('#cRel').value=ec.rel||'';$('#cCast').value=ec.cast||'';$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
   $('#chAv').innerHTML=av(ec.img,ec.name);$('#cShare').style.display=$('#cDel').style.display=ec.isNew?'none':'';openDlg($('#dCh'));
 }
 function openPe(id){
@@ -1289,18 +1453,31 @@ $('#bProfSave').onclick=()=>saveAll(true);
 $('#bProfLoad').onclick=()=>loadAll(true);
 $('#bSend').onclick=()=>{if(busy&&ctl)ctl.abort();else send()};
 $('#qClr').onclick=clearWritten;
+$('#bAdv').onclick=advance;
 $('#qU').onclick=()=>wrapSel('_');$('#qA').onclick=()=>wrapSel('*');$('#qQ').onclick=()=>wrapSel('"');
 $('#len').onchange=e=>{S.set.len=e.target.value;save()};
 $('#msgs').onclick=e=>{
   const b=e.target.closest('button');if(!b||busy)return;
-  if(b.dataset.g!==undefined)regen();
+  if(b.dataset.s!==undefined)swipe(+b.dataset.s);
+  else if(b.dataset.g!==undefined)regen();
+  else if(b.dataset.p!==undefined)pinMsg(+b.dataset.p);
   else if(b.dataset.e!==undefined)editMsg(+b.dataset.e);
   else if(b.dataset.d!==undefined&&confirm('¿Borrar este mensaje?'))delMsg(+b.dataset.d);
 };
 $('#cClose').onclick=()=>{shareAfterSave=false;closeDlg($('#dCh'))};
 $('#pClose').onclick=()=>closeDlg($('#dPe'));
 $('#edClose').onclick=()=>closeDlg($('#dEd'));
-$('#edSave').onclick=()=>{const v=$('#edT').value.trim();if(v){cur().msgs[ei].t=v;save();scheduleCloudSave();render()}closeDlg($('#dEd'))};
+$('#edSave').onclick=()=>{
+  const v=$('#edT').value.trim();
+  if(v){const m=cur().msgs[ei];m.t=v;if(m.alts)m.alts[m.ai==null?m.alts.length-1:m.ai]=v;save();scheduleCloudSave();render()}
+  closeDlg($('#dEd'));
+};
+$('#bMem').onclick=openMem;
+$('#bSum').onclick=()=>{storeMemFields();summarize(false,false)};
+$('#bSumFull').onclick=()=>{if(confirm('Se rehará la memoria leyendo la historia desde el principio. ¿Continuar?')){storeMemFields();summarize(false,true)}};
+$('#mSave').onclick=()=>{storeMemFields();scheduleCloudSave();$('#sumMsg').textContent='Memoria guardada.';toast('Memoria guardada.')};
+$('#mClose').onclick=()=>{storeMemFields();scheduleCloudSave();closeDlg($('#dMem'))};
+$('#xMd').onclick=()=>exportChat('md');$('#xTxt').onclick=()=>exportChat('txt');
 $('#inp').addEventListener('input',syncComposer);
 $('#inp').addEventListener('focus',syncComposer);
 $('#inp').addEventListener('blur',()=>setTimeout(syncComposer,80));
@@ -1309,7 +1486,7 @@ $('#chPick').onclick=()=>$('#chF').click();
 $('#chF').onchange=e=>{if(e.target.files[0])pic(e.target.files[0],d=>{ec.img=d;$('#chAv').innerHTML=av(d,ec.name)});e.target.value=''};
 $('#chRm').onclick=()=>{ec.img='';$('#chAv').innerHTML=av('',$('#cN').value)};
 function collectCh(){
-  Object.assign(ec,{name:$('#cN').value.trim()||'Personaje',phys:$('#cF').value.trim(),prompt:$('#cP').value.trim(),rel:$('#cRel').value.trim(),greeting:$('#cG').value.trim(),examples:$('#cE').value.trim(),pace:$('#cR').value.trim(),world:$('#cW').value.trim()});
+  Object.assign(ec,{name:$('#cN').value.trim()||'Personaje',phys:$('#cF').value.trim(),prompt:$('#cP').value.trim(),rel:$('#cRel').value.trim(),cast:$('#cCast').value.trim(),greeting:$('#cG').value.trim(),examples:$('#cE').value.trim(),pace:$('#cR').value.trim(),world:$('#cW').value.trim()});
 }
 $('#cSave').onclick=()=>{
   collectCh();
@@ -1338,6 +1515,7 @@ $('#bCloudSave').onclick=()=>saveAll(false);
 $('#bCloudLoad').onclick=()=>loadAll(false);
 $('#sSave').onclick=()=>{
   stash();S.set.prov=sp;S.set.temp=+$('#sT').value;S.set.auto=Math.max(0,+$('#sA').value||0);S.set.win=Math.max(6,+$('#sW').value||60);
+  S.set.init=$('#sInit').value;S.set.castEvery=Math.max(0,+$('#sCast').value||0);
   const k=($('#sSyncKey').value||'').trim();
   if(k && !PERFILES_PERMITIDOS[k]){toast('Clave de perfil no autorizada.');return;}
   S.set.syncKey=k;
@@ -1347,7 +1525,6 @@ $('#sExp').onclick=exportBackup;$('#sImp').onclick=()=>$('#sFile').click();
 $('#sFile').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''};
 
 $('#tm').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.theme=b.dataset.t;save();scheduleCloudSave();applyTheme()};
-document.addEventListener('click',e=>{document.querySelectorAll('.dd.open').forEach(d=>{if(!d.contains(e.target))d.classList.remove('open')})});
 
 const cvEl=$('#cropCv'),cp=new Map();
 cvEl.addEventListener('pointerdown',e=>{if(!cr)return;cvEl.setPointerCapture(e.pointerId);cp.set(e.pointerId,{x:e.clientX,y:e.clientY})});
@@ -1384,7 +1561,8 @@ $('#bMore').onclick=()=>{
   sheet('Opciones de la historia',[
     {label:'Renombrar historia',fn:renameChat},
     {label:'Cambiar mi Persona',sub:(pe(c.pid)||{}).name,fn:()=>pickPersona(true)},
-    {label:'Actualizar memoria con IA',fn:()=>summarize(false)},
+    {label:'Ver y editar la memoria',fn:openMem},
+    {label:'Actualizar memoria con IA',fn:()=>summarize(false,false)},
     {label:'Nueva historia con '+h.name,fn:()=>newChat(true)},
     {label:'Editar a '+h.name,fn:()=>openCh(h.id)},
     {label:'Exportar como .md',fn:()=>exportChat('md')},
