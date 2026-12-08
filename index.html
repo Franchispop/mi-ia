@@ -482,7 +482,7 @@ h2{margin:0 0 4px;font-size:17px}
     <h2>Mi Persona</h2>
     <div class="pr"><span id="peAv"></span><div class="btns" style="margin:0"><button id="pePick">Subir foto</button><button id="peRm">Quitar</button></div></div>
     <input type="file" id="peF" accept="image/*" hidden>
-    <label for="pN">Nombre</label><input id="pN" placeholder="Ej: Fran">
+    <label for="pN">Nombre</label><input id="pN" placeholder="Ej: Fran Muñoz">
     <label for="pF">Apariencia física y vestimenta habitual</label><textarea id="pF" rows="2" placeholder="Ej: 20 años, 1.60 m, contextura atlética..."></textarea>
     <label for="pD">Personalidad, carácter y forma de hablar</label><textarea id="pD" rows="3" placeholder="Ej: Determinada, competitiva, sarcástica..."></textarea>
     <label for="pB">Trasfondo, ocupación y relación con el personaje</label><textarea id="pB" rows="3" placeholder="Ej: Patinadora artística..."></textarea>
@@ -542,6 +542,12 @@ const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{
 let S=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.chats))return Object.assign(dflt(),d)}catch(e){}return dflt()})();
 let busy=false,ctl=null,tt,cloudTimer=null,catalogCache=[],previewItem=null,shareAfterSave=false;
 const ch=id=>S.chars.find(x=>x.id===id),pe=id=>S.pers.find(x=>x.id===id),cur=()=>S.chats.find(c=>c.id===S.cur);
+const firstName=p=>{
+  const raw=(p&&p.name||'').trim();
+  if(!raw)return 'Tú';
+  return raw.split(/\s+/)[0];
+};
+
 function authorLabel(k){
   if(k==='magda2026')return 'Magda';
   if(k==='esteban2026')return 'Esteban';
@@ -642,7 +648,7 @@ function boot(){
   save();render();
 }
 function applyGreeting(text,h,p){
-  return String(text||'').replace(/\{\{user\}\}/gi,p?p.name:'Tú').replace(/\{\{char\}\}/gi,h.name);
+  return String(text||'').replace(/\{\{user\}\}/gi,firstName(p)).replace(/\{\{char\}\}/gi,h.name);
 }
 function createChatWithGreeting(customGreeting,chosenPerId){
   const h=ch(S.char);if(!h)return;
