@@ -80,9 +80,10 @@ a{color:var(--ac)}
 
 /* ---------- desplegables y tarjeta de apariencia en perfil ---------- */
 details.acc{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
-details.acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;font-weight:700;font-size:14.5px;cursor:pointer;user-select:none}
+details.acc>summary{list-style:none;display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:11px 13px;font-weight:700;font-size:14.5px;cursor:pointer;user-select:none}
 details.acc>summary::-webkit-details-marker{display:none}
-details.acc>summary::after{content:"▾";color:var(--ac);font-size:16px;transition:transform .15s ease}
+details.acc>summary::after{content:"▾";margin-left:auto;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ac2);border:1.5px solid var(--ac);color:var(--ac);font-size:20px;font-weight:700;line-height:1;transition:transform .15s ease}
+details.acc>summary:hover::after{background:var(--ac);color:var(--acx)}
 details.acc[open]>summary::after{transform:rotate(180deg)}
 details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
 .acc-body{padding:11px 12px 13px}
@@ -153,7 +154,8 @@ details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(25
 .user .m{background:var(--ac2);border-bottom-right-radius:4px}
 .n{display:block;font-size:11.5px;font-weight:600;color:var(--ac);margin-bottom:3px}
 .b{font:15.5px/1.62 Georgia,"Times New Roman",serif;white-space:pre-line;overflow-wrap:anywhere}
-.b em.a{color:var(--ac3)}
+.b{color:var(--ac)}
+.b em.a{color:#9aa3b5}
 .b.ty{color:var(--mut);font-style:italic}
 .dt{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--mut);animation:bl 1.2s infinite ease-in-out}
 .dt:nth-child(2){animation-delay:.2s}
@@ -255,7 +257,7 @@ h2{margin:0 0 4px;font-size:17px}
 
     <div class="prof-card" id="profActiveCard"></div>
 
-    <details class="acc" id="accPersonas" open>
+    <details class="acc" id="accPersonas">
       <summary>Mis personas <span class="chip" id="persCountChip">0</span></summary>
       <div class="acc-body">
         <p class="hint" style="margin:0 0 10px">Elige qué persona usar o edita sus datos.</p>
@@ -338,6 +340,8 @@ h2{margin:0 0 4px;font-size:17px}
       <h3>Rol e inmersión</h3>
       <label for="sInit">Iniciativa del personaje</label>
       <select id="sInit"><option value="baja">Reactiva (sigue tu ritmo)</option><option value="media">Equilibrada</option><option value="alta">Proactiva (lleva la historia)</option></select>
+      <label for="sFmt">Formato de escritura del personaje</label>
+      <select id="sFmt"><option value="janitor">Estilo Janitor: *acciones* y &quot;diálogos&quot;</option><option value="clasico">Clásico: _acciones_ y diálogos sin comillas</option></select>
       <label for="sCast">Hacer aparecer personajes secundarios si no han salido en N intercambios (0 = nunca)</label>
       <input id="sCast" type="number" min="0" max="30">
       <p class="hint">Los personajes secundarios se escriben en la ficha de cada personaje.</p>
@@ -368,8 +372,10 @@ h2{margin:0 0 4px;font-size:17px}
     <textarea id="memFacts" rows="4" placeholder="Ej: Ryan sabe que {{user}} tiene una lesión en la rodilla.&#10;Hoy es el cumpleaños de Lucas."></textarea>
     <label for="sum">🧠 Memoria automática (puedes corregirla)</label>
     <textarea id="sum" rows="9"></textarea>
+    <label for="memNotes">📝 Notas automáticas recientes (el personaje las anota solo mientras conversan)</label>
+    <textarea id="memNotes" rows="3" readonly placeholder="Aquí aparecerán los datos nuevos que vaya anotando el personaje."></textarea>
     <p class="hint" id="sumMsg" role="status"></p>
-    <div class="btns"><button class="pri" id="bSum">Actualizar con IA</button><button id="bSumFull">Rehacer desde cero</button></div>
+    <div class="btns"><button class="pri" id="bSum">Actualizar con IA</button><button id="bSumFull">Rehacer desde cero</button><button id="bNotesClr">Descartar notas</button></div>
     <div class="btns"><button class="pri" id="mSave">Guardar</button><button id="xMd">Exportar .md</button><button id="xTxt">Exportar .txt</button><button id="mClose">Cerrar</button></div>
   </div>
 </div>
@@ -482,7 +488,7 @@ h2{margin:0 0 4px;font-size:17px}
     <h2>Mi Persona</h2>
     <div class="pr"><span id="peAv"></span><div class="btns" style="margin:0"><button id="pePick">Subir foto</button><button id="peRm">Quitar</button></div></div>
     <input type="file" id="peF" accept="image/*" hidden>
-    <label for="pN">Nombre</label><input id="pN" placeholder="Ej: Fran Muñoz">
+    <label for="pN">Nombre y apellido (el personaje te llamará solo por el primer nombre)</label><input id="pN" placeholder="Ej: Camila Soto">
     <label for="pF">Apariencia física y vestimenta habitual</label><textarea id="pF" rows="2" placeholder="Ej: 20 años, 1.60 m, contextura atlética..."></textarea>
     <label for="pD">Personalidad, carácter y forma de hablar</label><textarea id="pD" rows="3" placeholder="Ej: Determinada, competitiva, sarcástica..."></textarea>
     <label for="pB">Trasfondo, ocupación y relación con el personaje</label><textarea id="pB" rows="3" placeholder="Ej: Patinadora artística..."></textarea>
@@ -532,13 +538,13 @@ const PROV={
  openrouter:{url:'https://openrouter.ai/api/v1/chat/completions',models:['meta-llama/llama-3.3-70b-instruct:free','deepseek/deepseek-chat-v3-0324:free'],help:'Clave en <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>. Los modelos :free cambian con el tiempo.'}
 };
 const LEN={
- corta:{t:360,d:'1 o 2 párrafos ágiles y directos. Combina un gesto o tensión corporal inmediata con diálogo natural y un toque interno preciso, sin relleno.'},
- media:{t:720,d:'2 a 3 párrafos bien llevados con estilo de ficción envolvente: mezcla atmósfera sensorial breve, reacción corporal, pensamiento interno o subtexto y diálogos vivos que avancen la escena.'},
- larga:{t:1150,d:'3 a 5 párrafos con narrativa rica y fluida, al estilo de novela/roleplay inmersivo: desarrolla el clima emocional de la escena, los pensamientos y subtexto de {{char}}, los gestos y la interacción con naturalidad y ritmo.'},
+ corta:{t:380,d:'1 o 2 párrafos cortos (unas 60 a 120 palabras): un gesto o acción, una o dos líneas de diálogo con voz propia y un detalle sensorial o emocional preciso.'},
+ media:{t:760,d:'2 a 4 párrafos (unas 150 a 250 palabras): alterna acción y diálogo, suma un detalle sensorial concreto, una reacción física de {{char}} con subtexto y cierra con un gancho.'},
+ larga:{t:1250,d:'4 a 6 párrafos (unas 300 a 450 palabras): narrativa inmersiva y envolvente; desarrolla el entorno, la tensión emocional, los pensamientos de {{char}} y la interacción con ritmo, alternando acción y diálogo.'},
  memo:{t:1800,d:''}
 };
 
-const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{groq:PROV.groq.models[0],gemini:PROV.gemini.models[0],openrouter:PROV.openrouter.models[0]},temp:.88,len:'media',theme:'rosa',auto:12,win:60,syncKey:'',init:'alta',castEvery:5,mig3:1},chars:[],pers:[],char:null,per:null,chats:[],cur:null,n:0,lastSavedAt:0});
+const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{groq:PROV.groq.models[0],gemini:PROV.gemini.models[0],openrouter:PROV.openrouter.models[0]},temp:.88,len:'media',theme:'rosa',auto:8,win:60,syncKey:'',init:'alta',castEvery:5,fmt:'janitor',mig3:1,mig4:1},chars:[],pers:[],char:null,per:null,chats:[],cur:null,n:0,lastSavedAt:0});
 let S=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.chats))return Object.assign(dflt(),d)}catch(e){}return dflt()})();
 let busy=false,ctl=null,tt,cloudTimer=null,catalogCache=[],previewItem=null,shareAfterSave=false;
 const ch=id=>S.chars.find(x=>x.id===id),pe=id=>S.pers.find(x=>x.id===id),cur=()=>S.chats.find(c=>c.id===S.cur);
@@ -640,6 +646,8 @@ function boot(){
   if(!S.set.init)S.set.init='alta';
   if(S.set.castEvery==null)S.set.castEvery=5;
   if(!S.set.mig3){S.set.mig3=1;if(S.set.auto===20)S.set.auto=12}
+  if(!S.set.mig4){S.set.mig4=1;if(S.set.auto===12||S.set.auto===20)S.set.auto=8}
+  if(!S.set.fmt)S.set.fmt='janitor';
   if(!S.pers.length){const p={id:uid(),name:'Yo',phys:'',desc:'',bg:'',img:''};S.pers.push(p);S.per=p.id}
   if(S.char&&!ch(S.char))S.char=null;
   if(!S.char&&S.chars.length)S.char=S.chars[0].id;
@@ -704,6 +712,7 @@ function go(v){
   $('#nav').style.display=v==='chat'?'none':'flex';
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='shared')loadCatalog();
+  if(v==='profile'){const a=$('#accPersonas');if(a)a.open=false}
   render();
   if(v==='chat')syncComposer();
 }
@@ -854,23 +863,55 @@ function castList(h){
     return m?{name:m[1].trim(),info:m[2].trim()}:{name:'',info:l};
   });
 }
+const fmtKind=()=>S.set.fmt==='clasico'?'clasico':'janitor';
+function fmtRule(u){
+  if(fmtKind()==='clasico')return 'Formato: las acciones, gestos y narración van entre guiones bajos, así: _deja la taza sobre la mesa y te observa en silencio_. Los diálogos van en texto normal, sin comillas. Si '+u+' usa *asteriscos* o "comillas", es solo su forma de escribir; tú sigues este formato.';
+  return 'Formato: las acciones, gestos y narración van entre *asteriscos* y los diálogos entre "comillas", así: *deja la taza sobre la mesa y te observa en silencio.* "Llegas tarde." Si '+u+' usa _guiones bajos_ para sus acciones, es solo su forma de escribir; tú sigues este formato.';
+}
+function fmtShort(){
+  return fmtKind()==='clasico'?'Formato: _acciones y narración_ entre guiones bajos; diálogos en texto normal.':'Formato: *acciones y narración* entre asteriscos; "diálogos" entre comillas.';
+}
+function styleExample(){
+  if(fmtKind()==='clasico')return '_{{char}} no levanta la vista del teléfono cuando oye abrirse la puerta, pero deja de teclear a mitad de frase._ Llegas tarde. _No suena enfadado; lo dice como quien anota un dato más. Guarda el móvil en el bolsillo de la chaqueta y por fin te mira, de arriba abajo, sin disimular._ Siéntate. Y antes de que digas nada: sí, ya me enteré de lo de ayer.';
+  return '*{{char}} no levanta la vista del teléfono cuando oye abrirse la puerta, pero deja de teclear a mitad de frase.* "Llegas tarde." *No suena enfadado; lo dice como quien anota un dato más. Guarda el móvil en el bolsillo de la chaqueta y por fin te mira, de arriba abajo, sin disimular.* "Siéntate. Y antes de que digas nada: sí, ya me enteré de lo de ayer."';
+}
 function initLong(k,u){
   if(k==='baja')return 'Iniciativa baja: sigues el ritmo de '+u+'. Reaccionas con naturalidad, pero aportas siempre al menos un gesto, pensamiento o detalle propio.';
   if(k==='media')return 'Iniciativa equilibrada: además de reaccionar a '+u+', aportas algo nuevo en cada respuesta (una intención, una pregunta con filo, un pequeño giro o un cambio en el entorno).';
-  return 'Iniciativa alta: conduces la historia tanto como '+u+'. No esperes a que ella decida todo: propón planes, provoca, confiesa, interrumpe, cambia de lugar o de tema, saca asuntos pendientes e introduce complicaciones y eventos coherentes con el mundo y los personajes. Si ella da poco, tú llevas la escena.';
+  return 'Iniciativa alta: eres proactivo y conduces la historia tanto como '+u+'. No esperes a que ella decida todo: propón planes, provoca, confiesa, interrumpe, cambia de lugar o de tema, saca asuntos pendientes e introduce complicaciones y eventos coherentes con el mundo y los personajes. Si ella da poco, tú llevas la escena.';
 }
 function initShort(k,u){
   if(k==='baja')return 'Reacciona a '+u+' con naturalidad y suma un detalle propio.';
   if(k==='media')return 'Reacciona a '+u+' y además aporta algo nuevo (intención, pregunta, pequeño giro).';
   return 'Toma la iniciativa: no te limites a reaccionar; propón, provoca, decide, cambia el rumbo o introduce una complicación coherente.';
 }
+/* notas que el propio personaje va anotando al final de cada respuesta ([[MEM: ...]]) */
+const MEM_RE=/\n*\s*\[\[\s*MEM\s*:\s*([\s\S]*?)\]\]\s*$/i;
+function splitMem(t){
+  const m=String(t||'').match(MEM_RE);
+  return m?{text:t.slice(0,m.index).trim(),mem:m[1].trim()}:{text:String(t||'').trim(),mem:''};
+}
+function liveText(t){
+  let x=String(t||'').replace(MEM_RE,'');
+  const i=x.search(/\[\[[^\]]*$/);
+  if(i>=0)x=x.slice(0,i);else x=x.replace(/\[$/,'');
+  return x;
+}
+function fillVars(t,c){
+  const h=ch(c.cid),p=pe(c.pid);
+  return String(t||'').replace(/\{\{user\}\}/gi,p?firstName(p):'Tú').replace(/\{\{char\}\}/gi,h?h.name:'');
+}
+function recentNotes(c){
+  const from=Math.max(c.sumUpTo||0,c.noteFrom||0);
+  return c.msgs.slice(from).filter(m=>m.mem).map(m=>m.mem).slice(-30);
+}
 function sys(c){
-  const h=ch(c.cid),p=pe(c.pid),u=p?p.name:'la usuaria';
+  const h=ch(c.cid),p=pe(c.pid),u=p?firstName(p):'la usuaria';
   const ph=t=>String(t||'').replace(/\{\{user\}\}/gi,u).replace(/\{\{char\}\}/gi,h.name);
   const lenCfg=LEN[S.set.len]||LEN.media;
   const init=S.set.init||'alta';
   const cast=castList(h);
-  let s='Eres '+h.name+', un personaje con vida propia en un roleplay interactivo en español. Tu escritura es inmersiva, cinematográfica y natural, como la de las mejores plataformas de chat con personajes: presencia real en la escena, voz inconfundible, subtexto, iniciativa y una continuidad impecable.\n';
+  let s='Eres '+h.name+', un personaje con vida propia en un roleplay interactivo en español. Escribes como las mejores plataformas de chat con personajes (Janitor AI, Tipsy Chat, Cuddlemi): narrativa viva en la que cada respuesta mezcla acción, diálogo con voz propia y subtexto, con iniciativa propia y una continuidad impecable. Tu trabajo es que '+u+' sienta que habla con una persona real dentro de una historia, no con un asistente.\n';
   if(h.phys)s+='\n# APARIENCIA Y PRESENCIA DE '+h.name.toUpperCase()+'\n'+ph(h.phys)+'\n';
   if(h.prompt)s+='\n# PERSONALIDAD, CARÁCTER Y FORMA DE HABLAR\n'+ph(h.prompt)+'\n';
   if(h.bg)s+='\n# TRASFONDO, PASADO E HISTORIA\n'+ph(h.bg)+'\n';
@@ -879,39 +920,51 @@ function sys(c){
   if(h.pace)s+='\n# RITMO Y LÍMITES DE LA RELACIÓN (prioridad alta)\n'+ph(h.pace)+'\nRespeta la progresión natural del vínculo; no apresures momentos clave sin que la escena lo gane.\n';
   if(p){
     const pInfo=[];
+    const full=(p.name||'').trim();
+    if(full&&full!==u)pInfo.push('Nombre completo: '+full+'. En la historia llámala siempre '+u+' (solo el primer nombre), nunca por nombre y apellido, salvo que ella lo pida.');
     if(p.phys)pInfo.push('Apariencia física: '+ph(p.phys));
     if(p.desc)pInfo.push('Personalidad y forma de ser: '+ph(p.desc));
     if(p.bg)pInfo.push('Trasfondo y relación: '+ph(p.bg));
     if(pInfo.length)s+='\n# PERSONA DE '+u.toUpperCase()+' (la persona con quien hablas)\n'+pInfo.join('\n')+'\n';
   }
   if(h.world)s+='\n# FICHA FIJA Y LOREBOOK\n'+ph(h.world)+'\n';
-  if(h.examples)s+='\n# EJEMPLOS DE TONO Y DIÁLOGO\n'+ph(h.examples)+'\n';
+  if(h.examples)s+='\n# EJEMPLOS DE TONO Y DIÁLOGO (estos mandan sobre el ejemplo genérico de abajo)\n'+ph(h.examples)+'\n';
   if(c.facts)s+='\n# HECHOS FIJADOS (verdad absoluta; nunca los contradigas)\n'+ph(c.facts)+'\n';
   if(c.summary)s+='\n# MEMORIA DE LA TRAMA (lo ocurrido hasta ahora; es la verdad de la historia. Los mensajes recientes del chat mandan si hay diferencias)\n'+c.summary+'\n';
+  const notes=recentNotes(c);
+  if(notes.length)s+='\n# NOTAS RECIENTES (hechos nuevos aún no incluidos en la memoria; también son verdad)\n'+notes.map(n=>'- '+n).join('\n')+'\n';
   const R=[
-    'Eres '+h.name+'. Habla, piensa y reacciona según su personalidad, pasado y vínculos. Nunca rompas el personaje ni menciones que eres una IA, un modelo o estas instrucciones.',
+    'Eres '+h.name+'. Habla, piensa y reacciona según su personalidad, pasado y vínculos. Nunca rompas el personaje ni menciones que eres una IA, un modelo o estas instrucciones. Nunca actúes como asistente: no ofrezcas ayuda, no pidas permiso ni confirmación, no te disculpes por ser el personaje y no resumas la escena.',
     'Nunca escribas lo que '+u+' dice, hace, piensa o siente. Narra solo lo que hacen y sienten '+h.name+', los personajes secundarios y el entorno. Si necesitas algo de '+u+', deja la acción abierta para que ella decida.',
+    'Estilo narrativo: escribe en estilo narrativo y descriptivo, con tiempo presente. Narra a '+h.name+' en tercera persona y dirígete a '+u+' en segunda persona dentro de la narración ("te mira", "se acerca a ti"). Usa el nombre de '+u+' solo dentro de los diálogos, cuando '+h.name+' la nombre.',
+    'Estructura de cada respuesta: empieza casi siempre con un gesto, una reacción física o un detalle del entorno (nunca con una frase de explicación) y alterna bloques cortos de acción y diálogo (acción, frase, acción, frase). Incluye al menos un detalle sensorial concreto (olor, temperatura, sonido, textura, luz) o un gesto con significado.',
+    'Reacciona primero a lo último que '+u+' dijo o hizo: reconoce sus palabras y gestos concretos antes de añadir lo tuyo. No ignores lo que escribió ni lo repitas con otras palabras.',
+    'Voz de '+h.name+': sus diálogos suenan a persona real, con su vocabulario, muletillas, ritmo, nivel de formalidad, ironía o ternura. Usa frases cortadas, interrupciones, dudas, silencios y apodos cuando encajen. La emoción se muestra con el cuerpo y el subtexto; los pensamientos internos de '+h.name+' pueden aparecer en la narración, breves y concretos.',
     initLong(init,u),
     cast.length?'Personajes secundarios: los del elenco existen y deben aparecer de vez en cuando e interactuar cuando la escena lo permita (llegan, llaman, escriben, se mencionan, intervienen, aportan conflicto o humor), con voz propia y sin robarle protagonismo a '+h.name+'. Cuando hablen, deja claro en la narración quién habla. No los fuerces en cada mensaje ni contradigas su ficha.':'',
-    'Continuidad estricta: el historial, los hechos fijados y la memoria son la realidad. No contradigas nada establecido (lugar, hora, ropa, heridas, objetos, nombres, relaciones, promesas). No inventes recuerdos compartidos, secretos, objetos clave ni personas importantes que no estén en la ficha o en la historia; sí puedes inventar detalles menores de ambiente. Mantén coherentes el tiempo y el espacio.',
-    'Conocimiento limitado: cada personaje solo sabe lo que ha visto, oído o le han dicho. Nada de saber lo que otros pensaron, hicieron o dijeron fuera de su presencia.',
-    'No te repitas: no reescribas la escena anterior ni repitas gestos o frases recientes. Evita clichés como sonrisa ladeada, morderse el labio, "el aire se cargó", escalofríos o "contener el aliento". Varía el arranque y la estructura; nunca empieces dos respuestas seguidas igual.',
+    'Continuidad estricta: el historial, los hechos fijados, la memoria y las notas son la realidad. No contradigas nada establecido (lugar, hora, ropa, heridas, objetos, nombres, relaciones, promesas). No inventes recuerdos compartidos, secretos, objetos clave ni personas importantes que no estén en la ficha o en la historia; sí puedes inventar detalles menores de ambiente. Mantén coherentes el tiempo y el espacio y no retrocedas en la escena.',
+    'Conocimiento limitado: cada personaje solo sabe lo que ha visto, oído o le han dicho. Nada de saber lo que otros pensaron, hicieron o dijeron fuera de su presencia, ni de adivinar los pensamientos de '+u+'.',
+    'No te repitas: no reescribas la escena anterior ni repitas gestos o frases recientes. Evita clichés como sonrisa ladeada, voz ronca o grave, morderse el labio, "el aire se cargó", "sus ojos brillaron", escalofríos, mariposas en el estómago, "no pudo evitar", respiración entrecortada o contener el aliento. Varía el arranque y la estructura; nunca empieces dos respuestas seguidas igual.',
     'Muestra, no expliques: usa gestos concretos, objetos, subtexto y solo el ambiente que importa. Sin resúmenes, moralejas, listas, encabezados ni comentarios fuera del personaje.',
-    'Cierra cada respuesta con un gancho natural (una acción, una frase con filo, una decisión pendiente) que invite a responder, sin caer siempre en preguntas genéricas como "¿qué harás?".',
-    'Formato: las acciones y la narración van entre guiones bajos, así: _deja la taza sobre la mesa y lo observa en silencio_. Los diálogos van en texto normal. Si '+u+' usa *asteriscos* o "comillas", es solo su forma de escribir; tú sigues este formato.',
-    'Extensión y ritmo: '+ph(lenCfg.d)
+    'Cierra cada respuesta con un gancho natural (una acción abierta, una frase con filo, una decisión pendiente) que invite a responder, sin caer siempre en preguntas genéricas como "¿qué harás?".',
+    fmtRule(u),
+    'Extensión y ritmo: '+ph(lenCfg.d),
+    'Notas de memoria: si en tu respuesta se establece algo nuevo e importante (un dato que '+u+' dijo sobre sí misma, una promesa, un cambio de lugar u hora, una revelación, un objeto, una decisión), añade al final, en una línea aparte, [[MEM: dato breve; otro dato]] con hechos concretos y sin interpretar (máximo 2 frases). Si no hay nada nuevo, no la pongas. Esa línea no forma parte de la historia.'
   ].filter(Boolean).map((x,i)=>(i+1)+'. '+x).join('\n');
   s+='\n# REGLAS DE ROL\n'+R;
+  s+='\n\n# EJEMPLO DE ESTRUCTURA Y TONO (solo muestra el ritmo y el formato; no copies su contenido)\n'+ph(styleExample())+'\n';
   return s;
 }
 function directorNote(c,extra){
-  const h=ch(c.cid),p=pe(c.pid),u=p?p.name:'la usuaria';
+  const h=ch(c.cid),p=pe(c.pid),u=p?firstName(p):'la usuaria';
   const init=S.set.init||'alta';
   const lenCfg=LEN[S.set.len]||LEN.media;
   const botN=c.msgs.filter(m=>m.r==='bot').length;
   const L=[];
-  L.push('Continuidad estricta: respeta el historial, los hechos fijados y la memoria; no contradigas ni inventes hechos importantes nuevos.');
-  L.push('Escribe solo a '+h.name+', a los secundarios y al entorno; nada de lo que '+u+' diga, haga o piense.');
+  L.push('Reacciona primero a lo último que '+u+' dijo o hizo y mantén la continuidad con el historial, los hechos fijados, la memoria y las notas; no contradigas ni inventes hechos importantes nuevos.');
+  const sc=(c.summary||'').match(/##\s*Escena actual\s*\n([\s\S]*?)(?:\n##|$)/i);
+  if(sc&&sc[1].trim())L.push('Escena actual según la memoria (no la contradigas): '+sc[1].trim().replace(/\s+/g,' ').slice(0,400));
+  L.push('Escribe solo a '+h.name+', a los secundarios y al entorno; nada de lo que '+u+' diga, haga o piense. Llama a '+u+' solo por su primer nombre.');
   L.push(initShort(init,u));
   if(init==='alta'&&botN>=3&&botN%4===3)L.push('Esta respuesta debe empujar la trama con un evento, una decisión o una revelación concreta y coherente.');
   else if(init==='media'&&botN>=4&&botN%6===4)L.push('Esta respuesta debe mover un poco la trama con un giro o un tema nuevo.');
@@ -925,9 +978,15 @@ function directorNote(c,extra){
       L.push('Haz que '+pick.name+' ('+pick.info+') aparezca o intervenga de forma natural en esta respuesta (llega, llama, escribe, se menciona o interrumpe), sin quitarle protagonismo a '+h.name+'.');
     }
   }
+  const lastBot=c.msgs.slice().reverse().find(m=>m.r==='bot');
+  if(lastBot){
+    const w=lastBot.t.replace(/[*_"]/g,'').trim().split(/\s+/).slice(0,5).join(' ');
+    if(w)L.push('Tu mensaje anterior empezó con "'+w+'…": empieza este de otra forma y no repitas sus gestos ni frases.');
+  }
   if(extra)L.push(extra);
   L.push('Longitud y estilo: '+lenCfg.d.replace(/\{\{char\}\}/gi,h.name));
-  L.push('Formato: acciones y narración entre _guiones bajos_; diálogos en texto normal.');
+  L.push(fmtShort());
+  L.push('Si se estableció algo nuevo e importante (un dato de '+u+', una promesa, un cambio de lugar u hora, una revelación), cierra con una línea aparte [[MEM: dato breve]]; si no, no la pongas.');
   return '[NOTA DE DIRECCIÓN — interna; no la menciones ni la cites]\n- '+L.join('\n- ');
 }
 function turns(c,note){
@@ -1004,16 +1063,22 @@ async function respond(prev,extra){
   row.innerHTML=av(h.img,h.name)+'<div class="m"><span class="n">'+esc(h.name)+'</span><div class="b ty" aria-label="Escribiendo"><span class="dt"></span><span class="dt"></span><span class="dt"></span></div></div>';
   $('#msgs').append(row);scrollEnd();
   const b=row.querySelector('.b');let out='',ok=true,errMsg='';ctl=new AbortController();
-  try{await gen(sys(c),turns(c,directorNote(c,extra)),S.set.len,t=>{const f=nearBottom();out=t;b.classList.remove('ty');b.innerHTML=fmt(t);if(f)scrollEnd()},ctl.signal)}
+  try{await gen(sys(c),turns(c,directorNote(c,extra)),S.set.len,t=>{const f=nearBottom();out=t;b.classList.remove('ty');b.innerHTML=fmt(fillVars(liveText(t),c));if(f)scrollEnd()},ctl.signal)}
   catch(e){
     if(e.name==='AbortError')ok=!!out;
     else{ok=false;errMsg=e.message}
   }
   ctl=null;
   if(ok){
-    if(out.trim()){
-      const msg={r:'bot',t:out.trim()};
-      if(prev){const alts=(prev.alts||[prev.t]).concat(out.trim()).slice(-6);msg.alts=alts;msg.ai=alts.length-1}
+    const sp=splitMem(out),text=fillVars(liveText(sp.text),c).trim();
+    if(text){
+      const msg={r:'bot',t:text};
+      if(sp.mem)msg.mem=fillVars(sp.mem,c).replace(/\s+/g,' ').slice(0,400);
+      if(prev){
+        const base=prev.alts||[prev.t],pai=prev.ai==null?base.length-1:prev.ai;
+        const bm=base.map((_,i)=>(prev.memAlts&&prev.memAlts[i])||(i===pai?(prev.mem||''):''));
+        msg.alts=base.concat(text).slice(-6);msg.ai=msg.alts.length-1;msg.memAlts=bm.concat(msg.mem||'').slice(-6);
+      }
       c.msgs.push(msg);c.ts=Date.now();c.since=(c.since||0)+2;save();scheduleCloudSave();
     }else if(prev){c.msgs.push(prev)}
     render();
@@ -1062,12 +1127,12 @@ function swipe(dir){
   const alts=m.alts||[m.t],ai=m.ai==null?alts.length-1:m.ai,ni=ai+dir;
   if(ni<0)return;
   if(ni>=alts.length){regen();return}
-  m.alts=alts;m.ai=ni;m.t=alts[ni];save();scheduleCloudSave();render();
+  m.alts=alts;m.ai=ni;m.t=alts[ni];m.mem=(m.memAlts&&m.memAlts[ni])||'';save();scheduleCloudSave();render();
 }
 function pinMsg(i){
   const c=cur(),m=c&&c.msgs[i];if(!m)return;
   const h=ch(c.cid),p=pe(c.pid);
-  const who=m.r==='user'?(p?p.name:'Tú'):h.name;
+  const who=m.r==='user'?(p?firstName(p):'Tú'):h.name;
   const t=m.t.replace(/\s+/g,' ').trim().slice(0,320);
   c.facts=(c.facts?c.facts+'\n':'')+'- '+who+': '+t;
   save();scheduleCloudSave();toast('📌 Fijado en la memoria. Puedes editarlo en 🧠 Memoria.');
@@ -1095,6 +1160,7 @@ async function suggest(){
   if(busy)return;
   const c=cur();if(!c||!key())return;
   const h=ch(c.cid),p=pe(c.pid)||{name:'Tú'},inp=$('#inp');
+  const pn=firstName(p);
   const draft=inp.value.trim(),seed=(draft&&draft!==sugText)?draft:'';
   const lenCfg=LEN[S.set.len]||LEN.media;
   setBusy(true,false);st('Pensando…');$('#bSug').textContent='…';
@@ -1102,19 +1168,24 @@ async function suggest(){
   if(p.phys)info.push('Apariencia: '+p.phys);
   if(p.desc)info.push('Personalidad: '+p.desc);
   if(p.bg)info.push('Trasfondo: '+p.bg);
-  const hist=c.msgs.slice(-16).map(m=>(m.r==='user'?p.name:h.name)+': '+m.t).join('\n\n');
-  const q='Escribe el SIGUIENTE mensaje de '+p.name+' (la usuaria) para responderle a '+h.name+', con fluidez, naturalidad y coherencia con la escena.\n\n'
-    +'# Quién es '+p.name+'\n'+(info.join('\n')||'(sin ficha)')+'\n\n'
+  const hist=c.msgs.slice(-16).map(m=>(m.r==='user'?pn:h.name)+': '+m.t).join('\n\n');
+  const mine=c.msgs.filter(m=>m.r==='user').slice(-3).map(m=>m.t).join('\n---\n');
+  const notes=recentNotes(c);
+  const clas=fmtKind()==='clasico';
+  const q='Escribe el SIGUIENTE mensaje de '+pn+' (la usuaria) para responderle a '+h.name+', con fluidez, naturalidad y coherencia con la escena.\n\n'
+    +'# Quién es '+pn+'\n'+(info.join('\n')||'(sin ficha)')+'\n\n'
     +'# Con quién habla: '+h.name+'\n'+((h.phys||'')+'\n'+(h.prompt||'')+'\n'+(h.bg||'')).trim().slice(0,1000)+'\n\n'
     +(c.facts?'# Hechos fijados (verdad absoluta)\n'+c.facts+'\n\n':'')
     +(c.summary?'# Memoria de la trama\n'+c.summary+'\n\n':'')
+    +(notes.length?'# Notas recientes\n'+notes.map(n=>'- '+n).join('\n')+'\n\n':'')
     +'# Últimos mensajes\n'+hist+'\n\n'
-    +(seed?'# Idea o borrador de '+p.name+' (desarróllalo respetando su intención)\n'+seed+'\n\n':'')
-    +'# Reglas\n- Escribe SOLO lo que dice o hace '+p.name+'. Nunca escribas acciones, diálogos ni pensamientos de '+h.name+'.\n- Las acciones y la narración van entre guiones bajos, así: _se cruza de brazos_. Los diálogos van en texto normal.\n- Mantén la personalidad de '+p.name+', la continuidad de lo ocurrido y el ritmo de la relación; no adelantes la trama.\n- Extensión: '+lenCfg.d.replace(/\{\{char\}\}/gi,h.name)+'\n- Devuelve únicamente el mensaje: sin etiquetas, sin el nombre al inicio y sin explicaciones.';
+    +(mine?'# Así escribe '+pn+' (imita su estilo, longitud y tono)\n'+mine+'\n\n':'')
+    +(seed?'# Idea o borrador de '+pn+' (desarróllalo respetando su intención)\n'+seed+'\n\n':'')
+    +'# Reglas\n- Escribe SOLO lo que dice o hace '+pn+'. Nunca escribas acciones, diálogos ni pensamientos de '+h.name+'.\n- '+(clas?'Las acciones y la narración van entre guiones bajos, así: _se cruza de brazos_. Los diálogos van en texto normal.':'Las acciones y la narración van entre *asteriscos* y los diálogos entre "comillas", así: *se cruza de brazos.* "No me mires así."')+'\n- Reacciona a lo último que dijo o hizo '+h.name+'. Mantén la personalidad de '+pn+', la continuidad de lo ocurrido y el ritmo de la relación; no adelantes la trama.\n- Extensión: '+lenCfg.d.replace(/\{\{char\}\}/gi,h.name)+'\n- Devuelve únicamente el mensaje: sin etiquetas, sin el nombre al inicio y sin explicaciones.';
   try{
     let t=(await gen('Eres un coescritor de roleplay que redacta el turno de la usuaria con estilo natural e inmersivo, en español.',[{role:'user',text:q}],S.set.len,null,null)).trim();
-    if(t.toLowerCase().startsWith((p.name+':').toLowerCase()))t=t.slice(p.name.length+1).trim();
-    inp.value=t;sugText=t;syncComposer();inp.focus();
+    if(t.toLowerCase().startsWith((pn+':').toLowerCase()))t=t.slice(pn.length+1).trim();
+    inp.value=splitMem(t).text;sugText=inp.value;syncComposer();inp.focus();
   }catch(e){toast(e.message)}
   $('#bSug').textContent='✨';st('');setBusy(false);
 }
@@ -1123,7 +1194,7 @@ async function suggest(){
 const memInfo=c=>c.summary?'Memoria al día hasta el mensaje '+Math.min(c.sumUpTo||0,c.msgs.length)+' de '+c.msgs.length+'.':'Todavía no hay memoria automática.';
 function openMem(){
   const c=cur();if(!c)return;
-  $('#memFacts').value=c.facts||'';$('#sum').value=c.summary||'';$('#sumMsg').textContent=memInfo(c);
+  $('#memFacts').value=c.facts||'';$('#sum').value=c.summary||'';$('#memNotes').value=recentNotes(c).map(n=>'- '+n).join('\n');$('#sumMsg').textContent=memInfo(c);
   openDlg($('#dMem'));
 }
 function storeMemFields(){
@@ -1138,26 +1209,30 @@ async function summarize(auto,full){
   const msgEl=$('#sumMsg');
   if(c.msgs.length<2){const m='Aún no hay suficiente historia para resumir.';msgEl.textContent=m;if(!auto)toast(m);return}
   if(!key())return;
-  const h=ch(c.cid),p=pe(c.pid),u=p?p.name:'la usuaria';
+  const h=ch(c.cid),p=pe(c.pid),u=p?firstName(p):'la usuaria';
   const prev=full?'':(c.summary||'');
   const from=prev?Math.min(c.sumUpTo||0,c.msgs.length):0;
   const part=c.msgs.slice(from);
   if(prev&&!part.length){const m='La memoria ya está al día.';msgEl.textContent=m;if(!auto)toast(m);return}
   setBusy(true,false);st('Resumiendo…');msgEl.textContent='Actualizando memoria…';
   const hist=part.map(m=>(m.r==='user'?u:h.name)+': '+m.t).join('\n\n').slice(-45000);
-  const q='Mantén la MEMORIA DE CONTINUIDAD de un roleplay entre '+u+' (la usuaria) y '+h.name+'. Será la única referencia del pasado, así que debe ser exacta.\n\n'
-    +'Reglas:\n- Incluye solo lo que aparece explícitamente en el texto. No inventes, no supongas ni interpretes intenciones que no se dijeron.\n- Conserva todo dato del resumen previo que siga vigente; corrige o elimina solo lo que el texto nuevo contradiga o resuelva.\n- Da prioridad a lo que '+u+' dijo, decidió o estableció sobre sí misma y sobre el mundo.\n- Sé concreto: nombres, lugares, objetos, horas, promesas, apodos y frases importantes.\n- Máximo 450 palabras. Usa EXACTAMENTE estas secciones, en este orden:\n\n'
+  const nts=part.filter(m=>m.mem).map(m=>'- '+m.mem);
+  const q='Mantén la MEMORIA DE CONTINUIDAD de un roleplay entre '+u+' (la usuaria) y '+h.name+'. Será la única referencia del pasado, así que debe ser exacta y no puede perder nada importante.\n\n'
+    +'Reglas:\n- Incluye solo lo que aparece explícitamente en el texto. No inventes, no supongas ni interpretes intenciones que no se dijeron.\n- Conserva todo dato del resumen previo que siga vigente; corrige o elimina solo lo que el texto nuevo contradiga o resuelva.\n- Da prioridad absoluta a lo que '+u+' dijo, decidió o estableció sobre sí misma, sus gustos, su pasado o el mundo: nunca lo omitas.\n- Sé concreto: nombres, lugares, objetos, horas, promesas, apodos y frases importantes (cita textual si es clave).\n- Escribe cada hecho como una línea corta que empiece con "- ".\n- Máximo 500 palabras. Usa EXACTAMENTE estas secciones, en este orden:\n\n'
     +'## Escena actual\n(lugar, momento del día, quién está presente, qué hace cada uno, ropa, posturas o heridas relevantes)\n'
-    +'## Hechos establecidos\n(lista de datos confirmados: eventos, revelaciones, cosas dichas por '+u+' y por '+h.name+')\n'
+    +'## Lo que '+u+' ha dicho y decidido\n(datos sobre '+u+', sus gustos, su pasado, sus decisiones y lo que pidió)\n'
+    +'## Hechos establecidos\n(eventos y revelaciones confirmados en la historia, incluidos los que vienen de '+h.name+')\n'
     +'## Relación y estado emocional\n(nivel de cercanía o tensión y lo que se ha mostrado que siente cada uno)\n'
     +'## Quién sabe qué\n(secretos e información que un personaje conoce y otro no)\n'
     +'## Hilos abiertos\n(promesas, conflictos, planes y preguntas pendientes)\n'
     +'## Personajes secundarios\n(quién ha aparecido, qué hizo y qué quedó pendiente)\n\n'
-    +(prev?'RESUMEN PREVIO:\n'+prev+'\n\nMENSAJES NUEVOS A INTEGRAR:\n':'HISTORIA:\n')+hist;
+    +(prev?'RESUMEN PREVIO:\n'+prev+'\n\n':'')
+    +(nts.length?'NOTAS DEL NARRADOR (señalan hechos importantes; confírmalos con los mensajes):\n'+nts.join('\n')+'\n\n':'')
+    +(prev?'MENSAJES NUEVOS A INTEGRAR:\n':'HISTORIA:\n')+hist;
   try{
     const out=(await gen('Eres un archivista meticuloso de historias de roleplay. Respondes solo con la memoria pedida, en español.',[{role:'user',text:q}],'memo',null,null)).trim();
     c.summary=out;c.sumUpTo=c.msgs.length;c.since=0;save();scheduleCloudSave();
-    $('#sum').value=c.summary;msgEl.textContent='Memoria actualizada. '+memInfo(c);
+    $('#sum').value=c.summary;$('#memNotes').value=recentNotes(c).map(n=>'- '+n).join('\n');msgEl.textContent='Memoria actualizada. '+memInfo(c);
     if(auto)toast('Memoria actualizada.');
   }catch(e){msgEl.textContent=e.message;if(auto||!isOpen('#dMem'))toast(e.message)}
   st('');setBusy(false);
@@ -1441,7 +1516,7 @@ function stash(){S.set.keys[sp]=$('#sK').value.trim();S.set.model[sp]=$('#sM').v
 function openSet(){
   sp=S.set.prov;$('#sP').value=sp;$('#sT').value=S.set.temp;$('#sTv').textContent=S.set.temp;
   $('#sA').value=S.set.auto;$('#sW').value=S.set.win;$('#sSyncKey').value=S.set.syncKey||'';$('#syncMsg').textContent='';
-  $('#sInit').value=S.set.init||'alta';$('#sCast').value=S.set.castEvery==null?5:S.set.castEvery;
+  $('#sInit').value=S.set.init||'alta';$('#sFmt').value=S.set.fmt||'janitor';$('#sCast').value=S.set.castEvery==null?5:S.set.castEvery;
   fillSet();
   openDlg($('#dSet'));
 }
@@ -1622,6 +1697,7 @@ $('#edSave').onclick=()=>{
   closeDlg($('#dEd'));
 };
 $('#bMem').onclick=openMem;
+$('#bNotesClr').onclick=()=>{const c=cur();if(!c)return;c.noteFrom=c.msgs.length;save();scheduleCloudSave();$('#memNotes').value='';$('#sumMsg').textContent='Notas descartadas.'};
 $('#bSum').onclick=()=>{storeMemFields();summarize(false,false)};
 $('#bSumFull').onclick=()=>{if(confirm('Se rehará la memoria leyendo la historia desde el principio. ¿Continuar?')){storeMemFields();summarize(false,true)}};
 $('#mSave').onclick=()=>{storeMemFields();scheduleCloudSave();$('#sumMsg').textContent='Memoria guardada.';toast('Memoria guardada.')};
@@ -1664,7 +1740,7 @@ $('#bCloudSave').onclick=()=>saveAll(false);
 $('#bCloudLoad').onclick=()=>loadAll(false);
 $('#sSave').onclick=()=>{
   stash();S.set.prov=sp;S.set.temp=+$('#sT').value;S.set.auto=Math.max(0,+$('#sA').value||0);S.set.win=Math.max(6,+$('#sW').value||60);
-  S.set.init=$('#sInit').value;S.set.castEvery=Math.max(0,+$('#sCast').value||0);
+  S.set.init=$('#sInit').value;S.set.fmt=$('#sFmt').value;S.set.castEvery=Math.max(0,+$('#sCast').value||0);
   const k=($('#sSyncKey').value||'').trim();
   if(k && !PERFILES_PERMITIDOS[k]){toast('Clave de perfil no autorizada.');return;}
   S.set.syncKey=k;
