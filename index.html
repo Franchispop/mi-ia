@@ -126,6 +126,11 @@ details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(25
 .set-sec h3{margin:6px 0 2px;font-size:14.5px;color:var(--ac3)}
 .wide{width:100%}
 
+/* ---------- botón janitor ---------- */
+.janitor-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--p2);border:1px solid var(--line);padding:4px 8px;border-radius:10px;font-size:11.5px;color:var(--ac3);min-height:32px;cursor:pointer;vertical-align:middle}
+.janitor-btn:hover{border-color:var(--ac);background:var(--ac2)}
+.janitor-btn svg{width:18px;height:18px;flex:none}
+
 /* ---------- chat ---------- */
 #vChat header{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);background:var(--panel)}
 .ib{display:grid;place-items:center;min-width:38px;width:38px;height:38px;min-height:38px;padding:0;border-radius:11px;font-size:18px;flex:none}
@@ -340,7 +345,7 @@ h2{margin:0 0 4px;font-size:17px}
 
     <div class="set-sec">
       <h3>Perfil y nube</h3>
-      <label for="sSyncKey">Clave de perfil (solo se aceptan las 2 claves autorizadas)</label>
+      <label for="sSyncKey">Clave de perfil (solo se aceptan las claves autorizadas)</label>
       <input id="sSyncKey" type="password" autocomplete="off" placeholder="Ingresa tu clave de perfil">
       <p class="hint" id="syncMsg" role="status"></p>
       <div class="btns"><button class="pri" id="bCloudSave">💾 Guardar todo</button><button id="bCloudLoad">📥 Cargar todo</button></div>
@@ -402,14 +407,36 @@ h2{margin:0 0 4px;font-size:17px}
   </div>
 </div>
 
+<!-- ============ MODAL PERSONAJE ============ -->
 <div class="ov" id="dCh" role="dialog" aria-modal="true">
   <div class="box">
-    <h2 id="dChTitle">Personaje</h2>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+      <h2 id="dChTitle" style="margin:0;flex:1">Personaje</h2>
+      <button type="button" class="janitor-btn" id="bJanitorPaste" title="Pegar ficha de Janitor AI y analizarla con IA">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50,12 C44,12 38,15 34,20 C32,19 30,19 28,19 C18,19 12,28 14,38 C10,43 8,49 8,56 C8,75 23,89 42,91 C43,91 44,91 45,91 C47,91 49,90 50,89 C51,90 53,91 55,91 C56,91 57,91 58,91 C77,89 92,75 92,56 C92,49 90,43 86,38 C88,28 82,19 72,19 C70,19 68,19 66,20 C62,15 56,12 50,12 Z" fill="url(#jGrad)"/>
+          <path d="M50,22 C42,22 35,28 35,36 C35,46 50,58 50,58 C50,58 65,46 65,36 C65,28 58,22 50,22 Z M50,30 C53,30 55,32 55,35 C55,38 53,40 50,40 C47,40 45,38 45,35 C45,32 47,30 50,30 Z" fill="#ffffff"/>
+          <path d="M50,48 C41,48 31,54 26,62 C22,68 20,76 22,83 C23,85 25,86 27,85 C28,84 29,82 29,80 C27,75 29,69 32,64 C36,58 44,54 50,54 C56,54 64,58 68,64 C71,69 73,75 71,80 C71,82 72,84 73,85 C75,86 77,85 78,83 C80,76 78,68 74,62 C69,54 59,48 50,48 Z" fill="#ffffff"/>
+          <defs>
+            <linearGradient id="jGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7cc8f5"/>
+              <stop offset="35%" stop-color="#b79cf5"/>
+              <stop offset="70%" stop-color="#f49ac1"/>
+              <stop offset="100%" stop-color="#f2d15c"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Pegar Janitor AI</span>
+      </button>
+    </div>
+
     <div class="pr"><span id="chAv"></span><div class="btns" style="margin:0"><button id="chPick">Subir foto</button><button id="chRm">Quitar</button></div></div>
     <input type="file" id="chF" accept="image/*" hidden>
+
     <label for="cN">Nombre</label><input id="cN" placeholder="Ej: Ryan Brooks">
     <label for="cF">Características físicas y apariencia</label><textarea id="cF" rows="2" placeholder="Ej: 22 años, 1.86 m, complexión atlética, cabello oscuro..."></textarea>
     <label for="cP">Personalidad, carácter y forma de hablar</label><textarea id="cP" rows="4" placeholder="Ej: Dominante, directo, seco e irónico..."></textarea>
+    <label for="cBg">Trasfondo, pasado e historia de fondo</label><textarea id="cBg" rows="3" placeholder="Ej: Creció en un barrio complicado, perdió a su hermano mayor en un accidente..."></textarea>
     <label for="cRel">Relaciones y vínculos (cómo se relaciona con {{user}} y con los demás)</label><textarea id="cRel" rows="2" placeholder="Ej: Compañero de equipo y rival sano de {{user}}; mejor amigo de Lucas..."></textarea>
     <label for="cCast">Personajes secundarios que deben aparecer e interactuar (uno por línea: Nombre: quién es y cómo habla)</label>
     <textarea id="cCast" rows="3" placeholder="Ej:&#10;Lucas: mejor amigo de Ryan, bromista, siempre aparece con comida.&#10;Coach Reyes: entrenador estricto, habla poco y seco."></textarea>
@@ -419,6 +446,20 @@ h2{margin:0 0 4px;font-size:17px}
     <label for="cW">Ficha fija / lorebook (datos que nunca deben olvidarse)</label><textarea id="cW" rows="2"></textarea>
     <div class="btns"><button class="pri" id="cSave">Guardar</button><button id="cClose">Cancelar</button></div>
     <div class="btns"><button id="cShare">🌐 Compartir en el catálogo</button><button class="dg" id="cDel">Eliminar personaje</button></div>
+  </div>
+</div>
+
+<!-- ============ MODAL PEGAR JANITOR AI ============ -->
+<div class="ov" id="dJanitor" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>Analizar ficha de Janitor AI con IA</h2>
+    <p class="hint">Pega el texto largo del personaje. La IA analizará el relato o la ficha y repartirá nombre, apariencia, personalidad, trasfondo, relaciones, secundarios, saludo, ejemplos, ritmo y lorebook en sus campos.</p>
+    <textarea id="janitorRaw" rows="12" placeholder="Pega aquí el texto largo o ficha copiada de Janitor AI..."></textarea>
+    <p class="hint" id="janitorStatus" role="status"></p>
+    <div class="btns">
+      <button class="pri" id="janitorImport">Analizar con IA y rellenar</button>
+      <button id="janitorClose">Cancelar</button>
+    </div>
   </div>
 </div>
 
@@ -474,7 +515,8 @@ h2{margin:0 0 4px;font-size:17px}
 const FB_URL = 'https://mi-iax-default-rtdb.firebaseio.com';
 const PERFILES_PERMITIDOS = {
   'fran2026': 'perfil_fran',
-  'magda2026': 'perfil_magda'
+  'magda2026': 'perfil_magda',
+  'esteban2026': 'perfil_esteban'
 };
 
 const $=s=>document.querySelector(s);
@@ -500,6 +542,11 @@ const dflt=()=>({set:{prov:'groq',keys:{groq:'',gemini:'',openrouter:''},model:{
 let S=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.chats))return Object.assign(dflt(),d)}catch(e){}return dflt()})();
 let busy=false,ctl=null,tt,cloudTimer=null,catalogCache=[],previewItem=null,shareAfterSave=false;
 const ch=id=>S.chars.find(x=>x.id===id),pe=id=>S.pers.find(x=>x.id===id),cur=()=>S.chats.find(c=>c.id===S.cur);
+function authorLabel(k){
+  if(k==='magda2026')return 'Magda';
+  if(k==='esteban2026')return 'Esteban';
+  return 'Fran';
+}
 function fmtTime(ts){
   if(!ts)return 'Aún sin guardar';
   try{return new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){return 'Guardado'}
@@ -679,7 +726,7 @@ function renderChats(){
 function renderChars(){
   $('#charGrid').innerHTML=S.chars.map(h=>{
     const n=S.chats.filter(x=>x.cid===h.id).reduce((a,x)=>a+x.msgs.length,0);
-    const d=(h.prompt||h.phys||h.rel||h.world||'').trim();
+    const d=(h.prompt||h.bg||h.phys||h.rel||h.world||'').trim();
     return '<div class="cc">'+(h.img?'<img class="cv" src="'+esc(h.img)+'" alt="">':'<div class="cv">'+esc((h.name||'?')[0].toUpperCase())+'</div>')
       +'<div class="bd"><div class="nm">'+esc(h.name||'Sin nombre')+'</div><div class="ds">'+(d?esc(d):'Sin descripción todavía.')+'</div>'
       +'<div><span class="chip">💬 '+nmsg(n)+'</span></div>'
@@ -688,7 +735,7 @@ function renderChars(){
 }
 function renderProfile(){
   const active=pe(S.per)||S.pers[0];
-  const slotName=S.set.syncKey==='magda2026'?'Magda · Nube':(S.set.syncKey==='fran2026'?'Fran · Nube':'Solo local');
+  const slotName=S.set.syncKey&&PERFILES_PERMITIDOS[S.set.syncKey]?authorLabel(S.set.syncKey)+' · Nube':'Solo local';
   $('#persCountChip').textContent=S.pers.length;
   updateSyncLabels();
   if(active){
@@ -820,6 +867,7 @@ function sys(c){
   let s='Eres '+h.name+', un personaje con vida propia en un roleplay interactivo en español. Tu escritura es inmersiva, cinematográfica y natural, como la de las mejores plataformas de chat con personajes: presencia real en la escena, voz inconfundible, subtexto, iniciativa y una continuidad impecable.\n';
   if(h.phys)s+='\n# APARIENCIA Y PRESENCIA DE '+h.name.toUpperCase()+'\n'+ph(h.phys)+'\n';
   if(h.prompt)s+='\n# PERSONALIDAD, CARÁCTER Y FORMA DE HABLAR\n'+ph(h.prompt)+'\n';
+  if(h.bg)s+='\n# TRASFONDO, PASADO E HISTORIA\n'+ph(h.bg)+'\n';
   if(h.rel)s+='\n# RELACIONES Y VÍNCULOS DE '+h.name.toUpperCase()+'\n'+ph(h.rel)+'\nAplícalos solo cuando la escena, un tema o un tercero lo pidan de forma coherente.\n';
   if(h.cast)s+='\n# ELENCO DE PERSONAJES SECUNDARIOS (existen en este mundo)\n'+ph(h.cast)+'\n';
   if(h.pace)s+='\n# RITMO Y LÍMITES DE LA RELACIÓN (prioridad alta)\n'+ph(h.pace)+'\nRespeta la progresión natural del vínculo; no apresures momentos clave sin que la escena lo gane.\n';
@@ -912,7 +960,6 @@ async function stream(url,headers,body,pick,onTok,signal){
 }
 async function gen(system,t,len,onTok,signal){
   const s=S.set,p=s.prov,m=s.model[p];
-  /* los modelos con razonamiento (gpt-oss, qwen) gastan tokens pensando: se deja margen para que la respuesta no salga cortada */
   const extra=(p==='groq'&&/gpt-oss|qwen/i.test(m))?800:0;
   const tok=(LEN[len]||LEN.media).t+extra;
   try{
@@ -1052,7 +1099,7 @@ async function suggest(){
   const hist=c.msgs.slice(-16).map(m=>(m.r==='user'?p.name:h.name)+': '+m.t).join('\n\n');
   const q='Escribe el SIGUIENTE mensaje de '+p.name+' (la usuaria) para responderle a '+h.name+', con fluidez, naturalidad y coherencia con la escena.\n\n'
     +'# Quién es '+p.name+'\n'+(info.join('\n')||'(sin ficha)')+'\n\n'
-    +'# Con quién habla: '+h.name+'\n'+((h.phys||'')+'\n'+(h.prompt||'')).trim().slice(0,900)+'\n\n'
+    +'# Con quién habla: '+h.name+'\n'+((h.phys||'')+'\n'+(h.prompt||'')+'\n'+(h.bg||'')).trim().slice(0,1000)+'\n\n'
     +(c.facts?'# Hechos fijados (verdad absoluta)\n'+c.facts+'\n\n':'')
     +(c.summary?'# Memoria de la trama\n'+c.summary+'\n\n':'')
     +'# Últimos mensajes\n'+hist+'\n\n'
@@ -1127,13 +1174,13 @@ function getValidProfile(fromPrompt){
   const quickOpen=isOpen('#dQuick');
   let rawKey=(quickOpen?$('#qKey').value:($('#sSyncKey').value||S.set.syncKey||'')).trim();
   if(!rawKey && fromPrompt){
-    const p=prompt('Ingresa tu clave de perfil (solo se aceptan las 2 claves autorizadas):');
+    const p=prompt('Ingresa tu clave de perfil (solo se aceptan las claves autorizadas):');
     if(!p)return null;
     rawKey=p.trim();
   }
   const slot=PERFILES_PERMITIDOS[rawKey];
   if(!slot){
-    const msg='Clave no autorizada. Solo se aceptan las 2 claves predeterminadas.';
+    const msg='Clave no autorizada. Solo se aceptan las claves predeterminadas.';
     $('#syncMsg').textContent=msg;$('#qMsg').textContent=msg;toast(msg);return null;
   }
   S.set.syncKey=rawKey;
@@ -1225,7 +1272,7 @@ function renderCatalog(items){
   const filtered=catalogCache
     .filter(item=>{
       if(!q)return true;
-      const hay=((item.name||'')+' '+(item.phys||'')+' '+(item.rel||'')+' '+(item.cast||'')+' '+(item.prompt||'')+' '+(item.author||'')).toLowerCase();
+      const hay=((item.name||'')+' '+(item.phys||'')+' '+(item.bg||'')+' '+(item.rel||'')+' '+(item.cast||'')+' '+(item.prompt||'')+' '+(item.author||'')).toLowerCase();
       return hay.includes(q);
     })
     .sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
@@ -1252,7 +1299,7 @@ function renderCatalog(items){
     }
 
     const body=document.createElement('div');body.className='cat-body';
-    const summaryText=(item.phys||item.prompt||item.rel||item.world||'Sin descripción registrada.').trim();
+    const summaryText=(item.phys||item.prompt||item.bg||item.rel||item.world||'Sin descripción registrada.').trim();
     body.innerHTML=
       '<div class="cat-title">'+esc(item.name||'Sin nombre')+'</div>'+
       '<div class="cat-by">Por '+esc(item.author||'Usuaria')+'</div>'+
@@ -1286,6 +1333,7 @@ function openCatalogPreview(item){
   const parts=[];
   if(item.phys)parts.push('APARIENCIA FÍSICA:\n'+item.phys);
   if(item.prompt)parts.push('PERSONALIDAD Y ESTILO:\n'+item.prompt);
+  if(item.bg)parts.push('TRASFONDO E HISTORIA:\n'+item.bg);
   if(item.rel)parts.push('RELACIONES Y VÍNCULOS:\n'+item.rel);
   if(item.cast)parts.push('PERSONAJES SECUNDARIOS:\n'+item.cast);
   if(item.pace)parts.push('RITMO Y LÍMITES:\n'+item.pace);
@@ -1301,6 +1349,7 @@ function openCustomizeImported(item){
     img:item.img||'',
     phys:item.phys||'',
     prompt:item.prompt||'',
+    bg:item.bg||'',
     rel:item.rel||'',
     cast:item.cast||'',
     greeting:item.greeting||'',
@@ -1310,7 +1359,7 @@ function openCustomizeImported(item){
     isNew:1
   };
   $('#dChTitle').textContent='Personalizar antes de bajar';
-  $('#cN').value=ec.name;$('#cF').value=ec.phys;$('#cP').value=ec.prompt;$('#cRel').value=ec.rel;$('#cCast').value=ec.cast;$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
+  $('#cN').value=ec.name;$('#cF').value=ec.phys;$('#cP').value=ec.prompt;$('#cBg').value=ec.bg;$('#cRel').value=ec.rel;$('#cCast').value=ec.cast;$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
   $('#chAv').innerHTML=av(ec.img,ec.name);
   $('#cShare').style.display='none';
   $('#cDel').style.display='none';
@@ -1341,8 +1390,8 @@ async function loadCatalog(){
 async function publishChar(id){
   const h=ch(id);
   if(!h||!h.name)return toast('Ese personaje necesita un nombre.');
-  const author=S.set.syncKey==='magda2026'?'Magda':'Fran';
-  const entry={id:h.id,name:h.name,img:h.img||'',phys:h.phys||'',prompt:h.prompt||'',rel:h.rel||'',cast:h.cast||'',greeting:h.greeting||'',examples:h.examples||'',pace:h.pace||'',world:h.world||'',author,updatedAt:Date.now()};
+  const author=authorLabel(S.set.syncKey);
+  const entry={id:h.id,name:h.name,img:h.img||'',phys:h.phys||'',prompt:h.prompt||'',bg:h.bg||'',rel:h.rel||'',cast:h.cast||'',greeting:h.greeting||'',examples:h.examples||'',pace:h.pace||'',world:h.world||'',author,updatedAt:Date.now()};
   try{
     const r=await fetch(FB_URL.trim().replace(/\/+$/,'')+'/catalogo_personajes/'+encodeURIComponent(h.id)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
     if(!r.ok)throw new Error('HTTP '+r.status);
@@ -1361,7 +1410,7 @@ function saveQuick(loadAfter){
   const k=($('#qKey').value||'').trim();
   const api=($('#qApi').value||'').trim();
   if(!PERFILES_PERMITIDOS[k]){
-    const m='Clave no autorizada. Usa una de las 2 claves permitidas.';
+    const m='Clave no autorizada. Usa una de las claves permitidas.';
     $('#qMsg').textContent=m;toast(m);return;
   }
   if(!api){
@@ -1411,14 +1460,104 @@ function importBackup(f){
 let ec,ep;
 function openCh(id,shareOnSave){
   shareAfterSave=!!shareOnSave;
-  ec=id?Object.assign({},ch(id)):{id:uid(),name:'',img:'',phys:'',prompt:'',rel:'',cast:'',greeting:'',examples:'',pace:'',world:'',isNew:1};
+  ec=id?Object.assign({},ch(id)):{id:uid(),name:'',img:'',phys:'',prompt:'',bg:'',rel:'',cast:'',greeting:'',examples:'',pace:'',world:'',isNew:1};
   $('#dChTitle').textContent=ec.isNew?'Nuevo personaje':'Personaje';
-  $('#cN').value=ec.name;$('#cF').value=ec.phys||'';$('#cP').value=ec.prompt;$('#cRel').value=ec.rel||'';$('#cCast').value=ec.cast||'';$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
+  $('#cN').value=ec.name;$('#cF').value=ec.phys||'';$('#cP').value=ec.prompt;$('#cBg').value=ec.bg||'';$('#cRel').value=ec.rel||'';$('#cCast').value=ec.cast||'';$('#cG').value=ec.greeting;$('#cE').value=ec.examples;$('#cR').value=ec.pace;$('#cW').value=ec.world;
   $('#chAv').innerHTML=av(ec.img,ec.name);$('#cShare').style.display=$('#cDel').style.display=ec.isNew?'none':'';openDlg($('#dCh'));
 }
 function openPe(id){
   ep=id?Object.assign({},pe(id)):{id:uid(),name:'',phys:'',desc:'',bg:'',img:'',isNew:1};
   $('#pN').value=ep.name;$('#pF').value=ep.phys||'';$('#pD').value=ep.desc||'';$('#pB').value=ep.bg||'';$('#peAv').innerHTML=av(ep.img,ep.name);$('#pDel').style.display=ep.isNew?'none':'';openDlg($('#dPe'));
+}
+
+/* ---------- analizar ficha de janitor con ia ---------- */
+function extractJsonObject(raw){
+  const clean=String(raw||'').replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();
+  const s=clean.indexOf('{'),e=clean.lastIndexOf('}');
+  if(s>=0&&e>s){
+    try{return JSON.parse(clean.slice(s,e+1))}catch(err){}
+  }
+  try{return JSON.parse(clean)}catch(err){return null}
+}
+function fallbackJanitorParse(text){
+  const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  let name=$('#cN').value.trim();
+  const nm=text.match(/^(?:name|nombre)\s*:\s*(.+)$/im);
+  if(nm)name=nm[1].trim().slice(0,50);
+  else if(lines[0]&&lines[0].length<=36&&!/[.!?]$/.test(lines[0]))name=lines[0];
+  return {
+    name:name||'Personaje',
+    phys:'',
+    prompt:text.trim(),
+    bg:'',
+    rel:'',
+    cast:'',
+    greeting:'',
+    examples:'',
+    pace:'',
+    world:''
+  };
+}
+function applyParsedCharToForm(data){
+  const curName=$('#cN').value.trim();
+  if(data.name&&String(data.name).trim())$('#cN').value=String(data.name).trim();
+  else if(!curName)$('#cN').value='Personaje';
+  if(data.phys)$('#cF').value=String(data.phys).trim();
+  if(data.prompt)$('#cP').value=String(data.prompt).trim();
+  if(data.bg)$('#cBg').value=String(data.bg).trim();
+  if(data.rel)$('#cRel').value=String(data.rel).trim();
+  if(data.cast)$('#cCast').value=String(data.cast).trim();
+  if(data.greeting)$('#cG').value=String(data.greeting).trim();
+  if(data.examples)$('#cE').value=String(data.examples).trim();
+  if(data.pace)$('#cR').value=String(data.pace).trim();
+  if(data.world)$('#cW').value=String(data.world).trim();
+  $('#chAv').innerHTML=av(ec&&ec.img,$('#cN').value);
+}
+async function parseJanitorWithAI(){
+  const raw=($('#janitorRaw').value||'').trim();
+  if(!raw){toast('Pega primero el texto del personaje.');return;}
+  const btn=$('#janitorImport'),stEl=$('#janitorStatus');
+  if(!S.set.keys[S.set.prov]){
+    applyParsedCharToForm(fallbackJanitorParse(raw));
+    closeDlg($('#dJanitor'));
+    toast('Sin API key: texto copiado a la ficha para que lo completes.');
+    return;
+  }
+  btn.disabled=true;
+  stEl.textContent='Analizando el texto con IA y repartiendo campos…';
+  const promptSys='Eres un asistente que extrae fichas de personajes de roleplay (tipo Janitor AI) a partir de un texto largo o párrafo continuo, en español.\n'
+    +'Devuelve ÚNICAMENTE un objeto JSON válido (sin markdown ni texto extra) con exactamente estas claves de texto:\n'
+    +'{\n'
+    +'  "name": "Nombre del personaje",\n'
+    +'  "phys": "Apariencia física, edad, estatura, complexión, rasgos, voz o vestimenta",\n'
+    +'  "prompt": "Personalidad, carácter, forma de hablar, manías y actitud",\n'
+    +'  "bg": "Trasfondo, historia pasada, origen, ocupación o contexto de vida",\n'
+    +'  "rel": "Relaciones y vínculos con {{user}} y con otras personas",\n'
+    +'  "cast": "Personajes secundarios mencionables (uno por línea como Nombre: rol y rasgos)",\n'
+    +'  "greeting": "Saludo o escena inicial si aparece claramente al final o marcada como saludo/first message",\n'
+    +'  "examples": "Ejemplos de diálogo si aparecen",\n'
+    +'  "pace": "Ritmo o dinámica de relación si se menciona (ej. slow burn)",\n'
+    +'  "world": "Datos fijos, reglas del mundo o lorebook que no deban olvidarse"\n'
+    +'}\n'
+    +'Reglas:\n'
+    +'- No inventes hechos que no estén en el texto, pero sí separa con claridad lo que corresponda a cada campo.\n'
+    +'- Si un campo no tiene información clara en el texto, déjalo como "" (cadena vacía). No repitas el mismo bloque largo en todos los campos.';
+  try{
+    const reply=await gen(promptSys,[{role:'user',text:'Analiza este texto de Janitor AI:\n\n'+raw.slice(0,18000)}],'memo',null,null);
+    const parsed=extractJsonObject(reply);
+    if(!parsed||typeof parsed!=='object')throw new Error('La IA no devolvió un JSON legible.');
+    applyParsedCharToForm(parsed);
+    stEl.textContent='';
+    closeDlg($('#dJanitor'));
+    toast('Ficha rellenada con IA. Revisa los campos y guarda.');
+  }catch(e){
+    stEl.textContent='';
+    applyParsedCharToForm(fallbackJanitorParse(raw));
+    closeDlg($('#dJanitor'));
+    toast('No se pudo analizar con IA ('+e.message+'); se colocó el texto en la ficha.');
+  }finally{
+    btn.disabled=false;
+  }
 }
 
 $('#initSave').onclick=()=>{createChatWithGreeting($('#initMsg').value,$('#initPer').value);closeDlg($('#dInit'))};
@@ -1446,6 +1585,10 @@ $('#qMore').onclick=()=>{
   if(k && PERFILES_PERMITIDOS[k])S.set.syncKey=k;
   save();closeDlg($('#dQuick'));openSet();
 };
+
+$('#bJanitorPaste').onclick=()=>{$('#janitorRaw').value='';$('#janitorStatus').textContent='';openDlg($('#dJanitor'));setTimeout(()=>$('#janitorRaw').focus(),40)};
+$('#janitorClose').onclick=()=>closeDlg($('#dJanitor'));
+$('#janitorImport').onclick=parseJanitorWithAI;
 
 $('#bOpenSet').onclick=openSet;
 $('#sClose').onclick=()=>closeDlg($('#dSet'));
@@ -1486,7 +1629,7 @@ $('#chPick').onclick=()=>$('#chF').click();
 $('#chF').onchange=e=>{if(e.target.files[0])pic(e.target.files[0],d=>{ec.img=d;$('#chAv').innerHTML=av(d,ec.name)});e.target.value=''};
 $('#chRm').onclick=()=>{ec.img='';$('#chAv').innerHTML=av('',$('#cN').value)};
 function collectCh(){
-  Object.assign(ec,{name:$('#cN').value.trim()||'Personaje',phys:$('#cF').value.trim(),prompt:$('#cP').value.trim(),rel:$('#cRel').value.trim(),cast:$('#cCast').value.trim(),greeting:$('#cG').value.trim(),examples:$('#cE').value.trim(),pace:$('#cR').value.trim(),world:$('#cW').value.trim()});
+  Object.assign(ec,{name:$('#cN').value.trim()||'Personaje',phys:$('#cF').value.trim(),prompt:$('#cP').value.trim(),bg:$('#cBg').value.trim(),rel:$('#cRel').value.trim(),cast:$('#cCast').value.trim(),greeting:$('#cG').value.trim(),examples:$('#cE').value.trim(),pace:$('#cR').value.trim(),world:$('#cW').value.trim()});
 }
 $('#cSave').onclick=()=>{
   collectCh();
@@ -1573,7 +1716,7 @@ $('#bMore').onclick=()=>{
 };
 $('#bNew').onclick=()=>{
   if(!S.chars.length){toast('Primero crea un personaje.');go('chars');return}
-  sheet('¿Con quién quieres una nueva historia?',S.chars.map(h=>({av:av(h.img,h.name),label:h.name||'Sin nombre',sub:(h.prompt||h.phys||'').slice(0,55),fn:()=>{S.char=h.id;newChat(true)}})));
+  sheet('¿Con quién quieres una nueva historia?',S.chars.map(h=>({av:av(h.img,h.name),label:h.name||'Sin nombre',sub:(h.prompt||h.bg||h.phys||'').slice(0,55),fn:()=>{S.char=h.id;newChat(true)}})));
 };
 $('#chatList').onclick=e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
