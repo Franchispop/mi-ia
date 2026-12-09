@@ -166,19 +166,21 @@ details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(25
 .tl .alt{font-size:11.5px;color:var(--mut)}
 .err{background:#2a1418;border:1px solid #5b2a31;color:#f0b4b4;padding:9px 12px;border-radius:12px;font-size:13px}
 
-#comp{border-top:1px solid var(--line);background:var(--panel);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+#comp{border-top:1px solid var(--line);background:var(--panel);padding:6px 10px calc(7px + env(safe-area-inset-bottom,0px))}
 .c{max-width:640px;margin:0 auto}
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}
-.acts button{width:100%;min-width:0;height:36px;min-height:36px;padding:0 4px;border-radius:12px;font-size:12.5px;font-weight:600;line-height:1;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:4px}
+.acts button{width:100%;min-width:0;height:34px;min-height:34px;padding:0 4px;border-radius:11px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:4px}
 .acts button.soft{background:var(--ac2);color:var(--ac);border-color:transparent}
-.acts [data-fmt]{font-weight:500;font-size:13px}
-.acts [data-fmt] b{color:var(--ac);font-weight:700;font-size:15px}
 .acts button.dg{color:#f0a0a0;font-weight:500}
+/* atajos compactos sobre la barra de escritura */
+#actsFmt{gap:4px;margin-bottom:5px}
+#actsFmt button{height:25px;min-height:25px;padding:0 4px;border-radius:8px;font-size:10.5px;font-weight:500;gap:2px}
+#actsFmt [data-fmt] b{color:var(--ac);font-weight:700;font-size:12px}
 #comp:not(.has) #qClr{opacity:.45}
 .row{display:flex;gap:8px;align-items:flex-end}
 .inpw{position:relative;flex:1;min-width:0;display:flex}
-#inp{flex:1;min-width:0;resize:none;max-height:130px;line-height:1.4;padding:10px 12px;font-size:15px;border-radius:14px}
-#bSend{display:grid;place-items:center;min-width:44px;width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;flex:none}
+#inp{flex:1;min-width:0;resize:none;max-height:130px;line-height:1.4;padding:9px 12px;font-size:15px;border-radius:14px}
+#bSend{display:grid;place-items:center;min-width:42px;width:42px;height:42px;min-height:42px;padding:0;border-radius:14px;flex:none}
 #bSend svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- diálogos y hojas ---------- */
@@ -321,10 +323,10 @@ h2{margin:0 0 4px;font-size:17px}
   <div id="log"><div class="w" id="msgs"></div></div>
   <div id="comp"><div class="c">
     <div class="acts" id="actsFmt" role="toolbar" aria-label="Atajos de escritura">
-      <button id="qA" data-fmt title="Envolver el texto en asteriscos" aria-label="Acción con asteriscos"><b>*</b>acción<b>*</b></button>
-      <button id="qQ" data-fmt title="Envolver el texto en comillas" aria-label="Diálogo con comillas"><b>&quot;</b>diálogo<b>&quot;</b></button>
-      <button id="qU" data-fmt title="Envolver el texto en guiones bajos" aria-label="Acción con guiones bajos"><b>_</b>acción<b>_</b></button>
-      <button id="qClr" class="dg" data-fmt title="Borrar todo lo escrito en el cuadro de texto" aria-label="Borrar lo escrito">🗑 Borrar</button>
+      <button id="qA" data-fmt title="Envolver el texto en asteriscos" aria-label="Acción con asteriscos"><b>*</b>acc<b>*</b></button>
+      <button id="qQ" data-fmt title="Envolver el texto en comillas" aria-label="Diálogo con comillas"><b>&quot;</b>diál<b>&quot;</b></button>
+      <button id="qU" data-fmt title="Envolver el texto en guiones bajos" aria-label="Acción con guiones bajos"><b>_</b>acc<b>_</b></button>
+      <button id="qClr" class="dg" data-fmt title="Borrar todo lo escrito en el cuadro de texto" aria-label="Borrar lo escrito">🗑 Limpiar</button>
     </div>
     <div class="acts" id="actsTools" role="toolbar" aria-label="Herramientas del chat">
       <button id="bLen" title="Cambia qué tan larga quieres la respuesta" aria-label="Longitud de la respuesta">📏 Media</button>
@@ -572,7 +574,7 @@ const fmt=s=>esc(s)
 const KEY='relatos_v2';
 const PROV={
  groq:{url:'https://api.groq.com/openai/v1/chat/completions',models:['openai/gpt-oss-120b','openai/gpt-oss-20b','qwen/qwen3.8-27b'],help:'Clave gratis en <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.'},
- gemini:{url:'https://generativelanguage.googleapis.com/v1beta/models/',models:['gemini-2.5-flash','gemini-2.5-flash-lite'],help:'Clave gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.'},
+ gemini:{url:'https://generativelanguage.googleapis.com/v1beta/models/',models:['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-4-hydrogen','gemini-2.5-flash','gemini-2.5-flash-lite'],help:'Clave gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.'},
  openrouter:{url:'https://openrouter.ai/api/v1/chat/completions',models:['meta-llama/llama-3.3-70b-instruct:free','deepseek/deepseek-chat-v3-0324:free'],help:'Clave en <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>. Los modelos :free cambian con el tiempo.'}
 };
 const LEN={
@@ -681,6 +683,7 @@ function pic(f,cb){
 function boot(){
   applyTheme();
   if(!PROV.groq.models.includes(S.set.model.groq))S.set.model.groq=PROV.groq.models[0];
+  if(!PROV.gemini.models.includes(S.set.model.gemini))S.set.model.gemini=PROV.gemini.models[0];
   if(!S.set.init)S.set.init='alta';
   if(S.set.castEvery==null)S.set.castEvery=5;
   if(!S.set.mig3){S.set.mig3=1;if(S.set.auto===20)S.set.auto=12}
@@ -984,7 +987,7 @@ function sys(c){
   }
   if(h.world)s+='\n# FICHA FIJA Y LOREBOOK\n'+ph(h.world)+'\n';
   if(h.examples)s+='\n# EJEMPLOS DE TONO Y DIÁLOGO (estos mandan sobre el ejemplo genérico de abajo)\n'+ph(h.examples)+'\n';
-  if(c.facts)s+='\n# HECHOS FIJADOS (verdad absoluta; nunca los contradigas)\n'+ph(c.facts)+'\n';
+  if(c.facts)s+='\n# HECHOS FIJADOS (verdad absoluta; nunca los contradigas)\n'+c.facts+'\n';
   if(c.summary)s+='\n# MEMORIA DE LA TRAMA (lo ocurrido hasta ahora; es la verdad de la historia. Los mensajes recientes del chat mandan si hay diferencias)\n'+c.summary+'\n';
   const notes=recentNotes(c);
   if(notes.length)s+='\n# NOTAS RECIENTES (hechos nuevos aún no incluidos en la memoria; también son verdad)\n'+notes.map(n=>'- '+n).join('\n')+'\n';
