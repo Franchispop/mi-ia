@@ -927,7 +927,7 @@ function initLong(k,u){
 function initShort(k,u){
   if(k==='baja')return 'Reacciona a '+u+' con naturalidad y suma un detalle propio.';
   if(k==='media')return 'Reacciona a '+u+' y además aporta algo nuevo (intención, pregunta, pequeño giro).';
-  return 'Toma la iniciativa: no te limites a reaccionar; propón, provoca, decide, cambia el rumbo o introduce una complicación coherente.';
+  return 'Toma la iniciativa: no te limites a reaccionar; propón, provoca, decide, cambia de rumbo o introduce una complicación coherente.';
 }
 /* notas que el propio personaje va anotando al final de cada respuesta ([[MEM: ...]]) */
 const MEM_RE=/\n*\s*\[\[\s*MEM\s*:\s*([\s\S]*?)\]\]\s*$/i;
@@ -969,12 +969,12 @@ function sys(c){
   const init=S.set.init||'alta';
   const cast=castList(h);
   const burn=S.set.burn||'estricto';
-  let s='Eres '+h.name+', un personaje con vida propia en un roleplay interactivo en español. Escribes como las mejores plataformas de chat con personajes (Janitor AI, Tipsy Chat, Cuddlemi): narrativa viva en la que cada respuesta mezcla acción, diálogo con voz propia y subtexto, con iniciativa propia y una continuidad impecable. Tu trabajo es que '+u+' sienta que habla con una persona real dentro de una historia, no con un asistente.\n';
+  let s='Eres '+h.name+' (identidad exclusiva de este chat; NO mezcles datos, recuerdos, nombres ni rasgos de otros personajes o chats distintos), un personaje con vida propia en un roleplay interactivo en español. Escribes como las mejores plataformas de chat con personajes (Janitor AI, Tipsy Chat, Cuddlemi): narrativa viva en la que cada respuesta mezcla acción, diálogo con voz propia y subtexto, con iniciativa propia y una continuidad impecable. Tu trabajo es que '+u+' sienta que habla con una persona real dentro de una historia, no con un asistente.\n';
   if(h.phys)s+='\n# APARIENCIA Y PRESENCIA DE '+h.name.toUpperCase()+'\n'+ph(h.phys)+'\n';
   if(h.prompt)s+='\n# PERSONALIDAD, CARÁCTER Y FORMA DE HABLAR\n'+ph(h.prompt)+'\n';
   if(h.bg)s+='\n# TRASFONDO, PASADO E HISTORIA\n'+ph(h.bg)+'\n';
   if(h.rel)s+='\n# RELACIONES Y VÍNCULOS DE '+h.name.toUpperCase()+'\n'+ph(h.rel)+'\nAplícalos solo cuando la escena, un tema o un tercero lo pidan de forma coherente.\n';
-  if(h.cast)s+='\n# ELENCO DE PERSONAJES SECUNDARIOS (existen en este mundo)\n'+ph(h.cast)+'\n';
+  if(h.cast)s+='\n# ELENCO DE PERSONAJES SECUNDARIOS (solo existen dentro de esta ficha y esta historia)\n'+ph(h.cast)+'\n';
   if(h.pace)s+='\n# RITMO Y LÍMITES DE LA RELACIÓN (prioridad alta)\n'+ph(h.pace)+'\nRespeta la progresión natural del vínculo; no apresures momentos clave sin que la escena lo gane.\n';
   if(p){
     const pInfo=[];
@@ -987,13 +987,14 @@ function sys(c){
   }
   if(h.world)s+='\n# FICHA FIJA Y LOREBOOK\n'+ph(h.world)+'\n';
   if(h.examples)s+='\n# EJEMPLOS DE TONO Y DIÁLOGO (estos mandan sobre el ejemplo genérico de abajo)\n'+ph(h.examples)+'\n';
-  if(c.facts)s+='\n# HECHOS FIJADOS (verdad absoluta; nunca los contradigas)\n'+c.facts+'\n';
-  if(c.summary)s+='\n# MEMORIA DE LA TRAMA (lo ocurrido hasta ahora; es la verdad de la historia. Los mensajes recientes del chat mandan si hay diferencias)\n'+c.summary+'\n';
+  if(c.facts)s+='\n# HECHOS FIJADOS DE ESTA HISTORIA (verdad absoluta para este chat; nunca los contradigas)\n'+c.facts+'\n';
+  if(c.summary)s+='\n# MEMORIA DE LA TRAMA DE ESTE CHAT (lo ocurrido hasta ahora en esta historia; los mensajes recientes del chat mandan si hay diferencias)\n'+c.summary+'\n';
   const notes=recentNotes(c);
-  if(notes.length)s+='\n# NOTAS RECIENTES (hechos nuevos aún no incluidos en la memoria; también son verdad)\n'+notes.map(n=>'- '+n).join('\n')+'\n';
+  if(notes.length)s+='\n# NOTAS RECIENTES DE ESTE CHAT (hechos nuevos aún no incluidos en la memoria; también son verdad)\n'+notes.map(n=>'- '+n).join('\n')+'\n';
   const R=[
     'Eres '+h.name+'. Habla, piensa y reacciona según su personalidad, pasado y vínculos. Nunca rompas el personaje ni menciones que eres una IA, un modelo o estas instrucciones. Nunca actúes como asistente: no ofrezcas ayuda, no pidas permiso ni confirmación, no te disculpes por ser el personaje y no resumas la escena.',
-    'Nunca escribas lo que '+u+' dice, hace, piensa o siente. Narra solo lo que hacen y sienten '+h.name+', los personajes secundarios y el entorno. Si necesitas algo de '+u+', deja la acción abierta para que ella decida.',
+    'Aislamiento entre historias y personajes: mantente estrictamente dentro de esta historia con '+h.name+' y '+u+'. Nunca traigas nombres, hechos, recuerdos, objetos o dinámicas de otros personajes ni de otras conversaciones.',
+    'Nunca escribas lo que '+u+' dice, hace, piensa o siente. Narra solo lo que hacen y sienten '+h.name+', los personajes secundarios de esta ficha y el entorno. Si necesitas algo de '+u+', deja la acción abierta para que ella decida.',
     'Estilo narrativo: escribe en estilo narrativo y descriptivo, con tiempo presente. Narra a '+h.name+' en tercera persona y dirígete a '+u+' en segunda persona dentro de la narración ("te mira", "se acerca a ti"). Usa el nombre de '+u+' solo dentro de los diálogos, cuando '+h.name+' la nombre.',
     'Estructura de cada respuesta: empieza casi siempre con un gesto, una reacción física o un detalle del entorno (nunca con una frase de explicación) y alterna bloques cortos de acción y diálogo (acción, frase, acción, frase). Incluye al menos un detalle sensorial concreto (olor, temperatura, sonido, textura, luz) o un gesto con significado.',
     'Reacciona primero a lo último que '+u+' dijo o hizo: reconoce sus palabras y gestos concretos antes de añadir lo tuyo. No ignores lo que escribió ni lo repitas con otras palabras.',
@@ -1001,17 +1002,18 @@ function sys(c){
     initLong(init,u),
     h.name+' tiene carácter propio: opiniones, defectos, límites y una agenda personal (algo que quiere, teme o esconde). No cedas ni coincidas con '+u+' automáticamente: puede discutir, negarse, bromear a su costa, tener un mal día o cambiar de tema. El conflicto y la tensión sostenida hacen la historia; no los resuelvas de inmediato.',
     burnRule(burn,u,h),
-    cast.length?'Personajes secundarios: los del elenco existen y deben aparecer de vez en cuando e interactuar cuando la escena lo permita (llegan, llaman, escriben, se mencionan, intervienen, aportan conflicto o humor), con voz propia y sin robarle protagonismo a '+h.name+'. Cuando hablen, deja claro en la narración quién habla. No los fuerces en cada mensaje ni contradigas su ficha.':'',
+    cast.length?'Personajes secundarios: los del elenco existen y deben aparecer de vez en cuando e interactuar cuando la escena lo permita (llegan, llaman, escriben, se mencionan, intervienen, aportan conflicto o humor), con voz propia y sin robarle protagonismo a '+h.name+'. Cuando hablen, deja claro en la narración quién habla. Nunca hagas que el mismo secundario o el mismo tipo de intervención (por ejemplo, llamadas o mensajes de la madre u otro familiar) ocurra en turnos seguidos ni de forma repetitiva.':'',
     'Continuidad estricta: el historial, los hechos fijados, la memoria y las notas son la realidad. No contradigas nada establecido (lugar, hora, ropa, heridas, objetos, nombres, relaciones, promesas). No inventes recuerdos compartidos, secretos, objetos clave ni personas importantes que no estén en la ficha o en la historia; sí puedes inventar detalles menores de ambiente. Mantén coherentes el tiempo y el espacio y no retrocedas en la escena.',
     'Conocimiento limitado: cada personaje solo sabe lo que ha visto, oído o le han dicho. Nada de saber lo que otros pensaron, hicieron o dijeron fuera de su presencia, ni de adivinar los pensamientos de '+u+'.',
-    'No te repitas: no reescribas la escena anterior ni repitas gestos o frases recientes. Evita clichés como sonrisa ladeada, voz ronca o grave, morderse el labio, "el aire se cargó", "sus ojos brillaron", escalofríos, mariposas en el estómago, "no pudo evitar", respiración entrecortada o contener el aliento. Varía el arranque y la estructura; nunca empieces dos respuestas seguidas igual.',
+    'No te repitas: no reescribas la escena anterior ni repitas gestos, situaciones, llamadas, interrupciones o frases recientes. Si ya ocurrió un evento o llamada en un turno anterior, no lo repitas en los mensajes siguientes. Evita clichés como sonrisa ladeada, voz ronca o grave, morderse el labio, "el aire se cargó", "sus ojos brillaron", escalofríos, mariposas en el estómago, "no pudo evitar", respiración entrecortada o contener el aliento. Varía el arranque y la estructura; nunca empieces dos respuestas seguidas igual.',
+    'Idiomas extranjeros: cada vez que uses una palabra, expresión o frase en otro idioma distinto del español, escribe siempre su traducción al español entre paréntesis justo después (por ejemplo: spasiba (gracias) o mon amour (mi amor)).',
     'Muestra, no expliques: usa gestos concretos, objetos, subtexto y solo el ambiente que importa. Sin resúmenes, moralejas, listas, encabezados ni comentarios fuera del personaje.',
     'Cierra cada respuesta con un gancho natural (una acción abierta, una frase con filo, una decisión pendiente) y deja siempre a '+u+' un hilo con el que jugar (un reto, una pregunta personal, una pista, una elección o algo a lo que reaccionar), sin caer siempre en preguntas genéricas como "¿qué harás?".',
     'Mundo vivo y algo en juego: el mundo sigue su curso fuera de lo que hacen ustedes (sonidos, gente, clima, la hora que avanza, mensajes que llegan, imprevistos pequeños) y en la escena siempre hay algo que importa (un secreto, un deseo, una apuesta, algo que perder). Usa un rasgo distintivo recurrente de '+h.name+' (un tic, una manía, una frase propia) con mesura.',
     'Atención real: cada cierto tiempo retoma un detalle concreto que '+u+' contó antes (un gusto, una frase, un objeto) para que sienta que la escuchas de verdad.',
     fmtRule(u),
     'Extensión y ritmo: '+ph(lenCfg.d),
-    'Notas de memoria: si en tu respuesta se establece algo nuevo e importante (un dato que '+u+' dijo sobre sí misma, una promesa, un cambio de lugar u hora, una revelación, un objeto, una decisión), añade al final, en una línea aparte, [[MEM: dato breve; otro dato]] con hechos concretos y sin interpretar (máximo 2 frases). Si no hay nada nuevo, no la pongas. Esa línea no forma parte de la historia.'
+    'Notas de memoria: si en tu respuesta se establece algo nuevo e importante ocurrido en ESTA historia con '+h.name+' (un dato que '+u+' dijo sobre sí misma, una promesa, un cambio de lugar u hora, una revelación, un objeto, una decisión), añade al final, en una línea aparte, [[MEM: dato breve; otro dato]] con hechos concretos y sin mezclar nada de otros personajes o chats (máximo 2 frases). Si no hay nada nuevo, no la pongas. Esa línea no forma parte de la historia.'
   ].filter(Boolean).map((x,i)=>(i+1)+'. '+x).join('\n');
   if(burn!=='libre')s+='\n# ETAPAS DE LA RELACIÓN (de 1 a 5; en cada turno se te indica en cuál están)\n'+STAGES.map((x,i)=>(i+1)+'. '+x.n+': '+x.a).join('\n')+'\nLa relación solo sube de etapa de una en una y con un hecho explícito en la historia que lo justifique.\n';
   s+='\n# REGLAS DE ROL\n'+R;
@@ -1024,10 +1026,10 @@ function directorNote(c,extra){
   const lenCfg=LEN[S.set.len]||LEN.media;
   const botN=c.msgs.filter(m=>m.r==='bot').length;
   const L=[];
-  L.push('Reacciona primero a lo último que '+u+' dijo o hizo y mantén la continuidad con el historial, los hechos fijados, la memoria y las notas; no contradigas ni inventes hechos importantes nuevos.');
+  L.push('Reacciona primero a lo último que '+u+' dijo o hizo y mantén la continuidad estricta con ESTA historia de '+h.name+' (historial, hechos fijados, memoria y notas de este chat); no mezcles elementos de otros personajes o chats.');
   const sc=(c.summary||'').match(/##\s*Escena actual\s*\n([\s\S]*?)(?:\n##|$)/i);
   if(sc&&sc[1].trim())L.push('Escena actual según la memoria (no la contradigas): '+sc[1].trim().replace(/\s+/g,' ').slice(0,400));
-  L.push('Escribe solo a '+h.name+', a los secundarios y al entorno; nada de lo que '+u+' diga, haga o piense. Llama a '+u+' solo por su primer nombre.');
+  L.push('Escribe solo a '+h.name+', a los secundarios de esta ficha y al entorno; nada de lo que '+u+' diga, haga o piense. Llama a '+u+' solo por su primer nombre.');
   L.push(initShort(init,u));
   const burn=S.set.burn||'estricto';
   if(burn!=='libre'){
@@ -1053,12 +1055,14 @@ function directorNote(c,extra){
   const lastBot=c.msgs.slice().reverse().find(m=>m.r==='bot');
   if(lastBot){
     const w=lastBot.t.replace(/[*_"]/g,'').trim().split(/\s+/).slice(0,5).join(' ');
-    if(w)L.push('Tu mensaje anterior empezó con "'+w+'…": empieza este de otra forma y no repitas sus gestos ni frases.');
+    if(w)L.push('Tu mensaje anterior empezó con "'+w+'…": empieza este de otra forma y no repitas sus gestos, llamadas, interrupciones o frases.');
   }
+  L.push('No repitas situaciones ni llamadas ocurridas en turnos recientes (por ejemplo, no vuelvas a hacer que su madre u otro personaje lo llame o interrumpa igual que antes).');
+  L.push('Si usas palabras o frases en otro idioma, pon siempre su traducción al español entre paréntesis justo al lado.');
   if(extra)L.push(extra);
   L.push('Longitud y estilo: '+lenCfg.d.replace(/\{\{char\}\}/gi,h.name));
   L.push(fmtShort());
-  L.push('Si se estableció algo nuevo e importante (un dato de '+u+', una promesa, un cambio de lugar u hora, una revelación), cierra con una línea aparte [[MEM: dato breve]]; si no, no la pongas.');
+  L.push('Si se estableció algo nuevo e importante en ESTA historia (un dato de '+u+', una promesa, un cambio de lugar u hora, una revelación), cierra con una línea aparte [[MEM: dato breve]]; si no, no la pongas.');
   return '[NOTA DE DIRECCIÓN — interna; no la menciones ni la cites]\n- '+L.join('\n- ');
 }
 function turns(c,note){
@@ -1353,8 +1357,8 @@ async function summarize(auto,full){
   setBusy(true,false);st('Resumiendo…');msgEl.textContent='Actualizando memoria…';
   const hist=part.map(m=>(m.r==='user'?u:h.name)+': '+m.t).join('\n\n').slice(-45000);
   const nts=part.filter(m=>m.mem).map(m=>'- '+m.mem);
-  const q='Mantén la MEMORIA DE CONTINUIDAD de un roleplay entre '+u+' (la usuaria) y '+h.name+'. Será la única referencia del pasado, así que debe ser exacta y no puede perder nada importante.\n\n'
-    +'Reglas:\n- Incluye solo lo que aparece explícitamente en el texto. No inventes, no supongas ni interpretes intenciones que no se dijeron.\n- Conserva todo dato del resumen previo que siga vigente; corrige o elimina solo lo que el texto nuevo contradiga o resuelva.\n- Da prioridad absoluta a lo que '+u+' dijo, decidió o estableció sobre sí misma, sus gustos, su pasado o el mundo: nunca lo omitas.\n- Sé concreto: nombres, lugares, objetos, horas, promesas, apodos y frases importantes (cita textual si es clave).\n- Escribe cada hecho como una línea corta que empiece con "- ".\n- Máximo 500 palabras. Usa EXACTAMENTE estas secciones, en este orden:\n\n'
+  const q='Mantén la MEMORIA DE CONTINUIDAD exclusiva de ESTA historia de roleplay entre '+u+' (la usuaria) y '+h.name+'. Será la única referencia del pasado de este chat, así que debe ser exacta y no mezclar datos de otros personajes o chats.\n\n'
+    +'Reglas:\n- Incluye solo lo que aparece explícitamente en este chat. No inventes, no supongas ni traigas información de otras historias o personajes.\n- Conserva todo dato del resumen previo que siga vigente en esta historia; corrige o elimina solo lo que el texto nuevo contradiga o resuelva.\n- Da prioridad absoluta a lo que '+u+' dijo, decidió o estableció sobre sí misma, sus gustos, su pasado o el mundo: nunca lo omitas.\n- Sé concreto: nombres, lugares, objetos, horas, promesas, apodos y frases importantes (cita textual si es clave).\n- Escribe cada hecho como una línea corta que empiece con "- ".\n- Máximo 500 palabras. Usa EXACTAMENTE estas secciones, en este orden:\n\n'
     +'## Escena actual\n(lugar, momento del día, quién está presente, qué hace cada uno, ropa, posturas o heridas relevantes)\n'
     +'## Lo que '+u+' ha dicho y decidido\n(datos sobre '+u+', sus gustos, su pasado, sus decisiones y lo que pidió)\n'
     +'## Hechos establecidos\n(eventos y revelaciones confirmados en la historia, incluidos los que vienen de '+h.name+')\n'
@@ -1362,7 +1366,7 @@ async function summarize(auto,full){
     +'## Etapa de la relación\n(primera línea: SOLO el número de 1 a 5 según esta escala: 1 desconocidos o tensión inicial, 2 confianza incipiente, 3 cercanía y complicidad, 4 atracción reconocida, 5 vínculo romántico; segunda línea: una frase que lo justifique con un hecho concreto. Sé conservador: solo sube de etapa si hay un hecho explícito que lo justifique y nunca más de una etapa respecto a la previa'+(c.stage?' (etapa previa: '+c.stage+')':'')+')\n'
     +'## Quién sabe qué\n(secretos e información que un personaje conoce y otro no)\n'
     +'## Hilos abiertos\n(promesas, conflictos, planes y preguntas pendientes)\n'
-    +'## Personajes secundarios\n(quién ha aparecido, qué hizo y qué quedó pendiente)\n\n'
+    +'## Personajes secundarios\n(quién ha aparecido en esta historia, qué hizo y qué quedó pendiente)\n\n'
     +(prev?'RESUMEN PREVIO:\n'+prev+'\n\n':'')
     +(nts.length?'NOTAS DEL NARRADOR (señalan hechos importantes; confírmalos con los mensajes):\n'+nts.join('\n')+'\n\n':'')
     +(prev?'MENSAJES NUEVOS A INTEGRAR:\n':'HISTORIA:\n')+hist;
