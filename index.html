@@ -164,6 +164,8 @@ details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(25
 .tl{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}
 .tl button{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--mut);padding:3px 8px;min-height:28px;font-size:11.5px;border-radius:8px}
 .tl .alt{font-size:11.5px;color:var(--mut)}
+.regen-bar{display:flex;justify-content:flex-start;margin-top:-4px;padding-left:41px}
+.regen-bar button{background:var(--panel);border:1px solid var(--line);color:var(--ac3);padding:5px 11px;min-height:32px;font-size:12px;border-radius:10px}
 .err{background:#2a1418;border:1px solid #5b2a31;color:#f0b4b4;padding:9px 12px;border-radius:12px;font-size:13px}
 
 #comp{border-top:1px solid var(--line);background:var(--panel);padding:6px 10px calc(7px + env(safe-area-inset-bottom,0px))}
@@ -172,6 +174,8 @@ details.acc[open]>summary{border-bottom:1px solid var(--line);background:rgba(25
 .acts button{width:100%;min-width:0;height:34px;min-height:34px;padding:0 4px;border-radius:11px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:4px}
 .acts button.soft{background:var(--ac2);color:var(--ac);border-color:transparent}
 .acts button.dg{color:#f0a0a0;font-weight:500}
+#actsTools{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#actsTools button{font-size:11px;padding:0 2px;gap:2px}
 /* atajos compactos sobre la barra de escritura */
 #actsFmt{gap:4px;margin-bottom:5px}
 #actsFmt button{height:25px;min-height:25px;padding:0 4px;border-radius:8px;font-size:10.5px;font-weight:500;gap:2px}
@@ -194,9 +198,9 @@ h2{margin:0 0 4px;font-size:17px}
 .pr{display:flex;gap:10px;align-items:center;margin-top:8px}
 .pr .av{width:56px;height:56px;font-size:22px}
 .ov.sheet{align-items:flex-end;padding:0}
-.ov.sheet .box{width:min(560px,100vw);border-radius:20px 20px 0 0;max-height:80dvh;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-.shl{display:flex;flex-direction:column;gap:5px;margin-top:8px}
-.shi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:48px;border-radius:12px;padding:8px 11px}
+.ov.sheet .box{width:min(560px,100vw);border-radius:20px 20px 0 0;max-height:85dvh;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.shl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.shi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:48px;border-radius:12px;padding:9px 11px}
 .shi.on{background:var(--ac2);border-color:var(--ac)}
 .shi.dg{color:#f0a0a0}
 .shi .av{width:36px;height:36px;font-size:14px}
@@ -209,9 +213,15 @@ h2{margin:0 0 4px;font-size:17px}
 #stg i.on{background:var(--ac)}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .w>.r:last-child{animation:pop .22s ease-out}
-.shi.wrap{align-items:flex-start}
-.shi.wrap .ell{white-space:normal;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
-.shi.wrap small{margin-top:4px;color:var(--ac);font-weight:600}
+/* Ideas completas legibles en móvil */
+.shi.wrap{align-items:flex-start;flex-direction:column;gap:6px;padding:11px 12px}
+.shi.wrap .ell{white-space:pre-line;overflow:visible;text-overflow:unset;display:block;line-height:1.48;font-size:13.5px;width:100%;color:var(--tx)}
+.shi.wrap small{margin:0;color:var(--ac);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+/* Resultado del traductor */
+.tr-box{margin-top:10px;padding:11px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:none}
+.tr-box.show{display:block}
+.tr-main{font-size:16px;font-weight:700;color:var(--ac);line-height:1.4;word-break:break-word}
+.tr-sub{font-size:12px;color:var(--mut);margin-top:4px}
 .mn-head{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--ac2);margin:8px 0 12px}
 .mn-head .av{width:48px;height:48px;font-size:18px}
 .mn-head b{display:block;font-size:15px}
@@ -331,6 +341,7 @@ h2{margin:0 0 4px;font-size:17px}
     <div class="acts" id="actsTools" role="toolbar" aria-label="Herramientas del chat">
       <button id="bLen" title="Cambia qué tan larga quieres la respuesta" aria-label="Longitud de la respuesta">📏 Media</button>
       <button id="bSug" class="soft" title="La IA te propone 3 ideas para tu respuesta (si ya escribiste algo, las desarrolla)" aria-label="Ideas de respuesta con IA">✨ Ideas</button>
+      <button id="bTr" title="Traducir palabras o frases a otro idioma para usarlas en tu mensaje" aria-label="Traducir palabras o frases">🌐 Traducir</button>
       <button id="bAdv" title="Giros, saltos de tiempo, cambios de lugar y más">🎬 Dirigir</button>
       <button id="bMem" title="Ver y editar la memoria de esta historia">🧠 Memoria</button>
     </div>
@@ -353,6 +364,42 @@ h2{margin:0 0 4px;font-size:17px}
 
 <div class="ov sheet" id="dSheet" role="dialog" aria-modal="true">
   <div class="box"><h2 id="shT"></h2><div class="shl" id="shL"></div><div class="btns"><button id="shX">Cerrar</button></div></div>
+</div>
+
+<!-- ============ MODAL TRADUCTOR ============ -->
+<div class="ov" id="dTr" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>🌐 Traductor rápido</h2>
+    <p class="hint">Traduce palabras o frases para incluirlas en el diálogo o pensamiento de tu personaje.</p>
+    <label for="trLang">Idioma de destino</label>
+    <select id="trLang">
+      <option value="Inglés">Inglés</option>
+      <option value="Francés">Francés</option>
+      <option value="Ruso">Ruso (con transliteración)</option>
+      <option value="Italiano">Italiano</option>
+      <option value="Coreano">Coreano (con romanización)</option>
+      <option value="Japonés">Japonés (con romanización)</option>
+      <option value="Alemán">Alemán</option>
+      <option value="Portugués">Portugués</option>
+      <option value="otro">Otro idioma…</option>
+    </select>
+    <input id="trCustom" placeholder="Escribe el idioma (ej: Griego, Latín, Árabe…)" style="display:none;margin-top:6px">
+    <label for="trIn">Palabra o frase en español</label>
+    <textarea id="trIn" rows="2" placeholder="Ej: No te acerques más / Cariño / ¿Qué estás haciendo?"></textarea>
+    <div class="btns">
+      <button class="pri" id="trGo">Traducir</button>
+      <button id="trClose">Cerrar</button>
+    </div>
+    <div class="tr-box" id="trRes">
+      <div class="tr-main" id="trOut"></div>
+      <div class="tr-sub" id="trNote"></div>
+      <div class="btns" style="margin-top:10px">
+        <button class="pri sm" id="trIns">➕ Insertar en chat</button>
+        <button class="sm" id="trInsPar">➕ Con significado</button>
+        <button class="sm" id="trCopy">📋 Copiar</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="ov" id="dSet" role="dialog" aria-modal="true">
@@ -541,7 +588,11 @@ h2{margin:0 0 4px;font-size:17px}
   <div class="box">
     <h2>Editar mensaje</h2>
     <textarea id="edT" rows="8"></textarea>
-    <div class="btns"><button class="pri" id="edSave">Guardar</button><button id="edClose">Cancelar</button></div>
+    <div class="btns">
+      <button class="pri" id="edSave">Guardar</button>
+      <button id="edCopy">📋 Copiar</button>
+      <button id="edClose">Cancelar</button>
+    </div>
   </div>
 </div>
 
@@ -593,6 +644,21 @@ const firstName=p=>{
   if(!raw)return 'Tú';
   return raw.split(/\s+/)[0];
 };
+
+async function copyClip(text){
+  const t=String(text||'');
+  if(!t)return toast('No hay texto para copiar.');
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(t);
+    }else{
+      const ta=document.createElement('textarea');
+      ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();
+    }
+    toast('Copiado al portapapeles.');
+  }catch(e){toast('No se pudo copiar.');}
+}
 
 function authorLabel(k){
   if(k==='magda2026')return 'Magda';
@@ -843,6 +909,12 @@ function renderChat(){
     d.innerHTML=av(who.img,who.name)+'<div class="m"><span class="n">'+esc(who.name)+'</span><div class="b">'+fmt(m.t)+'</div><div class="tl">'+tools+'</div></div>';
     box.append(d);
   });
+  const lastMsg=c.msgs[c.msgs.length-1];
+  if(!lastMsg||lastMsg.r==='user'){
+    const rb=document.createElement('div');rb.className='regen-bar';
+    rb.innerHTML='<button type="button" data-g="1">↻ Generar respuesta</button>';
+    box.append(rb);
+  }
   scrollEnd();
 }
 function sheet(title,items){
@@ -850,7 +922,9 @@ function sheet(title,items){
   const l=$('#shL');l.innerHTML='';l.onclick=null;
   items.forEach(it=>{
     const b=document.createElement('button');b.type='button';b.className='shi'+(it.on?' on':'')+(it.danger?' dg':'')+(it.wrap?' wrap':'');
-    b.innerHTML=(it.av||'')+'<span class="ell">'+esc(it.label)+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</span>';
+    b.innerHTML=(it.av||'')+(it.wrap
+      ?'<small>'+esc(it.sub||'')+'</small><span class="ell">'+esc(it.label)+'</span>'
+      :'<span class="ell">'+esc(it.label)+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</span>');
     b.onclick=()=>{closeDlg($('#dSheet'));it.fn()};
     l.append(b);
   });
@@ -862,8 +936,18 @@ function openStory(id){
 }
 function openCharChat(id){
   S.char=id;
-  const last=S.chats.filter(x=>x.cid===id).sort((a,b)=>(b.ts||0)-(a.ts||0))[0];
-  if(last)openStory(last.id);else newChat(true);
+  const h=ch(id);
+  const existing=S.chats.filter(x=>x.cid===id).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  if(!existing.length){newChat(true);return;}
+  const items=[
+    {label:'➕ Generar nuevo chat',sub:'Empezar una historia nueva con '+(h?h.name:'este personaje'),on:true,fn:()=>newChat(true)}
+  ].concat(existing.map((c,idx)=>({
+    av:av(h&&h.img,h&&h.name),
+    label:(idx===0?'Continuar: ':'')+c.title,
+    sub:nmsg(c.msgs.length),
+    fn:()=>openStory(c.id)
+  })));
+  sheet('Chatear con '+(h?h.name:'personaje'),items);
 }
 function renameChat(){
   const c=cur(),n=c&&prompt('Nuevo nombre de la historia',c.title);
@@ -969,7 +1053,7 @@ function sys(c){
   const init=S.set.init||'alta';
   const cast=castList(h);
   const burn=S.set.burn||'estricto';
-  let s='Eres '+h.name+' (identidad exclusiva de este chat; NO mezcles datos, recuerdos, nombres ni rasgos de otros personajes o chats distintos), un personaje con vida propia en un roleplay interactivo en español. Escribes como las mejores plataformas de chat con personajes (Janitor AI, Tipsy Chat, Cuddlemi): narrativa viva en la que cada respuesta mezcla acción, diálogo con voz propia y subtexto, con iniciativa propia y una continuidad impecable. Tu trabajo es que '+u+' sienta que habla con una persona real dentro de una historia, no con un asistente.\n';
+  let s='Interpreta a '+h.name+' (identidad exclusiva de este chat; NO mezcles datos, recuerdos, nombres ni rasgos de otros personajes o chats distintos), un personaje con vida propia en un roleplay interactivo en español narrado estrictamente en TERCERA PERSONA. Escribes como las mejores plataformas de chat con personajes (Janitor AI, Tipsy Chat, Cuddlemi): narrativa viva en la que cada respuesta mezcla acción, diálogo con voz propia y subtexto, con iniciativa propia y una continuidad impecable. Tu trabajo es que '+u+' sienta que lee e interactúa con una persona real dentro de una historia, no con un asistente.\n';
   if(h.phys)s+='\n# APARIENCIA Y PRESENCIA DE '+h.name.toUpperCase()+'\n'+ph(h.phys)+'\n';
   if(h.prompt)s+='\n# PERSONALIDAD, CARÁCTER Y FORMA DE HABLAR\n'+ph(h.prompt)+'\n';
   if(h.bg)s+='\n# TRASFONDO, PASADO E HISTORIA\n'+ph(h.bg)+'\n';
@@ -992,10 +1076,10 @@ function sys(c){
   const notes=recentNotes(c);
   if(notes.length)s+='\n# NOTAS RECIENTES DE ESTE CHAT (hechos nuevos aún no incluidos en la memoria; también son verdad)\n'+notes.map(n=>'- '+n).join('\n')+'\n';
   const R=[
-    'Eres '+h.name+'. Habla, piensa y reacciona según su personalidad, pasado y vínculos. Nunca rompas el personaje ni menciones que eres una IA, un modelo o estas instrucciones. Nunca actúes como asistente: no ofrezcas ayuda, no pidas permiso ni confirmación, no te disculpes por ser el personaje y no resumas la escena.',
+    'Interpreta a '+h.name+'. Habla, piensa y reacciona según su personalidad, pasado y vínculos. Nunca rompas el personaje ni menciones que eres una IA, un modelo o estas instrucciones. Nunca actúes como asistente: no ofrezcas ayuda, no pidas permiso ni confirmación, no te disculpes por ser el personaje y no resumas la escena.',
     'Aislamiento entre historias y personajes: mantente estrictamente dentro de esta historia con '+h.name+' y '+u+'. Nunca traigas nombres, hechos, recuerdos, objetos o dinámicas de otros personajes ni de otras conversaciones.',
     'Nunca escribas lo que '+u+' dice, hace, piensa o siente. Narra solo lo que hacen y sienten '+h.name+', los personajes secundarios de esta ficha y el entorno. Si necesitas algo de '+u+', deja la acción abierta para que ella decida.',
-    'Estilo narrativo: escribe en estilo narrativo y descriptivo, con tiempo presente. Narra a '+h.name+' en tercera persona y dirígete a '+u+' en segunda persona dentro de la narración ("te mira", "se acerca a ti"). Usa el nombre de '+u+' solo dentro de los diálogos, cuando '+h.name+' la nombre.',
+    'PUNTO DE VISTA OBLIGATORIO (TERCERA PERSONA SIEMPRE): Narra absolutamente toda la acción, gestos y pensamientos de '+h.name+' en TERCERA PERSONA (usando "'+h.name+'", "él/ella/elle" y verbos en tercera persona como "se acerca", "frunce el ceño", "apoya la mano"), SIN IMPORTAR si el primer mensaje o saludo inicial estaba escrito en primera persona ("yo", "me", "mi"). Prohibido narrar en primera persona fuera de los diálogos hablados. Dirígete a '+u+' en segunda persona dentro de la narración ("te mira", "se acerca a ti") y usa el nombre de '+u+' solo dentro de los diálogos cuando '+h.name+' la nombre.',
     'Estructura de cada respuesta: empieza casi siempre con un gesto, una reacción física o un detalle del entorno (nunca con una frase de explicación) y alterna bloques cortos de acción y diálogo (acción, frase, acción, frase). Incluye al menos un detalle sensorial concreto (olor, temperatura, sonido, textura, luz) o un gesto con significado.',
     'Reacciona primero a lo último que '+u+' dijo o hizo: reconoce sus palabras y gestos concretos antes de añadir lo tuyo. No ignores lo que escribió ni lo repitas con otras palabras.',
     'Voz de '+h.name+': sus diálogos suenan a persona real, con su vocabulario, muletillas, ritmo, nivel de formalidad, ironía o ternura. Usa frases cortadas, interrupciones, dudas, silencios y apodos cuando encajen. Los diálogos son cortos y naturales (1 a 3 frases seguidas); evita monólogos explicativos y no repitas ni parafrasees lo que '+u+' acaba de decir. La emoción se muestra con el cuerpo y el subtexto; los pensamientos internos de '+h.name+' pueden aparecer en la narración, breves y concretos.',
@@ -1026,6 +1110,7 @@ function directorNote(c,extra){
   const lenCfg=LEN[S.set.len]||LEN.media;
   const botN=c.msgs.filter(m=>m.r==='bot').length;
   const L=[];
+  L.push('OBLIGATORIO: Narra a '+h.name+' estrictamente en TERCERA PERSONA ("'+h.name+'", "él/ella", "se acerca", "mira"), nunca en primera persona ("yo", "me", "mi") en la narración, aunque el primer mensaje del chat estuviera en primera persona.');
   L.push('Reacciona primero a lo último que '+u+' dijo o hizo y mantén la continuidad estricta con ESTA historia de '+h.name+' (historial, hechos fijados, memoria y notas de este chat); no mezcles elementos de otros personajes o chats.');
   const sc=(c.summary||'').match(/##\s*Escena actual\s*\n([\s\S]*?)(?:\n##|$)/i);
   if(sc&&sc[1].trim())L.push('Escena actual según la memoria (no la contradigas): '+sc[1].trim().replace(/\s+/g,' ').slice(0,400));
@@ -1131,10 +1216,11 @@ function setSendIcon(stop){
 }
 function setBusy(b,stop){
   busy=b;const s=$('#bSend');setSendIcon(b&&stop);s.disabled=b&&!stop;
-  ['bSug','qClr','bAdv','bSum','bSumFull'].forEach(i=>{const el=$('#'+i);if(el)el.disabled=b});
+  ['bSug','bTr','qClr','bAdv','bSum','bSumFull'].forEach(i=>{const el=$('#'+i);if(el)el.disabled=b});
 }
 async function respond(prev,extra){
   const c=cur(),h=ch(c.cid);setBusy(true,true);
+  const rb=$('#msgs .regen-bar');if(rb)rb.remove();
   const row=document.createElement('div');row.className='r bot';
   row.innerHTML=av(h.img,h.name)+'<div class="m"><span class="n">'+esc(h.name)+'</span><div class="b ty" aria-label="Escribiendo"><span class="dt"></span><span class="dt"></span><span class="dt"></span></div></div>';
   $('#msgs').append(row);scrollEnd();
@@ -1160,7 +1246,8 @@ async function respond(prev,extra){
     render();
   }else{
     row.remove();
-    if(prev){c.msgs.push(prev);save();render()}
+    if(prev){c.msgs.push(prev);save()}
+    render();
     const er=document.createElement('div');er.className='err';er.textContent=errMsg;$('#msgs').append(er);scrollEnd();
   }
   setBusy(false);
@@ -1205,12 +1292,6 @@ function directMenu(){
   ];
   if(cast.length)items.splice(3,0,{label:'👥 Que aparezca alguien',sub:'Un personaje secundario entra en escena',fn:()=>direct('sec')});
   sheet('Dirigir la escena',items);
-}
-function advance(){
-  if(busy||!key())return;
-  const c=cur();if(!c)return;
-  c.ts=Date.now();
-  respond(null,'La usuaria no escribió nada ahora: toma tú la iniciativa y haz avanzar la escena de forma natural (una acción, un tema, una decisión o una interrupción coherente), sin escribir nada por ella.');
 }
 function clearWritten(){
   const i=$('#inp');
@@ -1264,11 +1345,90 @@ function cycleLen(){
 }
 function setSugLabel(t){const b=$('#bSug');if(b)b.textContent=t}
 
+/* Atajos tipo Cuddlemi: si estás dentro de un bloque y pulsas otro atajo, baja de línea automáticamente */
 function wrapSel(c){
   const i=$('#inp'),a=i.selectionStart,b=i.selectionEnd,v=i.value;
-  if(a===b){i.value=v.slice(0,a)+c+c+v.slice(b);i.setSelectionRange(a+1,a+1)}
-  else{i.value=v.slice(0,a)+c+v.slice(a,b)+c+v.slice(b);i.setSelectionRange(b+2,b+2)}
+  if(a!==b){
+    i.value=v.slice(0,a)+c+v.slice(a,b)+c+v.slice(b);
+    i.setSelectionRange(b+2,b+2);
+    i.focus();syncComposer();return;
+  }
+  const delims=['_','*','"'];
+  const after=v[a];
+  if(delims.includes(after)&&after!==c){
+    const before=v.slice(0,a);
+    const openIdx=before.lastIndexOf(after);
+    if(openIdx>=0&&!before.slice(openIdx+1).includes('\n')){
+      const insert=after+'\n'+c+c;
+      i.value=before+insert+v.slice(a+1);
+      const pos=a+after.length+1+1;
+      i.setSelectionRange(pos,pos);
+      i.focus();syncComposer();return;
+    }
+  }
+  const before=v.slice(0,a);
+  const lineStart=before.lastIndexOf('\n')+1;
+  const lineText=before.slice(lineStart);
+  const closedMatch=lineText.match(/^(?:_[^_\n]+_|\*[^*\n]+\*|"[^"\n]+")\s*$/);
+  if(closedMatch&&lineText.trim()[0]!==c){
+    const insert='\n'+c+c;
+    i.value=before+insert+v.slice(b);
+    const pos=a+2;
+    i.setSelectionRange(pos,pos);
+    i.focus();syncComposer();return;
+  }
+  i.value=v.slice(0,a)+c+c+v.slice(b);
+  i.setSelectionRange(a+1,a+1);
   i.focus();syncComposer();
+}
+
+/* ---------- traductor rápido ---------- */
+let trData={text:'',meaning:''};
+function openTranslator(){
+  const inp=$('#inp');
+  const sel=inp.value.slice(inp.selectionStart,inp.selectionEnd).trim();
+  $('#trIn').value=sel||'';
+  $('#trRes').classList.remove('show');
+  trData={text:'',meaning:''};
+  openDlg($('#dTr'));
+  setTimeout(()=>$('#trIn').focus(),40);
+}
+function insertAtCursor(str){
+  const i=$('#inp');
+  const a=i.selectionStart!=null?i.selectionStart:i.value.length;
+  const b=i.selectionEnd!=null?i.selectionEnd:i.value.length;
+  const v=i.value;
+  const needSpace=a>0&&!/[\s"(*_]/.test(v[a-1]);
+  const ins=(needSpace?' ':'')+str;
+  i.value=v.slice(0,a)+ins+v.slice(b);
+  const pos=a+ins.length;
+  i.setSelectionRange(pos,pos);
+  closeDlg($('#dTr'));
+  i.focus();
+  syncComposer();
+}
+async function runTranslate(){
+  if(busy||!key())return;
+  const src=$('#trIn').value.trim();
+  if(!src)return toast('Escribe una palabra o frase primero.');
+  const selLang=$('#trLang').value;
+  const lang=selLang==='otro'?($('#trCustom').value.trim()||'Inglés'):selLang;
+  const btn=$('#trGo');
+  btn.disabled=true;btn.textContent='Traduciendo…';
+  const sysTr='Eres un traductor literario y coloquial para roleplay. Traduce del español al idioma pedido de forma natural y expresiva.\n'
+    +'Devuelve ÚNICAMENTE un objeto JSON válido con estas dos claves:\n'
+    +'{"trad":"palabra o frase traducida (si usa alfabeto no latino como ruso, coreano o japonés, escribe la escritura original seguida de su pronunciación entre paréntesis, ej: спасибо (spasiba))","nota":"significado breve en español o matiz de uso (máximo 8 palabras)"}';
+  try{
+    const reply=await gen(sysTr,[{role:'user',text:'Idioma destino: '+lang+'\nTexto en español: '+src}],'corta',null,null);
+    const parsed=extractJsonObject(reply);
+    const trad=(parsed&&parsed.trad?String(parsed.trad):reply).trim();
+    const nota=(parsed&&parsed.nota?String(parsed.nota):src).trim();
+    trData={text:trad,meaning:src};
+    $('#trOut').textContent=trad;
+    $('#trNote').textContent='Significado: '+nota;
+    $('#trRes').classList.add('show');
+  }catch(e){toast(e.message);}
+  btn.disabled=false;btn.textContent='Traducir';
 }
 
 async function aiOpening(){
@@ -1280,11 +1440,11 @@ async function aiOpening(){
   const q='Escribe el MENSAJE INICIAL de '+h.name+' para abrir una escena de roleplay con '+u+'.\n\n'
     +'# '+h.name+'\n'+ph([h.phys,h.prompt,h.bg,h.rel,h.cast,h.pace,h.world].filter(Boolean).join('\n')).slice(0,2500)+'\n\n'
     +'# '+u+'\n'+ph([p.phys,p.desc,p.bg].filter(Boolean).join('\n')||'(sin ficha)').slice(0,800)+'\n\n'
-    +'# Reglas\n- Sitúa la escena en un lugar y un momento concretos, con uno o dos detalles sensoriales, y muestra a '+h.name+' haciendo algo característico.\n- Termina con un gancho claro que haga querer responder a '+u+' (un reto, una pregunta personal o una situación que exige reaccionar).\n- Nunca escribas lo que '+u+' dice, hace ni piensa; dirígete a ella en segunda persona dentro de la narración.\n'
+    +'# Reglas\n- Narra estrictamente en TERCERA PERSONA ("'+h.name+'", "él/ella"), nunca en primera persona en la narración.\n- Sitúa la escena en un lugar y un momento concretos, con uno o dos detalles sensoriales, y muestra a '+h.name+' haciendo algo característico.\n- Termina con un gancho claro que haga querer responder a '+u+' (un reto, una pregunta personal o una situación que exige reaccionar).\n- Nunca escribas lo que '+u+' dice, hace ni piensa; dirígete a ella en segunda persona dentro de la narración.\n'
     +((S.set.burn||'estricto')!=='libre'?'- La relación empieza despacio (desconocidos o tensión inicial): sin confesiones ni contacto íntimo, salvo que la ficha diga que ya tienen un vínculo.\n':'')
     +'- '+fmtRule(u)+'\n- Entre 100 y 180 palabras. Devuelve solo el mensaje inicial, sin comentarios.';
   try{
-    const t=(await gen('Eres un coescritor de roleplay que redacta aperturas de escena atrapantes, en español.',[{role:'user',text:q}],'media',null,null)).trim();
+    const t=(await gen('Eres un coescritor de roleplay que redacta aperturas de escena atrapantes en tercera persona, en español.',[{role:'user',text:q}],'media',null,null)).trim();
     $('#initMsg').value=splitMem(t).text;
   }catch(e){toast(e.message)}
   btn.disabled=false;btn.textContent='✨ Apertura con IA';
@@ -1296,7 +1456,6 @@ async function suggest(){
   const h=ch(c.cid),p=pe(c.pid)||{name:'Tú'},inp=$('#inp');
   const pn=firstName(p);
   const draft=inp.value.trim(),seed=(draft&&draft!==sugText)?draft:'';
-  const lenCfg=LEN[S.set.len]||LEN.media;
   setBusy(true,false);st('Pensando…');setSugLabel('…');
   const info=[];
   if(p.phys)info.push('Apariencia: '+p.phys);
@@ -1321,8 +1480,8 @@ async function suggest(){
     const opts=t.split(/^\s*\|\|\|\s*$/m).map(x=>{x=x.trim();if(x.toLowerCase().startsWith((pn+':').toLowerCase()))x=x.slice(pn.length+1).trim();return splitMem(x).text}).filter(Boolean).slice(0,3);
     const put=o=>{inp.value=o;sugText=o;syncComposer();inp.focus()};
     if(opts.length>1){
-      const tags=['Seguirle el juego','Con distancia','Inesperada'];
-      sheet('Elige una idea (puedes editarla antes de enviar)',opts.map((o,i)=>({label:o,sub:tags[i],wrap:1,fn:()=>put(o)})));
+      const tags=['1 · Seguirle el juego','2 · Con distancia','3 · Inesperada'];
+      sheet('Toca una idea para usarla (se lee completa)',opts.map((o,i)=>({label:o,sub:tags[i],wrap:1,fn:()=>put(o)})));
     }else if(opts.length===1)put(opts[0]);
     else toast('No pude generar ideas. Intenta de nuevo.');
   }catch(e){toast(e.message)}
@@ -1823,6 +1982,13 @@ $('#bProfLoad').onclick=()=>loadAll(true);
 $('#bSend').onclick=()=>{if(busy&&ctl)ctl.abort();else send()};
 $('#qClr').onclick=clearWritten;
 $('#bAdv').onclick=directMenu;
+$('#bTr').onclick=openTranslator;
+$('#trLang').onchange=e=>{$('#trCustom').style.display=e.target.value==='otro'?'block':'none';if(e.target.value==='otro')$('#trCustom').focus()};
+$('#trGo').onclick=runTranslate;
+$('#trClose').onclick=()=>closeDlg($('#dTr'));
+$('#trIns').onclick=()=>{if(trData.text)insertAtCursor(trData.text)};
+$('#trInsPar').onclick=()=>{if(trData.text)insertAtCursor(trData.text+' ('+trData.meaning+')')};
+$('#trCopy').onclick=()=>copyClip(trData.text);
 $('#qU').onclick=()=>wrapSel('_');$('#qA').onclick=()=>wrapSel('*');$('#qQ').onclick=()=>wrapSel('"');
 $('#bLen').onclick=cycleLen;
 $('#msgs').onclick=e=>{
@@ -1836,6 +2002,7 @@ $('#msgs').onclick=e=>{
 $('#cClose').onclick=()=>{shareAfterSave=false;closeDlg($('#dCh'))};
 $('#pClose').onclick=()=>closeDlg($('#dPe'));
 $('#edClose').onclick=()=>closeDlg($('#dEd'));
+$('#edCopy').onclick=()=>copyClip($('#edT').value);
 $('#edSave').onclick=()=>{
   const v=$('#edT').value.trim();
   if(v){const m=cur().msgs[ei];m.t=v;if(m.alts)m.alts[m.ai==null?m.alts.length-1:m.ai]=v;save();scheduleCloudSave();render()}
